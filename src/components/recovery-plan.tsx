@@ -1,0 +1,180 @@
+"use client";
+
+import * as React from "react";
+import { useCase } from "@/components/case-provider";
+import { addDays, daysBetween } from "@/engine/dates";
+import { actionPlan, buyerTaxHit, projectClaim, type PlanStep } from "@/engine/leverage";
+import { formatDate, formatINR, formatShortDate } from "@/lib/format";
+
+const STEP_LABEL: Record<PlanStep["key"], string> = {
+  tier1: "Send letter 1: statement and tax note",
+  tier2: "Send letter 2: demand notice",
+  file: "File on the MSME ODR portal",
+  taxYearEnd: "Buyer's tax year ends",
+  councilDecision: "Council decision due",
+};
+
+const reducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: () => void; onOpenGraph: () => void }) {
+  const { caseResult } = useCase();
+  const c = caseResult!;
+  const buyer = c.buyer.name || "The buyer";
+  const plan = React.useMemo(() => actionPlan(c), [c]);
+  const end = addDays(plan.at(-1)!.date, 21);
+  const span = daysBetween(c.asOf, end);
+  const yearEnd = plan.find((s) => s.key === "taxYearEnd")!.date;
+  const cliff = daysBetween(c.asOf, yearEnd) + 1;
+
+  // One projection per day, computed once: the scrubber then only indexes.
+  const days = React.useMemo(
+    () => Array.from({ length: span + 1 }, (_, d) => {
+      const day = addDays(c.asOf, d);
+      return { day, claim: projectClaim(c, day), tax: buyerTaxHit(c, day) };
+    }),
+    [c, span],
+  );
+
+  const [offset, setOffset] = React.useState(0);
+  const touched = React.useRef(false);
+
+  // The page's one orchestrated moment: the pay date sweeps from today to the day after the tax year ends.
+  React.useEffect(() => {
+    if (reducedMotion()) { setOffset(cliff); return; }
+    let raf = 0;
+    const start = performance.now(), ms = 1600;
+    const tick = (t: number) => {
+      if (touched.current) return;
+      const p = Math.min(1, (t - start) / ms), eased = 1 - Math.pow(1 - p, 3);
+      setOffset(Math.round(eased * cliff));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [cliff]);
+
+  const now = days[Math.min(offset, span)];
+  const afterCliff = now.tax.extraTax !== "0.00";
+  const taxYear = `${Number(yearEnd.slice(0, 4)) - 1}-${yearEnd.slice(2, 4)}`;
+  const fullTax = days[Math.min(cliff, span)].tax;
+  const pct = (d: number) => `${(100 * d) / span}%`;
+  const bankRate = (Number(c.totals.currentAnnualRate) / 3).toFixed(2);
+  const short = buyer.split(" ")[0];
+
+  const detail = (s: PlanStep): React.ReactNode => {
+    switch (s.key) {
+      case "tier1": return `Asks for payment by ${formatDate(addDays(c.asOf, 15))} and puts the tax cost in writing.`;
+      case "tier2": return "Gives 15 days and states Section 16 interest to date.";
+      case "file": return s.blockers.length
+        ? <>Fix proof first for <span className="font-data">{s.blockers.join(", ")}</span>.</>
+        : "Attach the letters, the evidence manifest and the original files.";
+      case "taxYearEnd": return `Still unpaid after this, ${short} pays about ${formatINR(fullTax.extraTax)} more tax for ${taxYear}.`;
+      case "councilDecision": return "The council must decide within 90 days of the reference (MSMED Act s.18(5)).";
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <section aria-labelledby="payby-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-5">
+        <h2 id="payby-heading" className="text-[20px] leading-[28px] font-semibold text-[var(--ink)]">
+          If {buyer} pays on <span className="font-data">{formatDate(now.day)}</span>
+        </h2>
+
+        <div className="mt-3 flex flex-wrap items-end gap-x-10 gap-y-2">
+          <div>
+            <p className="text-[12px] leading-4 text-[var(--ink-faint)]">They owe you</p>
+            <p className="font-data text-[32px] leading-10 font-semibold text-[var(--ink)]">{formatINR(now.claim.recoverable)}</p>
+            <p className="text-[14px] leading-5 text-[var(--ink-muted)]">
+              {now.claim.extraInterest === "0.00" ? "Principal plus Section 16 interest to today." : <>
+                <span className="font-data text-[var(--overdue)]">+{formatINR(now.claim.extraInterest)}</span> more interest than today.</>}
+            </p>
+          </div>
+          <div>
+            <p className="text-[12px] leading-4 text-[var(--ink-faint)]">Extra tax {short} pays for {taxYear}</p>
+            <p className={`font-data text-[32px] leading-10 font-semibold ${afterCliff ? "text-[var(--overdue)]" : "text-[var(--ink-faint)]"}`}>
+              {formatINR(now.tax.extraTax)}
+            </p>
+            <p className="text-[14px] leading-5 text-[var(--ink-muted)]">
+              {afterCliff ? `Its deduction of ${formatINR(now.tax.deferredDeduction)} moves to a later year.` : `Nothing, if paid by ${formatDate(yearEnd)}.`}
+            </p>
+          </div>
+        </div>
+
+        {/* Day-scaled line from today to the council deadline; the tax year end is the cliff. */}
+        <div className="relative mx-5 mt-6 h-16 rounded-[var(--radius-s)] focus-within:shadow-[var(--focus)]">
+          <div aria-hidden="true" className="absolute top-6 h-1 rounded-full bg-[var(--hairline)]" style={{ left: 0, width: pct(cliff) }} />
+          <div aria-hidden="true" className="absolute top-6 h-1 rounded-full bg-[var(--overdue-tint)]" style={{ left: pct(cliff), right: 0 }} />
+          <div aria-hidden="true" className="absolute top-6 h-1 rounded-full bg-[var(--authority)]" style={{ left: 0, width: pct(Math.min(offset, span)) }} />
+          <div aria-hidden="true" className="absolute top-2 bottom-2 w-px bg-[var(--overdue)]" style={{ left: pct(cliff) }} />
+          {plan.map((s) => {
+            const d = daysBetween(c.asOf, s.date), past = offset >= d, tax = s.key === "taxYearEnd";
+            return (
+              <div key={s.key} aria-hidden="true" className="absolute top-[18px] -translate-x-1/2 flex flex-col items-center" style={{ left: pct(d) }}>
+                <span className={`block size-[14px] rounded-full border-2 ${tax ? "border-[var(--overdue)]" : "border-[var(--authority)]"} ${past ? (tax ? "bg-[var(--overdue)]" : "bg-[var(--authority)]") : "bg-[var(--surface)]"}`} />
+                <span className="mt-1 whitespace-nowrap font-data text-[11px] leading-4 text-[var(--ink-faint)]">{formatShortDate(s.date)}</span>
+              </div>
+            );
+          })}
+          <span aria-hidden="true" className="absolute top-0 -translate-x-1/2 size-0 border-x-[6px] border-x-transparent border-t-[8px] border-t-[var(--ink)]" style={{ left: pct(Math.min(offset, span)) }} />
+          <label htmlFor="payby" className="sr-only">Pay date</label>
+          <input
+            id="payby"
+            type="range"
+            min={0}
+            max={span}
+            step={1}
+            value={Math.min(offset, span)}
+            onChange={(e) => { touched.current = true; setOffset(Number(e.target.value)); }}
+            aria-valuetext={`${formatDate(now.day)}: owes ${formatINR(now.claim.recoverable)}, extra tax ${formatINR(now.tax.extraTax)}`}
+            className="absolute inset-x-0 top-2 h-8 w-full cursor-pointer opacity-0"
+          />
+        </div>
+
+        <p className="mt-2 text-[12px] leading-4 text-[var(--ink-faint)]">
+          Drag along the line, or focus it and use the arrow keys, to pick a pay date. Assumes the RBI Bank Rate stays at {bankRate}% after today and that the buyer pays tax at the {fullTax.rate}% company rate.
+        </p>
+      </section>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section aria-labelledby="cost-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-5">
+          <h2 id="cost-heading" className="text-[16px] leading-6 font-semibold text-[var(--ink)]">What waiting costs {short}</h2>
+          <dl className="mt-3 divide-y divide-[var(--hairline)]">
+            {[
+              ["Section 16 interest", now.claim.interest, `Compounds monthly at ${c.totals.currentAnnualRate}% a year, three times the RBI Bank Rate.`],
+              ["Never tax-deductible", now.tax.nonDeductibleInterest, "MSMED Act s.23: the buyer cannot deduct this interest in any year."],
+              [`Extra tax for ${taxYear}`, fullTax.extraTax, `If unpaid on ${formatDate(yearEnd)}: s.37(2)(g) Income-tax Act 2025 (s.43B(h) before) defers ${formatINR(fullTax.deferredDeduction)} of expenses, taxable value only.`],
+            ].map(([label, value, note]) => (
+              <div key={label} className="py-3 grid grid-cols-[1fr_auto] gap-x-4">
+                <dt className="text-[14px] leading-5 font-medium text-[var(--ink)]">{label}</dt>
+                <dd className="font-data text-[14px] leading-5 text-[var(--ink)] text-right">{formatINR(value)}</dd>
+                <dd className="col-span-2 mt-1 text-[12px] leading-4 text-[var(--ink-muted)]">{note}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section aria-labelledby="steps-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-5">
+          <h2 id="steps-heading" className="text-[16px] leading-6 font-semibold text-[var(--ink)]">Your next steps</h2>
+          <ol className="mt-3 divide-y divide-[var(--hairline)]">
+            {plan.map((s) => (
+              <li key={s.key} className="py-3 grid grid-cols-[88px_1fr_auto] gap-x-3 items-start">
+                <span className="font-data text-[13px] leading-5 text-[var(--ink-muted)]">{formatShortDate(s.date)}</span>
+                <div>
+                  <p className="text-[14px] leading-5 font-medium text-[var(--ink)]">{STEP_LABEL[s.key]}</p>
+                  <p className={`mt-0.5 text-[12px] leading-4 ${s.blockers.length ? "text-[var(--attention)]" : "text-[var(--ink-muted)]"}`}>{detail(s)}</p>
+                </div>
+                {s.tier ? (
+                  <button type="button" onClick={s.blockers.length ? onOpenGraph : onOpenLetters}
+                    className="text-[13px] leading-5 font-medium text-[var(--authority)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:shadow-[var(--focus)] rounded-[var(--radius-s)] px-1 cursor-pointer">
+                    {s.blockers.length ? "See missing proof" : s.tier === 3 ? "Open filing pack" : `Open letter ${s.tier}`}
+                  </button>
+                ) : <span />}
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </div>
+  );
+}

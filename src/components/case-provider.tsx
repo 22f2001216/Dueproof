@@ -4,7 +4,7 @@ import * as React from "react";
 import type { CaseResult, ProgressEvent } from "@/contracts";
 import type { TraceableTarget } from "@/lib/targets";
 
-export type WorkbenchTab = "ledger" | "graph" | "dossier";
+export type WorkbenchTab = "plan" | "ledger" | "graph" | "dossier";
 
 export interface LocalFileStatus {
   id: string;
@@ -44,7 +44,7 @@ export function CaseProvider({ children }: { children: React.ReactNode }) {
   const [isProcessing, setIsProcessing] = React.useState(false);
   const [streamError, setStreamError] = React.useState<string | null>(null);
   const [processingFiles, setProcessingFiles] = React.useState<LocalFileStatus[]>([]);
-  const [activeTab, setActiveTab] = React.useState<WorkbenchTab>("ledger");
+  const [activeTab, setActiveTab] = React.useState<WorkbenchTab>("plan");
   const [drawerTarget, setDrawerTarget] = React.useState<TraceableTarget | null>(null);
   const [checkedMissingIds, setCheckedMissingIds] = React.useState<Record<string, boolean>>({});
 
@@ -88,7 +88,7 @@ export function CaseProvider({ children }: { children: React.ReactNode }) {
     setProcessingFiles([]);
     setDrawerTarget(null);
     setCheckedMissingIds({});
-    setActiveTab("ledger");
+    setActiveTab("plan");
   }, []);
 
   const value = React.useMemo<CaseContextValue>(

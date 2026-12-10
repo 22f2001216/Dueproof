@@ -15,6 +15,7 @@ import { DossierTab } from "@/components/dossier-tab";
 import { ProvenanceDrawer } from "@/components/provenance-drawer";
 import { ExportDialog } from "@/components/export-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { RecoveryPlan } from "@/components/recovery-plan";
 import { Button } from "@/components/ui/button";
 import { downloadSingleLetterPdf } from "@/export/bundle";
 import { shortHash } from "@/lib/format";
@@ -200,6 +201,12 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
                     className="gap-4 p-0 h-9 bg-transparent"
                   >
                     <TabsTrigger
+                      value="plan"
+                      className="px-1 pb-2 text-[14px] font-medium text-[var(--ink-muted)] data-active:text-[var(--ink)] after:bg-[var(--authority)] cursor-pointer"
+                    >
+                      Recovery plan
+                    </TabsTrigger>
+                    <TabsTrigger
                       value="ledger"
                       className="px-1 pb-2 text-[14px] font-medium text-[var(--ink-muted)] data-active:text-[var(--ink)] after:bg-[var(--authority)] cursor-pointer"
                     >
@@ -230,6 +237,10 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
                     Documents ({caseResult.documents.length})
                   </Button>
                 </div>
+
+                <TabsContent value="plan" className="mt-0">
+                  <RecoveryPlan onOpenLetters={() => setActiveTab("dossier")} onOpenGraph={() => setActiveTab("graph")} />
+                </TabsContent>
 
                 <TabsContent value="ledger" className="mt-0">
                   <LedgerTimelineTab />
