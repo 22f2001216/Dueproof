@@ -8,7 +8,7 @@ const SYSTEM = `You read one business document from an Indian MSME supplier's pa
 
 Rules:
 - Never compute, total, convert or infer a number. If a value is not printed, use null.
-- source.excerpt: copy one line or phrase from the document character for character (Hinglish, spacing and punctuation as printed). It must contain the fact the event rests on, usually its date. Do not translate or tidy it.
+- source.excerpt: copy one line or phrase from the document character for character (Hinglish, spacing and punctuation as printed). It must contain the fact the event rests on: for an order with a written payment term, the payment terms line; for an invoice, the total invoice value line; otherwise the line with its date. Do not translate or tidy it.
 - source.page: page number for PDFs and images, else null. source.line: 1-based line number for plain text files and emails, else null.
 - Dates: printed dd/mm/yyyy or dd/mm/yy (Indian order) become YYYY-MM-DD.
 - Money (amount, taxableValue, gst): digits with exactly two decimals and no commas or symbols, so "Rs 1,18,000.00" becomes "118000.00". Only rewrite the printed figure; never add parts together.
