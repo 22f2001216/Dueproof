@@ -1,0 +1,222 @@
+{
+  "not-received": {
+    "en": {
+      "verdict": "answerable",
+      "reply": "Dear Accounts Team, your team confirmed receipt of our goods in writing, by WhatsApp and by email, in good condition [1]. Every other delivery has a signed lorry receipt or challan [2]. When we followed up, you promised to release payment and cited a fund issue, with no mention of any shortage [3]. You have also already paid part of these invoices without any quantity dispute [4]. Please release the outstanding balance at the earliest. If you see a specific shortfall, kindly share the details. Regards, Shree Ganesh Precision Works",
+      "points": [
+        {
+          "text": "Your own team confirmed receipt in writing: your staff messaged that the goods had arrived, and your email confirmed the parts were received in good condition.",
+          "eventIds": [
+            "ev-11",
+            "ev-13"
+          ]
+        },
+        {
+          "text": "Each other delivery is backed by a signed lorry receipt or delivery challan marked received, in some cases in good condition.",
+          "eventIds": [
+            "ev-09",
+            "ev-10",
+            "ev-12"
+          ]
+        },
+        {
+          "text": "When we sent reminders, your team promised to release payment and cited a fund issue. No short delivery was raised.",
+          "eventIds": [
+            "ev-14",
+            "ev-15",
+            "ev-16",
+            "ev-17"
+          ]
+        },
+        {
+          "text": "You have already made payments against these invoices, including a part payment, without disputing quantity.",
+          "eventIds": [
+            "pay-doc-12-L6",
+            "pay-doc-12-L8"
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "verdict": "answerable",
+      "reply": "Vardhan Auto Systems accounts team, नमस्ते। आपकी तरफ से लिखित में माना गया है कि माल मिल गया, अच्छी हालत में [1]। हर delivery की receipt हमारे पास है [2]। Reminder पर आपने कभी कमी की बात नहीं की, बल्कि fund issue बताकर पेमेंट release करने का कहा था [3]। कुछ पेमेंट भी आप कर चुके हैं [4]। कृपया बाकी invoices का पेमेंट जल्द release करें। अगर किसी delivery में सच में कमी है तो उसका लिखित detail भेजें, हम देख लेंगे। धन्यवाद, Shree Ganesh Precision Works",
+      "points": [
+        {
+          "text": "आपकी तरफ से Rakesh Sharma जी ने WhatsApp और email पर खुद लिखा है कि माल मिल गया, और एक delivery में यह भी लिखा कि माल अच्छी हालत में मिला।",
+          "eventIds": [
+            "ev-11",
+            "ev-13"
+          ]
+        },
+        {
+          "text": "बाकी deliveries के लिए भी lorry receipt और delivery challan पर माल 'received' लिखा है, एक पर 'good condition' भी।",
+          "eventIds": [
+            "ev-09",
+            "ev-10",
+            "ev-12"
+          ]
+        },
+        {
+          "text": "हमारे reminder के जवाब में आपने कभी माल कम मिलने की बात नहीं की। आपने 'next week release कर देंगे, fund issue है' लिखा, यानी पेमेंट बाकी है यह आपने खुद माना।",
+          "eventIds": [
+            "ev-14",
+            "ev-15",
+            "ev-16",
+            "ev-17"
+          ]
+        },
+        {
+          "text": "आपने कुछ invoices के खिलाफ पेमेंट भी कर दिया है, जो दिखाता है कि माल और bill दोनों आपने माने।",
+          "eventIds": [
+            "pay-doc-12-L6",
+            "pay-doc-12-L8"
+          ]
+        }
+      ]
+    }
+  },
+  "not-msme": {
+    "en": {
+      "verdict": "answerable",
+      "reply": "Dear Accounts Team, our Udyam registration predates all these orders. The certificate date is well before every delivery you received [1]. The pending invoices and your receipt of goods against them all come after that registration [2]. Your team has also acknowledged these dues and promised release, without raising this point, and paid earlier invoices in the same series [3]. The MSME payment protection therefore applies to these invoices. Kindly release the balance and pending invoices at the earliest. Thank you.",
+      "points": [
+        {
+          "text": "Our Udyam registration certificate shows we were registered as an MSME long before these orders. Every delivery your team received is dated well after that registration.",
+          "eventIds": [
+            "ev-01",
+            "ev-09",
+            "ev-10",
+            "ev-11",
+            "ev-12"
+          ]
+        },
+        {
+          "text": "The unpaid invoices, and your own receipt of goods against them, belong to the current invoice series, all issued after our registration date.",
+          "eventIds": [
+            "ev-13",
+            "ev-14",
+            "ev-15"
+          ]
+        },
+        {
+          "text": "Your team acknowledged the pending dues and promised to release payment, without ever raising our registration status. You also made payments against earlier invoices in the same series.",
+          "eventIds": [
+            "ev-17",
+            "ev-16",
+            "pay-doc-12-L6",
+            "pay-doc-12-L8"
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "verdict": "answerable",
+      "reply": "नमस्ते Accounts टीम, आपकी बात सही नहीं है। हमारा Udyam registration आपके orders से काफी पहले का है, certificate साथ में है [1]। आपकी टीम ने खुद माना है कि सारा माल सही हालत में मिल गया, और ये सारी deliveries registration के बाद की हैं [2]। आपने कुछ payment भी किया है और बाकी जल्दी release करने का भरोसा भी दिया था [3]। इसलिए MSME वाला नियम पूरी तरह लागू होता है। कृपया बाकी payment जल्दी release करें। धन्यवाद, Shree Ganesh Precision Works",
+      "points": [
+        {
+          "text": "हमारा Udyam registration पहले से है। Certificate पर लिखी registration की तारीख आपके orders पर माल की delivery से काफी पहले की है, इसलिए आपके orders के समय हम MSME में registered थे।",
+          "eventIds": [
+            "ev-01",
+            "ev-09",
+            "ev-10",
+            "ev-12"
+          ]
+        },
+        {
+          "text": "आपकी टीम ने खुद लिखकर माना है कि माल सही हालत में मिल गया। ये सारी deliveries registration के बाद की हैं।",
+          "eventIds": [
+            "ev-11",
+            "ev-13",
+            "ev-12"
+          ]
+        },
+        {
+          "text": "आपकी तरफ से कभी registration पर सवाल नहीं उठा। आपने कुछ payment भी किया और बाकी payment जल्दी release करने की बात भी मानी।",
+          "eventIds": [
+            "pay-doc-12-L6",
+            "pay-doc-12-L8",
+            "ev-17"
+          ]
+        }
+      ]
+    }
+  },
+  "credit-terms": {
+    "en": {
+      "verdict": "answerable",
+      "reply": "Regarding the pending invoices: your team has already confirmed payment would be released, citing only a fund issue [1]. The PO credit period runs from delivery, and most deliveries are already past it [2]. As a Udyam-registered MSME, our credit cannot go beyond the MSME limit, whatever the PO says [3]. You have already paid part of the account, and we have sent reminders for the rest [4]. Please release the balance this week and share the payment details. Thank you.",
+      "points": [
+        {
+          "text": "Your purchasing contact already accepted the payment as due. He promised to release it the following week because of a fund issue and did not mention any credit period. He had earlier said he would check with accounts.",
+          "eventIds": [
+            "ev-17",
+            "ev-16"
+          ]
+        },
+        {
+          "text": "The purchase order's own credit period runs from the date of delivery. The receipts show the goods were received long ago, so most deliveries are already past even the order's own credit period.",
+          "eventIds": [
+            "ev-02",
+            "ev-09",
+            "ev-10",
+            "ev-11",
+            "ev-12",
+            "ev-13"
+          ]
+        },
+        {
+          "text": "We were Udyam-registered before these orders. Under MSME rules, credit agreed in a purchase order cannot stretch beyond the statutory limit for MSME suppliers.",
+          "eventIds": [
+            "ev-01",
+            "ev-02"
+          ]
+        },
+        {
+          "text": "You have already paid one invoice in full and part of another. The pending invoices were followed up with reminders.",
+          "eventIds": [
+            "pay-doc-12-L6",
+            "pay-doc-12-L8",
+            "ev-14",
+            "ev-15"
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "verdict": "answerable",
+      "reply": "नमस्ते Accounts टीम, आपकी टीम ने खुद लिखा था कि पेमेंट अगले हफ़्ते release होगा और वजह fund issue बताई थी [1]। आपके PO में credit delivery की तारीख से गिना जाता है, और सारा माल काफ़ी पहले receive हो चुका है [2]। Castings वाले order में कोई लंबा credit तय नहीं हुआ था [3]। हम Udyam registered MSME supplier हैं [4]। कृपया बाकी invoices का पेमेंट जल्दी release करें और तारीख बता दें। धन्यवाद।",
+      "points": [
+        {
+          "text": "आपकी तरफ़ से खुद लिखा गया कि पेमेंट अगले हफ़्ते release कर देंगे और वजह fund issue बताई गई। तब credit period की कोई बात नहीं हुई, यानी पेमेंट ड्यू माना गया।",
+          "eventIds": [
+            "ev-17",
+            "ev-16"
+          ]
+        },
+        {
+          "text": "आपके परचेज़ ऑर्डर में credit period delivery की तारीख से गिना जाता है। सारा माल काफ़ी पहले deliver हुआ और आपने receive भी कर लिया, इसलिए आपकी अपनी शर्त से भी पेमेंट ड्यू है।",
+          "eventIds": [
+            "ev-02",
+            "ev-09",
+            "ev-10",
+            "ev-11",
+            "ev-12",
+            "ev-13"
+          ]
+        },
+        {
+          "text": "Castings machining वाला order WhatsApp पर आया था। उसमें कोई लंबा credit नहीं लिखा, सिर्फ़ rate तय हुआ था।",
+          "eventIds": [
+            "ev-03"
+          ]
+        },
+        {
+          "text": "हम Udyam registered MSME हैं और registration सारे orders से पहले का है।",
+          "eventIds": [
+            "ev-01"
+          ]
+        }
+      ]
+    }
+  }
+}
