@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useCase } from "@/components/case-provider";
+import { Traceable } from "@/components/traceable";
 import { addDays, daysBetween } from "@/engine/dates";
 import { actionPlan, buyerTaxHit, projectClaim, type PlanStep } from "@/engine/leverage";
 import { formatDate, formatINR, formatShortDate } from "@/lib/format";
@@ -46,7 +47,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
     const start = performance.now(), ms = 1600;
     const tick = (t: number) => {
       if (touched.current) return;
-      const p = Math.min(1, (t - start) / ms), eased = 1 - Math.pow(1 - p, 3);
+      const p = Math.max(0, Math.min(1, (t - start) / ms)) /* rAF time can precede start */, eased = 1 - Math.pow(1 - p, 3);
       setOffset(Math.round(eased * cliff));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
@@ -84,7 +85,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
         <div className="mt-3 flex flex-wrap items-end gap-x-10 gap-y-2">
           <div>
             <p className="text-[12px] leading-4 text-[var(--ink-faint)]">They owe you</p>
-            <p className="font-data text-[32px] leading-10 font-semibold text-[var(--ink)]">{formatINR(now.claim.recoverable)}</p>
+            <Traceable target={{ kind: "plan-claim", payDate: now.day }} aria-label={`How ${formatINR(now.claim.recoverable)} is worked out`} className="block font-data text-[32px] leading-10 font-semibold text-[var(--ink)]">{formatINR(now.claim.recoverable)}</Traceable>
             <p className="text-[14px] leading-5 text-[var(--ink-muted)]">
               {now.claim.extraInterest === "0.00" ? "Principal plus Section 16 interest to today." : <>
                 <span className="font-data text-[var(--overdue)]">+{formatINR(now.claim.extraInterest)}</span> more interest than today.</>}
@@ -92,9 +93,10 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
           </div>
           <div>
             <p className="text-[12px] leading-4 text-[var(--ink-faint)]">Extra tax {short} pays for {taxYear}</p>
-            <p className={`font-data text-[32px] leading-10 font-semibold ${afterCliff ? "text-[var(--overdue)]" : "text-[var(--ink-faint)]"}`}>
+            <Traceable target={{ kind: "plan-tax", payDate: now.day }} aria-label={`How the extra tax of ${formatINR(now.tax.extraTax)} is worked out`}
+              className={`block font-data text-[32px] leading-10 font-semibold ${afterCliff ? "text-[var(--overdue)]" : "text-[var(--ink-faint)]"}`}>
               {formatINR(now.tax.extraTax)}
-            </p>
+            </Traceable>
             <p className="text-[14px] leading-5 text-[var(--ink-muted)]">
               {afterCliff ? `Its deduction of ${formatINR(now.tax.deferredDeduction)} moves to a later year.` : `Nothing, if paid by ${formatDate(yearEnd)}.`}
             </p>
@@ -140,14 +142,14 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
         <section aria-labelledby="cost-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-5">
           <h2 id="cost-heading" className="text-[16px] leading-6 font-semibold text-[var(--ink)]">What waiting costs {short}</h2>
           <dl className="mt-3 divide-y divide-[var(--hairline)]">
-            {[
-              ["Section 16 interest", now.claim.interest, `Compounds monthly at ${c.totals.currentAnnualRate}% a year, three times the RBI Bank Rate.`],
-              ["Never tax-deductible", now.tax.nonDeductibleInterest, "MSMED Act s.23: the buyer cannot deduct this interest in any year."],
-              [`Extra tax for ${taxYear}`, fullTax.extraTax, `If unpaid on ${formatDate(yearEnd)}: s.37(2)(g) Income-tax Act 2025 (s.43B(h) before) defers ${formatINR(fullTax.deferredDeduction)} of expenses, taxable value only.`],
-            ].map(([label, value, note]) => (
+            {([
+              ["Section 16 interest", now.claim.interest, "plan-claim", now.day, `Compounds monthly at ${c.totals.currentAnnualRate}% a year, three times the RBI Bank Rate.`],
+              ["Never tax-deductible", now.tax.nonDeductibleInterest, "plan-claim", now.day, "MSMED Act s.23: the buyer cannot deduct this interest in any year."],
+              [`Extra tax for ${taxYear}`, fullTax.extraTax, "plan-tax", days[Math.min(cliff, span)].day, `If unpaid on ${formatDate(yearEnd)}: s.37(2)(g) Income-tax Act 2025 (s.43B(h) before) defers ${formatINR(fullTax.deferredDeduction)} of expenses, taxable value only.`],
+            ] as const).map(([label, value, kind, payDate, note]) => (
               <div key={label} className="py-3 grid grid-cols-[1fr_auto] gap-x-4">
                 <dt className="text-[14px] leading-5 font-medium text-[var(--ink)]">{label}</dt>
-                <dd className="font-data text-[14px] leading-5 text-[var(--ink)] text-right">{formatINR(value)}</dd>
+                <dd className="text-right"><Traceable inline target={{ kind, payDate }} className="font-data text-[14px] leading-5 text-[var(--ink)]">{formatINR(value)}</Traceable></dd>
                 <dd className="col-span-2 mt-1 text-[12px] leading-4 text-[var(--ink-muted)]">{note}</dd>
               </div>
             ))}

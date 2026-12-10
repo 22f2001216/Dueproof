@@ -19,8 +19,13 @@ const accruing = (c: Claim) =>
 
 /** The claim if the buyer pays in full on payDate. Same filters and rounding as buildCase, so payDate = asOf matches the header. */
 export function projectClaim(c: Claim, payDate: string) {
-  const interest = accruing(c).reduce((a, v) => a.add(sec16Interest(v.outstanding, v.dueDate!, payDate).interest), new D(0));
+  const rows = accruing(c).map((v) => ({
+    invoiceNo: v.invoiceNo, outstanding: v.outstanding, dueDate: v.dueDate!,
+    interest: sec16Interest(v.outstanding, v.dueDate!, payDate).interest,
+  }));
+  const interest = rows.reduce((a, r) => a.add(r.interest), new D(0));
   return {
+    rows,
     principal: c.totals.principal,
     interest: money(interest),
     recoverable: money(interest.add(c.totals.principal)),
@@ -36,10 +41,13 @@ export function projectClaim(c: Claim, payDate: string) {
  */
 export function buyerTaxHit(c: Claim, payDate: string) {
   const yearEnd = taxYearEnd(c.asOf), yearStart = `${Number(yearEnd.slice(0, 4)) - 1}-04-01`;
-  const base = payDate <= yearEnd ? new D(0) : accruing(c)
-    .filter((v) => v.invoiceDate >= yearStart && v.dueDate! <= yearEnd)
-    .reduce((a, v) => a.add(new D(v.outstanding).mul(v.taxable).div(v.gross)), new D(0));
+  const inYear = payDate <= yearEnd ? [] : accruing(c).filter((v) => v.invoiceDate >= yearStart && v.dueDate! <= yearEnd);
+  const base = inYear.reduce((a, v) => a.add(new D(v.outstanding).mul(v.taxable).div(v.gross)), new D(0));
   return {
+    rows: inYear.map((v) => ({
+      invoiceNo: v.invoiceNo, invoiceDate: v.invoiceDate, dueDate: v.dueDate!, outstanding: v.outstanding,
+      taxable: v.taxable, gross: v.gross, deferred: money(new D(v.outstanding).mul(v.taxable).div(v.gross)),
+    })),
     yearEnd,
     deferredDeduction: money(base),
     rate: COMPANY_RATE,

@@ -82,3 +82,20 @@ describe("letter 1", () => {
     expect(body).toContain("25.168%");
   });
 });
+
+describe("working shown per invoice", () => {
+  it("projection rows add up to the projected interest", () => {
+    const p = projectClaim(c, "2027-04-01");
+    expect(p.rows.length).toBeGreaterThan(0);
+    const sum = p.rows.reduce((a, r) => a + Math.round(Number(r.interest) * 100), 0);
+    expect((sum / 100).toFixed(2)).toBe(p.interest);
+    expect(p.rows.every((r) => r.dueDate && r.outstanding !== "0.00")).toBe(true);
+  });
+  it("tax rows list the invoices in the tax year with their taxable share", () => {
+    const t = buyerTaxHit(c, "2027-04-01");
+    expect(t.rows.length).toBeGreaterThan(0);
+    const sum = t.rows.reduce((a, r) => a + Math.round(Number(r.deferred) * 100), 0);
+    expect(Math.abs(sum / 100 - Number(t.deferredDeduction))).toBeLessThanOrEqual(0.01 * t.rows.length);
+    expect(buyerTaxHit(c, "2027-03-31").rows).toEqual([]);
+  });
+});

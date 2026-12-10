@@ -43,6 +43,7 @@ import {
   formatShortDate,
 } from "@/lib/format";
 import type { TraceableTarget } from "@/lib/targets";
+import { PlanProvenance } from "@/components/plan-provenance";
 
 function uniqueSources(sources: SourceRef[]): SourceRef[] {
   const seen = new Set<string>();
@@ -418,6 +419,10 @@ function getDrawerTitle(target: TraceableTarget, caseResult: CaseResult): string
       const doc = caseResult.documents.find((d) => d.id === target.docId);
       return doc ? doc.filename : target.docId;
     }
+    case "plan-claim":
+      return `Owed if paid on ${formatDate(target.payDate)}`;
+    case "plan-tax":
+      return `Buyer's extra tax if paid on ${formatDate(target.payDate)}`;
   }
 }
 
@@ -426,6 +431,10 @@ function DrawerBody({ target, caseResult }: { target: TraceableTarget; caseResul
 
   if (target.kind === "document") {
     return <DocumentModeView docId={target.docId} caseResult={caseResult} />;
+  }
+
+  if (target.kind === "plan-claim" || target.kind === "plan-tax") {
+    return <PlanProvenance target={target} caseResult={caseResult} />;
   }
 
   if (target.kind === "summary-eligibility") {

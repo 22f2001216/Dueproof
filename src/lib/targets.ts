@@ -17,4 +17,6 @@ export type TraceableTarget =
   | { kind: "invoice-date"; invoiceNo: string }
   | { kind: "chain-step"; invoiceNo: string; step: ChainStep["step"] }
   | { kind: "check"; checkId: string; invoiceNo?: string }
-  | { kind: "document"; docId: string };
+  | { kind: "document"; docId: string }
+  | { kind: "plan-claim"; payDate: string }
+  | { kind: "plan-tax"; payDate: string };
