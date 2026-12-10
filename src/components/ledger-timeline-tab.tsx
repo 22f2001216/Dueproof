@@ -47,26 +47,26 @@ export function LedgerTimelineTab() {
       <Table>
         <TableHeader>
           <TableRow className="bg-[var(--canvas)] hover:bg-[var(--canvas)] border-b border-[var(--hairline)]">
-            <TableHead className="w-9 px-2" aria-label="Expand evidence rail" />
-            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-3">
+            <TableHead className="w-8 px-1.5" aria-label="Expand evidence rail" />
+            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-2">
               Invoice
             </TableHead>
-            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-3">
+            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-2">
               Status
             </TableHead>
-            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-3">
+            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-2">
               Due date
             </TableHead>
-            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-3 text-right">
+            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-2 text-right">
               Overdue
             </TableHead>
-            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-3 text-right">
+            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-2 text-right">
               Outstanding
             </TableHead>
-            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-3 text-right">
+            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-2 text-right">
               Interest
             </TableHead>
-            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-3 text-right">
+            <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-9 px-2.5 text-right">
               Total
             </TableHead>
           </TableRow>
@@ -84,7 +84,7 @@ export function LedgerTimelineTab() {
                     isOpen ? "bg-[var(--row-hover)]/50" : ""
                   }`}
                 >
-                  <TableCell className="px-2 py-2.5 align-middle">
+                  <TableCell className="px-1.5 py-2.5 align-middle">
                     <button
                       type="button"
                       onClick={() => toggleRow(inv.invoiceNo)}
@@ -100,56 +100,56 @@ export function LedgerTimelineTab() {
                     </button>
                   </TableCell>
 
-                  <TableCell className="px-3 py-2.5 align-middle">
+                  <TableCell className="px-2 py-2.5 align-middle">
                     <button
                       type="button"
                       onClick={() => toggleRow(inv.invoiceNo)}
-                      className="font-data text-[13px] font-medium text-[var(--ink)] hover:text-[var(--authority)] cursor-pointer text-left rounded-[var(--radius-s)]"
+                      className="font-data text-[12.5px] font-medium text-[var(--ink)] hover:text-[var(--authority)] cursor-pointer text-left whitespace-nowrap rounded-[var(--radius-s)]"
                     >
                       {inv.invoiceNo}
                     </button>
                   </TableCell>
 
-                  <TableCell className="px-3 py-2.5 align-middle">
+                  <TableCell className="px-2 py-2.5 align-middle">
                     <Traceable
                       target={{ kind: "invoice-status", invoiceNo: inv.invoiceNo }}
-                      className="px-1 py-0.5"
+                      className="px-0.5 py-0.5"
                     >
                       <StatusChip invoice={inv} />
                     </Traceable>
                   </TableCell>
 
-                  <TableCell className="px-3 py-2.5 align-middle">
+                  <TableCell className="px-2 py-2.5 align-middle">
                     <Traceable
                       target={{ kind: "invoice-due-date", invoiceNo: inv.invoiceNo }}
-                      className="px-1.5 py-0.5 font-data text-[13px] text-[var(--ink)] whitespace-nowrap"
+                      className="px-1 py-0.5 font-data text-[12.5px] text-[var(--ink)] whitespace-nowrap"
                     >
                       {formatDate(inv.dueDate)}
                     </Traceable>
                   </TableCell>
 
-                  <TableCell className="px-3 py-2.5 align-middle text-right">
+                  <TableCell className="px-2 py-2.5 align-middle text-right">
                     <Traceable
                       target={{ kind: "invoice-due-date", invoiceNo: inv.invoiceNo }}
-                      className="px-1.5 py-0.5 font-data text-[13px] text-[var(--ink-muted)] whitespace-nowrap ml-auto"
+                      className="px-1 py-0.5 font-data text-[12.5px] text-[var(--ink-muted)] whitespace-nowrap ml-auto"
                     >
-                      {inv.overdueDays} days
+                      {inv.overdueDays}d
                     </Traceable>
                   </TableCell>
 
-                  <TableCell className="px-3 py-2.5 align-middle text-right">
+                  <TableCell className="px-2 py-2.5 align-middle text-right">
                     <Traceable
                       target={{ kind: "invoice-outstanding", invoiceNo: inv.invoiceNo }}
-                      className="px-1.5 py-0.5 font-data text-[13px] text-[var(--ink)] whitespace-nowrap ml-auto"
+                      className="px-1 py-0.5 font-data text-[12.5px] text-[var(--ink)] whitespace-nowrap ml-auto"
                     >
                       {formatINR(inv.outstanding)}
                     </Traceable>
                   </TableCell>
 
-                  <TableCell className="px-3 py-2.5 align-middle text-right">
+                  <TableCell className="px-2 py-2.5 align-middle text-right">
                     <Traceable
                       target={{ kind: "invoice-interest", invoiceNo: inv.invoiceNo }}
-                      className={`px-1.5 py-0.5 font-data text-[13px] whitespace-nowrap ml-auto ${
+                      className={`px-1 py-0.5 font-data text-[12.5px] whitespace-nowrap ml-auto ${
                         inv.interest !== "0.00"
                           ? "text-[var(--overdue)] font-medium"
                           : "text-[var(--ink-muted)]"
@@ -159,10 +159,10 @@ export function LedgerTimelineTab() {
                     </Traceable>
                   </TableCell>
 
-                  <TableCell className="px-3 py-2.5 align-middle text-right">
+                  <TableCell className="px-2.5 py-2.5 align-middle text-right">
                     <Traceable
                       target={{ kind: "invoice-total", invoiceNo: inv.invoiceNo }}
-                      className="px-1.5 py-0.5 font-data text-[14px] font-semibold text-[var(--ink)] whitespace-nowrap ml-auto"
+                      className="px-1 py-0.5 font-data text-[13px] font-semibold text-[var(--ink)] whitespace-nowrap ml-auto"
                     >
                       {totalClaim !== null
                         ? formatINR(totalClaim)

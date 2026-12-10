@@ -133,9 +133,9 @@ function VaultList({ onSelectDoc }: { onSelectDoc?: () => void }) {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="px-4 py-3 border-b border-[var(--hairline)] flex items-center justify-between">
+      <div className="px-4 py-3 pr-12 xl:pr-4 border-b border-[var(--hairline)] flex items-center gap-2">
         <h2 className="text-[14px] font-semibold text-[var(--ink)]">Evidence vault</h2>
-        <span className="font-data text-[12px] text-[var(--ink-faint)]">
+        <span className="font-data text-[12px] rounded-[var(--radius-s)] bg-[var(--row-hover)] px-1.5 py-0.5 text-[var(--ink-muted)]">
           {caseResult.documents.length}
         </span>
       </div>

@@ -40,6 +40,7 @@ import {
   formatDocType,
   formatEventKind,
   formatINR,
+  formatShortDate,
 } from "@/lib/format";
 import type { TraceableTarget } from "@/lib/targets";
 
@@ -160,23 +161,23 @@ function InterestCalculationSection({ inv }: { inv: ReconciliationResult }) {
         Section 16 compounds monthly rests at 3× the RBI Bank Rate in force each day ({inv.overdueDays}{" "}
         overdue days through as-of date).
       </p>
-      <div className="rounded-[var(--radius-m)] border border-[var(--hairline)] overflow-x-auto">
+      <div className="rounded-[var(--radius-m)] border border-[var(--hairline)] overflow-hidden">
         <Table>
           <TableHeader>
             <TableRow className="bg-[var(--canvas)] hover:bg-[var(--canvas)]">
-              <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-8 px-2.5">
+              <TableHead className="text-[11.5px] font-medium text-[var(--ink-muted)] h-8 px-2">
                 Period
               </TableHead>
-              <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-8 px-2 text-right">
+              <TableHead className="text-[11.5px] font-medium text-[var(--ink-muted)] h-8 px-1.5 text-right">
                 Days
               </TableHead>
-              <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-8 px-2 text-right">
+              <TableHead className="text-[11.5px] font-medium text-[var(--ink-muted)] h-8 px-1.5 text-right">
                 Rate
               </TableHead>
-              <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-8 px-2 text-right">
+              <TableHead className="text-[11.5px] font-medium text-[var(--ink-muted)] h-8 px-1.5 text-right">
                 Opening
               </TableHead>
-              <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-8 px-2.5 text-right">
+              <TableHead className="text-[11.5px] font-medium text-[var(--ink-muted)] h-8 px-2 text-right">
                 Interest
               </TableHead>
             </TableRow>
@@ -187,19 +188,19 @@ function InterestCalculationSection({ inv }: { inv: ReconciliationResult }) {
               return (
                 <React.Fragment key={`${seg.from}-${seg.to}`}>
                   <TableRow className="hover:bg-[var(--row-hover)]">
-                    <TableCell className="px-2.5 py-2 text-[12px] font-data whitespace-nowrap">
-                      {formatDate(seg.from)} – {formatDate(seg.to)}
+                    <TableCell className="px-2 py-2 text-[11.5px] font-data whitespace-nowrap">
+                      {formatShortDate(seg.from)}–{formatShortDate(seg.to)}
                     </TableCell>
-                    <TableCell className="px-2 py-2 text-[12px] font-data text-right">
+                    <TableCell className="px-1.5 py-2 text-[11.5px] font-data text-right">
                       {seg.days}
                     </TableCell>
-                    <TableCell className="px-2 py-2 text-[12px] font-data text-right">
+                    <TableCell className="px-1.5 py-2 text-[11.5px] font-data text-right">
                       {seg.annualRate}%
                     </TableCell>
-                    <TableCell className="px-2 py-2 text-[12px] font-data text-right">
+                    <TableCell className="px-1.5 py-2 text-[11.5px] font-data text-right whitespace-nowrap">
                       {formatINR(seg.openingBalance)}
                     </TableCell>
-                    <TableCell className="px-2.5 py-2 text-[12px] font-data font-medium text-right">
+                    <TableCell className="px-2 py-2 text-[11.5px] font-data font-medium text-right whitespace-nowrap">
                       {formatINR(seg.interest)}
                     </TableCell>
                   </TableRow>
@@ -207,7 +208,7 @@ function InterestCalculationSection({ inv }: { inv: ReconciliationResult }) {
                     <TableRow className="bg-[var(--canvas)] hover:bg-[var(--canvas)]">
                       <TableCell
                         colSpan={5}
-                        className="px-2.5 py-1.5 text-[12px] text-[var(--ink-muted)]"
+                        className="px-2 py-1.5 text-[11.5px] text-[var(--ink-muted)]"
                       >
                         {nextFrom
                           ? `Added to balance on ${formatDate(nextFrom)} (monthly rest)`
@@ -925,7 +926,7 @@ export function ProvenanceDrawer() {
           e.preventDefault();
           returnFocusToTrigger();
         }}
-        className="w-full sm:max-w-full lg:w-[420px] lg:max-w-[420px] max-md:inset-x-0 max-md:bottom-0 max-md:top-auto max-md:h-[85vh] max-md:w-full max-md:max-w-full max-md:rounded-t-[var(--radius-m)] max-md:border-t max-md:border-l-0 bg-[var(--surface)] border-l border-[var(--hairline)] p-0 flex flex-col gap-0 shadow-[0_8px_24px_rgb(15_23_42/0.12)]"
+        className="w-full data-[side=right]:sm:max-w-full data-[side=right]:lg:w-[420px] data-[side=right]:lg:max-w-[420px] max-md:inset-x-0 max-md:bottom-0 max-md:top-auto max-md:h-[85vh] max-md:w-full max-md:max-w-full max-md:rounded-t-[var(--radius-m)] max-md:border-t max-md:border-l-0 bg-[var(--surface)] border-l border-[var(--hairline)] p-0 flex flex-col gap-0 shadow-[0_8px_24px_rgb(15_23_42/0.12)]"
       >
         <SheetHeader className="px-5 py-4 border-b border-[var(--hairline)] pr-12 shrink-0">
           <SheetTitle
