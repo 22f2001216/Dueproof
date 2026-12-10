@@ -51,7 +51,7 @@ export function formatINR(amount: Money | string): string {
  * Formats an ISO date string ("2026-12-10") as "10 Dec 2026" without timezone drift.
  */
 export function formatDate(iso: IsoDate | string | null | undefined): string {
-  if (!iso) return "—";
+  if (!iso) return "Not set";
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (!match) return iso;
   const [, year, monthStr, dayStr] = match;
@@ -65,7 +65,7 @@ export function formatDate(iso: IsoDate | string | null | undefined): string {
  * Short date for dense timeline labels ("10 Jul").
  */
 export function formatShortDate(iso: IsoDate | string | null | undefined): string {
-  if (!iso) return "—";
+  if (!iso) return "Not set";
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (!match) return iso;
   const [, , monthStr, dayStr] = match;

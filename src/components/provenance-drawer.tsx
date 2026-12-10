@@ -386,23 +386,23 @@ function getDrawerTitle(target: TraceableTarget, caseResult: CaseResult): string
     case "summary-evidence":
       return "Evidence completeness";
     case "invoice-interest":
-      return `${target.invoiceNo} — Section 16 interest`;
+      return `${target.invoiceNo}: Section 16 interest`;
     case "invoice-outstanding":
-      return `${target.invoiceNo} — Principal outstanding`;
+      return `${target.invoiceNo}: Principal outstanding`;
     case "invoice-gross":
-      return `${target.invoiceNo} — Invoice gross value`;
+      return `${target.invoiceNo}: Invoice gross value`;
     case "invoice-total":
-      return `${target.invoiceNo} — Total claim`;
+      return `${target.invoiceNo}: Total claim`;
     case "invoice-status":
-      return `${target.invoiceNo} — Payment and TDS reconciliation`;
+      return `${target.invoiceNo}: Payment and TDS reconciliation`;
     case "invoice-due-date":
-      return `${target.invoiceNo} — Due date`;
+      return `${target.invoiceNo}: Due date`;
     case "invoice-acceptance-date":
-      return `${target.invoiceNo} — Acceptance date`;
+      return `${target.invoiceNo}: Acceptance date`;
     case "invoice-delivery-date":
-      return `${target.invoiceNo} — Delivery date`;
+      return `${target.invoiceNo}: Delivery date`;
     case "invoice-date":
-      return `${target.invoiceNo} — Invoice date`;
+      return `${target.invoiceNo}: Invoice date`;
     case "chain-step": {
       const names = {
         order: "Order proof",
@@ -411,10 +411,10 @@ function getDrawerTitle(target: TraceableTarget, caseResult: CaseResult): string
         acceptance: "Acceptance basis",
         payment: "Payment status",
       };
-      return `${target.invoiceNo} — ${names[target.step]}`;
+      return `${target.invoiceNo}: ${names[target.step]}`;
     }
     case "check":
-      return target.invoiceNo ? `${target.invoiceNo} — Legal check` : "Eligibility check";
+      return target.invoiceNo ? `${target.invoiceNo}: Legal check` : "Eligibility check";
     case "document": {
       const doc = caseResult.documents.find((d) => d.id === target.docId);
       return doc ? doc.filename : target.docId;
@@ -887,7 +887,7 @@ function DrawerBody({ target, caseResult }: { target: TraceableTarget; caseResul
                 {pmt.verdict === "partial" ? (
                   <div className="rounded-[var(--radius-s)] bg-[var(--attention-tint)] p-2.5 space-y-1 text-[var(--attention)]">
                     <div className="font-medium">
-                      Partial payment — {formatINR(inv.outstanding)} still outstanding
+                      Partial payment, {formatINR(inv.outstanding)} still outstanding
                     </div>
                     <p className="text-[12px] text-[var(--ink)] leading-4">
                       Shortfall exceeds statutory TDS rates (0.1%, 1%, 2%, 10%), so it is treated as

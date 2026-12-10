@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DueProof — MSME Delayed Payment Evidence & Reconciliation",
+  title: "DueProof: MSME Delayed Payment Evidence & Reconciliation",
   description:
     "Forensic evidence preparation and Section 16 interest reconciliation for MSE delayed payments.",
 };
