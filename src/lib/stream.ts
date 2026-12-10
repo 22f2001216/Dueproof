@@ -52,12 +52,13 @@ export async function sha256Hex(file: File): Promise<string> {
 }
 
 export async function hashFilesInBrowser(files: File[]): Promise<LocalFileStatus[]> {
+  const sorted = [...files].sort((a, b) => a.name.localeCompare(b.name));
   const results: LocalFileStatus[] = [];
-  for (let i = 0; i < files.length; i += 1) {
-    const file = files[i];
+  for (let i = 0; i < sorted.length; i += 1) {
+    const file = sorted[i];
     const hash = await sha256Hex(file);
     results.push({
-      id: `upload-${i + 1}`,
+      id: `doc-${String(i + 1).padStart(2, "0")}`,
       filename: file.name,
       bytes: file.size,
       sha256: hash,
@@ -68,7 +69,7 @@ export async function hashFilesInBrowser(files: File[]): Promise<LocalFileStatus
 }
 
 /**
- * Streams NDJSON lines from POST /api/extract (used once Workstream A's API route is wired).
+ * Streams NDJSON lines from POST /api/extract.
  */
 export async function streamLiveExtract(
   files: File[],
@@ -89,10 +90,10 @@ export async function streamLiveExtract(
   });
 
   if (!res.ok || !res.body) {
+    const serverDetail = await res.text().catch(() => "");
     throw new Error(
-      res.status === 404
-        ? "Live extraction endpoint (/api/extract) is not connected yet. Use Load demo case (15 documents) to inspect the verified case."
-        : `Extraction request failed (${res.status}). Check your files and try again.`
+      serverDetail.trim() ||
+        `Extraction request failed (${res.status}). Check your files and try again.`
     );
   }
 

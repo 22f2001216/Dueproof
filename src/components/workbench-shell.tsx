@@ -33,6 +33,8 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
     isProcessing,
     setIsProcessing,
     setStreamError,
+    processingFiles,
+    setProcessingFiles,
     activeTab,
     setActiveTab,
     resetCase,
@@ -41,6 +43,7 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
   const [exportOpen, setExportOpen] = React.useState(false);
   const [vaultSheetOpen, setVaultSheetOpen] = React.useState(false);
   const [uploadNotice, setUploadNotice] = React.useState<string | null>(null);
+  const [uploadedFiles, setUploadedFiles] = React.useState<File[]>([]);
   const [toastMessage, setToastMessage] = React.useState<string | null>(null);
   const abortRef = React.useRef<AbortController | null>(null);
 
@@ -63,6 +66,7 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
     abortRef.current = controller;
 
     resetCase();
+    setUploadedFiles([]);
     setUploadNotice(null);
     setIsProcessing(true);
 
@@ -75,6 +79,8 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
             setProgressEvents((prev) => [...prev, line]);
           } else if (line.type === "error") {
             setStreamError(line.message);
+            setUploadNotice(line.message);
+            setIsProcessing(false);
           } else if (line.type === "result") {
             setCaseResult(line.case);
             setIsProcessing(false);
@@ -84,7 +90,13 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
       );
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
-        setStreamError(err instanceof Error ? err.message : "Could not load demo case.");
+        const msg = err instanceof Error ? err.message : "Could not load demo case.";
+        setStreamError(msg);
+        setUploadNotice(msg);
+        setIsProcessing(false);
+      }
+    } finally {
+      if (!controller.signal.aborted) {
         setIsProcessing(false);
       }
     }
@@ -95,6 +107,8 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
     const controller = new AbortController();
     abortRef.current = controller;
 
+    resetCase();
+    setUploadedFiles(files);
     setUploadNotice(null);
     const hashed = await hashFilesInBrowser(files);
     const hashMap: Record<string, string> = {};
@@ -103,8 +117,8 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
     }
 
     try {
+      setProcessingFiles(hashed);
       setIsProcessing(true);
-      setProgressEvents([]);
       await streamLiveExtract(
         files,
         hashMap,
@@ -113,6 +127,8 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
             setProgressEvents((prev) => [...prev, line]);
           } else if (line.type === "error") {
             setStreamError(line.message);
+            setUploadNotice(line.message);
+            setIsProcessing(false);
           } else if (line.type === "result") {
             setCaseResult(line.case);
             setIsProcessing(false);
@@ -132,6 +148,10 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
           }. ${baseMsg}`
         );
       }
+    } finally {
+      if (!controller.signal.aborted) {
+        setIsProcessing(false);
+      }
     }
   };
 
@@ -140,6 +160,9 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
     await downloadSingleLetterPdf(letter, caseResult);
     showToast("Letter PDF downloaded");
   };
+
+  const activeProcessingDocs =
+    processingFiles.length > 0 ? processingFiles : demoCase.documents;
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--canvas)]">
@@ -153,7 +176,7 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
         />
       ) : null}
 
-      {isProcessing ? <ProcessingView demoDocs={demoCase.documents} /> : null}
+      {isProcessing ? <ProcessingView docs={activeProcessingDocs} /> : null}
 
       {caseResult && !isProcessing ? (
         <div className="flex-1 flex flex-col min-h-0">
@@ -230,6 +253,7 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
         open={exportOpen}
         onOpenChange={setExportOpen}
         onExportSuccess={() => showToast("Recovery pack downloaded")}
+        uploadedFiles={uploadedFiles}
       />
 
       {toastMessage ? (

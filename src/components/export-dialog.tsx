@@ -18,9 +18,15 @@ interface ExportDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onExportSuccess: () => void;
+  uploadedFiles?: File[];
 }
 
-export function ExportDialog({ open, onOpenChange, onExportSuccess }: ExportDialogProps) {
+export function ExportDialog({
+  open,
+  onOpenChange,
+  onExportSuccess,
+  uploadedFiles = [],
+}: ExportDialogProps) {
   const { caseResult } = useCase();
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -31,7 +37,7 @@ export function ExportDialog({ open, onOpenChange, onExportSuccess }: ExportDial
     setBusy(true);
     setError(null);
     try {
-      await exportRecoveryPackZip(caseResult);
+      await exportRecoveryPackZip(caseResult, uploadedFiles);
       onOpenChange(false);
       onExportSuccess();
     } catch (err) {

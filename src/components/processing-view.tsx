@@ -28,11 +28,18 @@ const STEP_RANK: Record<ProgressStep, number> = {
   done: 9,
 };
 
-interface ProcessingViewProps {
-  demoDocs: DocumentArtifact[];
+interface ProcessingDoc {
+  id: string;
+  filename: string;
+  sha256: string;
+  status: DocumentArtifact["status"];
 }
 
-export function ProcessingView({ demoDocs }: ProcessingViewProps) {
+interface ProcessingViewProps {
+  docs: ProcessingDoc[];
+}
+
+export function ProcessingView({ docs }: ProcessingViewProps) {
   const { progressEvents, streamError } = useCase();
 
   const latest = progressEvents.at(-1);
@@ -50,7 +57,7 @@ export function ProcessingView({ demoDocs }: ProcessingViewProps) {
     .reverse()
     .find((e) => e.step === "reading" && e.docId)?.docId;
 
-  const docById = new Map(demoDocs.map((d) => [d.id, d]));
+  const docById = new Map(docs.map((d) => [d.id, d]));
 
   return (
     <div className="flex-1 flex flex-col lg:flex-row min-h-0">
@@ -59,12 +66,12 @@ export function ProcessingView({ demoDocs }: ProcessingViewProps) {
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-[14px] font-semibold text-[var(--ink)]">Evidence vault</h2>
           <span className="font-data text-[12px] text-[var(--ink-faint)]">
-            {hashedDocs.size} of {demoDocs.length}
+            {hashedDocs.size} of {docs.length}
           </span>
         </div>
 
         <ul className="space-y-1.5">
-          {demoDocs.map((doc) => {
+          {docs.map((doc) => {
             const isHashed = hashedDocs.has(doc.id);
             if (!isHashed && currentRank < 2) return null;
 
@@ -168,8 +175,8 @@ export function ProcessingView({ demoDocs }: ProcessingViewProps) {
 
               let statusMeta = "";
               if (step.key === "hashing") {
-                if (isDone) statusMeta = `${demoDocs.length} of ${demoDocs.length}`;
-                else if (isNow) statusMeta = `${hashedDocs.size} of ${demoDocs.length}`;
+                if (isDone) statusMeta = `${docs.length} of ${docs.length}`;
+                else if (isNow) statusMeta = `${hashedDocs.size} of ${docs.length}`;
               } else if (isNow && nowEvent) {
                 statusMeta =
                   nowEvent.docId && docById.get(nowEvent.docId)
