@@ -20,6 +20,14 @@ describe("Stage A schema", () => {
     const recorded = ex.events.flatMap((e: any) => Object.keys(e.fields));
     expect(FIELD_KEYS).toEqual(expect.arrayContaining([...new Set([...read, ...recorded])]));
   });
+  it("rejects values the engine would misread, so a bad read fails loudly", () => {
+    const ev = (fields: Record<string, string | null>) => ({ docType: "tax_invoice", events: [{ kind: "invoice_issued", date: null, amount: null,
+      refs: { poNo: null, invoiceNo: null, udyamNo: null, gstin: null },
+      fields: { ...Object.fromEntries(FIELD_KEYS.map((k) => [k, null])), ...fields }, source: { page: 1, line: null, excerpt: "x" } }] });
+    expect(StageAOutput.safeParse(ev({ paymentTermDays: "60", taxableValue: "100000.00", gst: "18000.00", qty: "800", rate: "125" })).success).toBe(true);
+    for (const bad of [{ paymentTermDays: "60 days" }, { taxableValue: "1,00,000.00" }, { gst: "18000" }, { qty: "1200 pcs" }] as Record<string, string>[])
+      expect(StageAOutput.safeParse(ev(bad)).success, JSON.stringify(bad)).toBe(false);
+  });
 });
 
 describe("excerpt verifier on the real demo pack", () => {
@@ -70,6 +78,12 @@ describe("extraction pipeline", () => {
     const broken = async (): Promise<StageAOutput> => { throw new Error("Could not resolve authentication method"); };
     const lines = await collect(runExtraction(upload(), broken, "2026-12-10"));
     expect(lines.at(-1)).toMatchObject({ type: "error", message: expect.stringContaining("authentication") });
+  });
+  it("marks an unreadable CSV as failed instead of breaking the stream", async () => {
+    const files = [...upload(), { name: "99_notes.csv", bytes: new TextEncoder().encode("hello"), clientSha256: "" }];
+    files[15].clientSha256 = (await import("node:crypto")).createHash("sha256").update(files[15].bytes).digest("hex");
+    const last = (await collect(runExtraction(files, fakeModel, "2026-12-10"))).at(-1)!;
+    expect(last.type === "result" && last.case.documents.find((d) => d.filename === "99_notes.csv")?.status).toBe("failed");
   });
   it("reports a missing Udyam certificate as an error line, not a crash", async () => {
     const lines = await collect(runExtraction(upload().slice(1), fakeModel, "2026-12-10"));

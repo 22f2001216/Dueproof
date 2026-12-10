@@ -55,8 +55,10 @@ export async function* runExtraction(files: UploadedFile[], read: Reader, asOf: 
       doc.mime === "text/csv" ? Promise.resolve(null) : read(f).catch((e: unknown) => e instanceof Error ? e : new Error(String(e)))));
     for (const [j, { f, doc }] of batch.entries()) {
       const out = outs[j];
-      if (out === null) statements.push(parseBankCsv(doc.id, new TextDecoder().decode(f.bytes))); // bank CSV is parsed in code, never by the model
-      else if (out instanceof Error) { doc.status = "failed"; failures.push(`${f.name}: ${out.message}`); }
+      if (out === null) { // bank CSV is parsed in code, never by the model
+        try { statements.push(parseBankCsv(doc.id, new TextDecoder().decode(f.bytes))); }
+        catch (e) { doc.status = "failed"; failures.push(`${f.name}: ${e instanceof Error ? e.message : e}`); }
+      } else if (out instanceof Error) { doc.status = "failed"; failures.push(`${f.name}: ${out.message}`); }
       else {
         doc.docType = out.docType;
         doc.group = GROUP[out.docType];
@@ -66,7 +68,7 @@ export async function* runExtraction(files: UploadedFile[], read: Reader, asOf: 
     }
   }
 
-  if (failures.length && failures.length === docs.filter((d) => d.mime !== "text/csv").length) {
+  if (docs.every((d) => d.status === "failed" || d.mime === "text/csv") && docs.some((d) => d.mime !== "text/csv")) {
     yield { type: "error", message: `No document could be read. ${failures[0]}` };
     return;
   }

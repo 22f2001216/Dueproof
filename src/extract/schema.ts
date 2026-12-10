@@ -12,13 +12,19 @@ export const FIELD_KEYS = [
 type FieldKey = (typeof FIELD_KEYS)[number];
 
 const str = z.string().nullable();
+const digits = z.string().regex(/^\d+$/).nullable();
+// Values the engine does arithmetic or exact matching on get a strict format; everything else is free text.
+const FORMAT: Partial<Record<FieldKey, z.ZodType<string | null>>> = {
+  paymentTermDays: digits, qty: digits, rate: z.string().regex(/^\d+(\.\d+)?$/).nullable(),
+  taxableValue: Money.nullable(), gst: Money.nullable(),
+};
 
 export const StageAEvent = z.object({
   kind: EventKind,
   date: IsoDate.nullable(),
   amount: Money.nullable(),
   refs: z.object({ poNo: str, invoiceNo: str, udyamNo: str, gstin: str }),
-  fields: z.object(Object.fromEntries(FIELD_KEYS.map((k) => [k, str])) as Record<FieldKey, typeof str>),
+  fields: z.object(Object.fromEntries(FIELD_KEYS.map((k) => [k, FORMAT[k] ?? str])) as Record<FieldKey, typeof str>),
   source: z.object({ page: z.number().int().nullable(), line: z.number().int().nullable(), excerpt: z.string() }),
 });
 

@@ -12,6 +12,7 @@ Rules:
 - source.page: page number for PDFs and images, else null. source.line: 1-based line number for plain text files and emails, else null.
 - Dates: printed dd/mm/yyyy or dd/mm/yy (Indian order) become YYYY-MM-DD.
 - Money (amount, taxableValue, gst): digits with exactly two decimals and no commas or symbols, so "Rs 1,18,000.00" becomes "118000.00". Only rewrite the printed figure; never add parts together.
+- paymentTermDays and qty: digits only ("60", "1200"); rate: a plain number ("125"). No units or words.
 - Every key in refs and fields must be present; use null for anything that does not apply.
 
 docType: udyam, purchase_order, whatsapp_order (an order placed in a chat screenshot), tax_invoice, delivery_challan, lorry_receipt, bank_statement, email, whatsapp_chat.
