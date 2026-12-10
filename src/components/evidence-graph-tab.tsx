@@ -133,10 +133,10 @@ export function EvidenceGraphTab() {
                             <StepIcon status={step.status} />
                           </div>
                           <div className="space-y-0.5 min-w-0">
-                            <div className="font-data text-[11px] text-[var(--ink-muted)]">
+                            <div className="font-data text-[12px] text-[var(--ink-muted)]">
                               {step.date ? formatShortDate(step.date) : "Unpaid"}
                             </div>
-                            <div className="flex items-center gap-1 text-[11px] text-[var(--ink-faint)] truncate">
+                            <div className="flex items-center gap-1 text-[12px] text-[var(--ink-faint)] truncate">
                               <FileText className="size-3 shrink-0" aria-hidden="true" />
                               <span className="truncate">
                                 {docNameForStep(step, caseResult.documents)}
@@ -221,7 +221,7 @@ export function EvidenceGraphTab() {
                     </label>
 
                     <span
-                      className={`shrink-0 inline-flex items-center gap-1 rounded-[var(--radius-s)] px-2 py-0.5 text-[11px] font-medium ${
+                      className={`shrink-0 inline-flex items-center gap-1 rounded-[var(--radius-s)] px-2 py-0.5 text-[12px] font-medium ${
                         item.severity === "critical"
                           ? "bg-[var(--overdue-tint)] text-[var(--overdue)]"
                           : "bg-[var(--attention-tint)] text-[var(--attention)]"

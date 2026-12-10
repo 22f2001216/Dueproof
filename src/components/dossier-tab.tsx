@@ -470,7 +470,7 @@ export function DossierTab({ onDownloadLetterPdf }: DossierTabProps) {
                       <TableCell className="px-3 py-2 font-data text-[12px] text-right whitespace-nowrap">
                         {formatBytes(item.bytes)}
                       </TableCell>
-                      <TableCell className="px-3 py-2 text-[12px] text-[var(--ink-muted)]">
+                      <TableCell className="px-3 py-2 text-[12px] text-[var(--ink-muted)] whitespace-normal">
                         {item.howToExport}
                       </TableCell>
                     </TableRow>

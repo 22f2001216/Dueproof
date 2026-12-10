@@ -146,7 +146,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
   }
 
   if (invoiceStep?.date && invPct !== null) {
-    const closeToOrder = orderPct !== null && Math.abs(invPct - orderPct) < 8;
+    const closeToOrder = orderPct !== null && Math.abs(invPct - orderPct) < 10;
     knots.push({
       id: "invoice",
       label: "Invoice",
@@ -161,7 +161,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
   }
 
   if (deliveryStep?.date && delPct !== null) {
-    const closeToOrder = orderPct !== null && Math.abs(delPct - orderPct) < 9;
+    const closeToOrder = orderPct !== null && Math.abs(delPct - orderPct) < 12;
     knots.push({
       id: "delivery",
       label: sameDayAcc ? "Deliv & Acc" : "Delivery",
@@ -178,7 +178,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
   }
 
   if (acceptanceStep?.date && accPct !== null) {
-    const closeToInvoice = invPct !== null && Math.abs(accPct - invPct) < 10;
+    const closeToInvoice = invPct !== null && Math.abs(accPct - invPct) < 12;
     knots.push({
       id: "acceptance",
       label: "Accept",
@@ -194,7 +194,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
   }
 
   if (invoice.dueDate && duePct !== null) {
-    const closeToDel = delPct !== null && Math.abs(duePct - delPct) < 10;
+    const closeToDel = delPct !== null && Math.abs(duePct - delPct) < 13;
     knots.push({
       id: "due",
       label: "Due",
@@ -208,12 +208,12 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
     });
   }
 
-  const narrowBracket = accPct !== null && duePct !== null && duePct - accPct < 22;
+  const narrowBracket = accPct !== null && duePct !== null && duePct - accPct < 24;
 
   return (
     <div className="bg-[var(--canvas)] px-4 sm:px-5 py-3.5 space-y-2.5 border-t border-[var(--hairline)]">
       {/* Visual day-scaled rail */}
-      <div className="relative h-[138px] w-full select-none">
+      <div className="relative h-[160px] w-full select-none">
         {/* Credit window bracket above the line (acceptance -> due) */}
         {accPct !== null && duePct !== null && duePct > accPct ? (
           <div
@@ -224,7 +224,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
             }}
           >
             <span
-              className={`text-[11px] leading-4 text-[var(--ink-muted)] whitespace-nowrap bg-[var(--canvas)] px-1 ${
+              className={`text-[12px] leading-4 text-[var(--ink-muted)] whitespace-nowrap bg-[var(--canvas)] px-1 ${
                 narrowBracket ? "self-start -ml-1" : "self-center"
               }`}
             >
@@ -236,7 +236,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
 
         {/* Base quiet hairline from order to due (or today) */}
         <div
-          className="absolute top-[74px] h-[2px] bg-[var(--hairline-strong)]"
+          className="absolute top-[76px] h-[2px] bg-[var(--hairline-strong)]"
           style={{
             left: `${startPct}%`,
             width: `${Math.max(0, (hasOverdueStretch && duePct !== null ? duePct : todayPct) - startPct)}%`,
@@ -246,7 +246,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
         {/* Gap indicator if delivery proof is missing */}
         {deliveryStep?.status === "missing" && invoiceStep?.date ? (
           <div
-            className="absolute top-[73px] h-[4px] border-b-2 border-dashed border-[var(--overdue)] bg-[var(--canvas)]"
+            className="absolute top-[75px] h-[4px] border-b-2 border-dashed border-[var(--overdue)] bg-[var(--canvas)]"
             style={{
               left: `${toPct(invoiceStep.date) + 2}%`,
               width: "6%",
@@ -257,7 +257,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
         {/* Overdue crimson line from due date to today */}
         {hasOverdueStretch && duePct !== null ? (
           <div
-            className="absolute top-[73px] h-[3px] bg-[var(--overdue)]"
+            className="absolute top-[75px] h-[3px] bg-[var(--overdue)]"
             style={{
               left: `${duePct}%`,
               width: `${Math.max(0, todayPct - duePct)}%`,
@@ -268,7 +268,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
         {/* Rate-coloured Section 16 interest band directly beneath overdue line */}
         {hasOverdueStretch && invoice.interestSegments.length > 0 ? (
           <div
-            className="absolute top-[79px] h-[6px] flex"
+            className="absolute top-[81px] h-[6px] flex"
             style={{
               left: `${duePct!}%`,
               width: `${Math.max(0, todayPct - duePct!)}%`,
@@ -346,7 +346,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
             <div
               key={k.id}
               className="absolute -translate-x-1/2"
-              style={{ left: `${k.pct}%`, top: "62px" }}
+              style={{ left: `${k.pct}%`, top: "64px" }}
             >
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -358,7 +358,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
                     <span className={`size-3 rounded-full border block ${dotClass}`} />
                   </Traceable>
                 </TooltipTrigger>
-                <TooltipContent className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--hairline-strong)] shadow-sm px-2 py-1 text-[11px]">
+                <TooltipContent className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--hairline-strong)] shadow-sm px-2 py-1 text-[12px]">
                   {k.tooltipLabel}
                 </TooltipContent>
               </Tooltip>
@@ -369,14 +369,14 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
                     k.placement === "top"
                       ? "bottom-7"
                       : k.placement === "bottom-low"
-                        ? "top-[52px]"
+                        ? "top-[60px]"
                         : "top-7"
                   }`}
                 >
-                  <div className="text-[11px] leading-3.5 font-medium text-[var(--ink)]">
+                  <div className="text-[12px] leading-4 font-medium text-[var(--ink)]">
                     {k.label}
                   </div>
-                  <div className="font-data text-[10px] leading-3 text-[var(--ink-faint)]">
+                  <div className="font-data text-[12px] leading-4 text-[var(--ink-faint)]">
                     {formatShortDate(k.date)}
                   </div>
                 </div>
@@ -395,7 +395,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
             <div
               key={pmt.eventId}
               className="absolute -translate-x-1/2"
-              style={{ left: `${pPct}%`, top: "60px" }}
+              style={{ left: `${pPct}%`, top: "62px" }}
             >
               <Traceable
                 target={{ kind: "invoice-status", invoiceNo: invoice.invoiceNo }}
@@ -404,7 +404,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
               >
                 <span className="h-6 w-[3px] rounded-full bg-[var(--cleared)] block" />
               </Traceable>
-              <div className="absolute left-1/2 -translate-x-1/2 -top-6 whitespace-nowrap rounded-[var(--radius-s)] bg-[var(--cleared-tint)] px-1.5 py-0.5 text-[11px] font-data font-medium text-[var(--cleared)] pointer-events-none">
+              <div className="absolute left-1/2 -translate-x-1/2 -top-6 whitespace-nowrap rounded-[var(--radius-s)] bg-[var(--cleared-tint)] px-1.5 py-0.5 text-[12px] font-data font-medium text-[var(--cleared)] pointer-events-none">
                 {pLabel}
               </div>
             </div>
@@ -414,7 +414,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
         {/* As-of Today marker at right edge */}
         <div
           className="absolute -translate-x-1/2"
-          style={{ left: `${todayPct}%`, top: "67px" }}
+          style={{ left: `${todayPct}%`, top: "69px" }}
         >
           <span
             className={`size-2.5 rotate-45 block border ${
@@ -425,8 +425,8 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
             aria-hidden="true"
           />
           <div className="absolute right-0 top-5 whitespace-nowrap text-right pointer-events-none">
-            <div className="text-[11px] leading-3.5 font-medium text-[var(--ink)]">Today</div>
-            <div className="font-data text-[10px] leading-3 text-[var(--ink-faint)]">
+            <div className="text-[12px] leading-4 font-medium text-[var(--ink)]">Today</div>
+            <div className="font-data text-[12px] leading-4 text-[var(--ink-faint)]">
               {formatShortDate(asOf)}
             </div>
           </div>
@@ -440,7 +440,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
         {uniqueRates.length > 0 ? (
           <Traceable
             target={{ kind: "invoice-interest", invoiceNo: invoice.invoiceNo }}
-            className="min-h-[24px] min-w-[24px] inline-flex items-center gap-2.5 shrink-0 px-2 py-1 text-[11px] text-[var(--ink-muted)]"
+            className="min-h-[24px] min-w-[24px] inline-flex items-center gap-2.5 shrink-0 px-2 py-1 text-[12px] text-[var(--ink-muted)]"
           >
             <span>Rates:</span>
             {uniqueRates.map((rate) => (

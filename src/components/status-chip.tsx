@@ -19,7 +19,7 @@ export function StatusChip({ invoice }: StatusChipProps) {
     case "cleared_net_of_tds": {
       const tdsRate = invoice.payments.find((p) => p.tds)?.tds?.rate ?? "2";
       return (
-        <span className="inline-flex items-center gap-1 rounded-[var(--radius-s)] bg-[var(--cleared-tint)] px-2 py-0.5 text-[11.5px] leading-4 font-medium text-[var(--cleared)] whitespace-normal max-w-[155px] xl:max-w-none">
+        <span className="inline-flex items-center gap-1 rounded-[var(--radius-s)] bg-[var(--cleared-tint)] px-2 py-0.5 text-[12px] leading-4 font-medium text-[var(--cleared)] whitespace-normal max-w-[165px] xl:max-w-none">
           <Info className="size-3.5 shrink-0" aria-hidden="true" />
           <span>Paid net of {tdsRate}% TDS, check 26AS</span>
         </span>

@@ -166,19 +166,19 @@ function InterestCalculationSection({ inv }: { inv: ReconciliationResult }) {
         <Table>
           <TableHeader>
             <TableRow className="bg-[var(--canvas)] hover:bg-[var(--canvas)]">
-              <TableHead className="text-[11px] font-medium text-[var(--ink-muted)] h-8 px-1.5">
+              <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-8 px-1.5">
                 Period
               </TableHead>
-              <TableHead className="text-[11px] font-medium text-[var(--ink-muted)] h-8 px-1 text-right">
+              <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-8 px-1 text-right">
                 Days
               </TableHead>
-              <TableHead className="text-[11px] font-medium text-[var(--ink-muted)] h-8 px-1 text-right">
+              <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-8 px-1 text-right">
                 Rate
               </TableHead>
-              <TableHead className="text-[11px] font-medium text-[var(--ink-muted)] h-8 px-1 text-right">
+              <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-8 px-1 text-right">
                 Opening
               </TableHead>
-              <TableHead className="text-[11px] font-medium text-[var(--ink-muted)] h-8 px-1.5 text-right">
+              <TableHead className="text-[12px] font-medium text-[var(--ink-muted)] h-8 px-1.5 text-right">
                 Interest
               </TableHead>
             </TableRow>
@@ -189,19 +189,19 @@ function InterestCalculationSection({ inv }: { inv: ReconciliationResult }) {
               return (
                 <React.Fragment key={`${seg.from}-${seg.to}`}>
                   <TableRow className="hover:bg-[var(--row-hover)]">
-                    <TableCell className="px-1.5 py-2 text-[11px] font-data whitespace-nowrap">
+                    <TableCell className="px-1.5 py-2 text-[12px] font-data whitespace-nowrap">
                       {formatShortDate(seg.from)}–{formatShortDate(seg.to)}
                     </TableCell>
-                    <TableCell className="px-1 py-2 text-[11px] font-data text-right">
+                    <TableCell className="px-1 py-2 text-[12px] font-data text-right">
                       {seg.days}
                     </TableCell>
-                    <TableCell className="px-1 py-2 text-[11px] font-data text-right">
+                    <TableCell className="px-1 py-2 text-[12px] font-data text-right">
                       {seg.annualRate}%
                     </TableCell>
-                    <TableCell className="px-1 py-2 text-[11px] font-data text-right whitespace-nowrap">
+                    <TableCell className="px-1 py-2 text-[12px] font-data text-right whitespace-nowrap">
                       {formatINR(seg.openingBalance)}
                     </TableCell>
-                    <TableCell className="px-1.5 py-2 text-[11px] font-data font-medium text-right whitespace-nowrap">
+                    <TableCell className="px-1.5 py-2 text-[12px] font-data font-medium text-right whitespace-nowrap">
                       {formatINR(seg.interest)}
                     </TableCell>
                   </TableRow>
@@ -209,7 +209,7 @@ function InterestCalculationSection({ inv }: { inv: ReconciliationResult }) {
                     <TableRow className="bg-[var(--canvas)] hover:bg-[var(--canvas)]">
                       <TableCell
                         colSpan={5}
-                        className="px-1.5 py-1.5 text-[11px] text-[var(--ink-muted)] whitespace-normal"
+                        className="px-1.5 py-1.5 text-[12px] text-[var(--ink-muted)] whitespace-normal"
                       >
                         {nextFrom
                           ? `Added to balance on ${formatDate(nextFrom)} (monthly rest)`
@@ -618,7 +618,7 @@ function DrawerBody({ target, caseResult }: { target: TraceableTarget; caseResul
                         )
                       }
                       title={`${step.step}: ${step.status}`}
-                      className={`px-1.5 py-0.5 rounded-[var(--radius-s)] text-[11px] font-medium cursor-pointer border ${
+                      className={`px-1.5 py-0.5 rounded-[var(--radius-s)] text-[12px] font-medium cursor-pointer border ${
                         step.status === "proven"
                           ? "bg-[var(--cleared-tint)] text-[var(--cleared)] border-transparent"
                           : step.status === "weak"

@@ -49,7 +49,7 @@ function DocIcon({ docType }: { docType: DocumentArtifact["docType"] }) {
 function DocStatusChip({ status }: { status: DocumentArtifact["status"] }) {
   if (status === "parsed") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[var(--radius-s)] bg-[var(--cleared-tint)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--cleared)] shrink-0">
+      <span className="inline-flex items-center gap-1 rounded-[var(--radius-s)] bg-[var(--cleared-tint)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--cleared)] shrink-0">
         <CheckCircle2 className="size-3" aria-hidden="true" />
         Parsed
       </span>
@@ -57,7 +57,7 @@ function DocStatusChip({ status }: { status: DocumentArtifact["status"] }) {
   }
   if (status === "needs_review") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[var(--radius-s)] bg-[var(--attention-tint)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--attention)] shrink-0">
+      <span className="inline-flex items-center gap-1 rounded-[var(--radius-s)] bg-[var(--attention-tint)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--attention)] shrink-0">
         <AlertTriangle className="size-3" aria-hidden="true" />
         Needs review
       </span>
@@ -65,14 +65,14 @@ function DocStatusChip({ status }: { status: DocumentArtifact["status"] }) {
   }
   if (status === "failed") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[var(--radius-s)] bg-[var(--overdue-tint)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--overdue)] shrink-0">
+      <span className="inline-flex items-center gap-1 rounded-[var(--radius-s)] bg-[var(--overdue-tint)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--overdue)] shrink-0">
         <XCircle className="size-3" aria-hidden="true" />
         Failed
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded-[var(--radius-s)] bg-[var(--row-hover)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)] shrink-0">
+    <span className="inline-flex items-center rounded-[var(--radius-s)] bg-[var(--row-hover)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--ink-muted)] shrink-0">
       {status === "reading" ? "Reading" : "Queued"}
     </span>
   );
@@ -112,12 +112,12 @@ function HashBadge({ sha256 }: { sha256: string }) {
         side="right"
         className="max-w-[280px] bg-[var(--surface)] text-[var(--ink)] border border-[var(--hairline-strong)] shadow-sm p-2.5 space-y-1.5"
       >
-        <div className="text-[11px] text-[var(--ink-faint)]">SHA-256 fingerprint</div>
-        <div className="font-data text-[11px] leading-4 break-all text-[var(--ink)]">{sha256}</div>
+        <div className="text-[12px] text-[var(--ink-faint)]">SHA-256 fingerprint</div>
+        <div className="font-data text-[12px] leading-4 break-all text-[var(--ink)]">{sha256}</div>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--authority)] hover:underline cursor-pointer"
+          className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--authority)] hover:underline cursor-pointer"
         >
           <Copy className="size-3" aria-hidden="true" />
           {copied ? "Copied" : "Copy full hash"}
@@ -230,7 +230,7 @@ export function EvidenceVault({ mobileOpen, onMobileOpenChange }: EvidenceVaultP
               <span className="font-data text-[13px] font-semibold text-[var(--ink)]">
                 {count}
               </span>
-              <span className="text-[10px] text-[var(--ink-faint)] truncate max-w-full px-1">
+              <span className="text-[12px] text-[var(--ink-faint)] truncate max-w-full px-1">
                 {grp.label}
               </span>
             </button>

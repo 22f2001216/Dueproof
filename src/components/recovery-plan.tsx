@@ -114,7 +114,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
             return (
               <div key={s.key} aria-hidden="true" className="absolute top-[18px] -translate-x-1/2 flex flex-col items-center" style={{ left: pct(d) }}>
                 <span className={`block size-[14px] rounded-full border-2 ${tax ? "border-[var(--overdue)]" : "border-[var(--authority)]"} ${past ? (tax ? "bg-[var(--overdue)]" : "bg-[var(--authority)]") : "bg-[var(--surface)]"}`} />
-                <span className="mt-1 whitespace-nowrap font-data text-[11px] leading-4 text-[var(--ink-faint)]">{formatShortDate(s.date)}</span>
+                <span className="mt-1 whitespace-nowrap font-data text-[12px] leading-4 text-[var(--ink-faint)]">{formatShortDate(s.date)}</span>
               </div>
             );
           })}

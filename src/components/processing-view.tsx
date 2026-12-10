@@ -129,14 +129,14 @@ export function ProcessingView({ docs, onCancel }: ProcessingViewProps) {
                     <div className="truncate font-medium text-[var(--ink)]">
                       {truncateMiddle(doc.filename, 20)}
                     </div>
-                    <div className="flex items-center gap-1 font-data text-[11px] text-[var(--ink-faint)]">
+                    <div className="flex items-center gap-1 font-data text-[12px] text-[var(--ink-faint)]">
                       <Fingerprint className="size-3 shrink-0" aria-hidden="true" />
                       <span>{shortHash(doc.sha256)}</span>
                     </div>
                   </div>
                 </div>
                 <span
-                  className={`shrink-0 rounded-[var(--radius-s)] px-1.5 py-0.5 text-[11px] font-medium ${statusClasses}`}
+                  className={`shrink-0 rounded-[var(--radius-s)] px-1.5 py-0.5 text-[12px] font-medium ${statusClasses}`}
                 >
                   {statusLabel}
                 </span>
