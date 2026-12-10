@@ -1,5 +1,6 @@
 import { DISCLAIMER, type CaseResult, type DocumentArtifact, type RecoveryDossier } from "../contracts";
 import { addDays, fmtDate } from "./dates";
+import { buyerTaxHit, taxYearEnd as taxYearEndOf } from "./leverage";
 import { D, inr, money } from "./money";
 
 const HOW: Record<string, string> = {
@@ -20,10 +21,12 @@ export function buildDossier(c: Omit<CaseResult, "dossier">, documents: Document
     const p = v.payments[0];
     return `Invoice ${v.invoiceNo} is settled (received ${inr(p.credited)} after ${p.tds!.rate}% TDS of ${inr(p.tds!.amount)}; we will confirm the credit in Form 26AS).`;
   }).join(" ");
+  const tax = buyerTaxHit(c, addDays(taxYearEndOf(c.asOf), 1));
+  const taxLine = tax.deferredDeduction === "0.00" ? "" : ` If these invoices are still unpaid on ${fmtDate(tax.yearEnd)}, ${inr(tax.deferredDeduction)} of your expenses (taxable value, excluding GST) cannot be deducted for this tax year: about ${inr(tax.extraTax)} of extra tax for this year at the ${tax.rate}% company rate, if that is your regime. The deduction returns only in the year you pay.`;
   const to = `Accounts Head, ${buyer.name}, ${buyer.address}`;
   const letters: RecoveryDossier["letters"] = [
     { tier: 1, title: "Reconciliation and tax-impact note", to, subject: `Statement of account and MSME payment position as on ${fmtDate(asOf)}`,
-      bodyMarkdown: `Dear Sir,\n\nPlease find our statement of account.${settled ? ` ${settled}` : ""}\n\n${table}\n\nAs a ${supplier.classification} enterprise (Udyam ${supplier.udyamNo}), payments to us fall under the 45-day limit in Section 15 of the MSMED Act, 2006. Under Section 37(2)(g) of the Income-tax Act, 2025 (Section 43B(h) for earlier years), your expense deduction for these invoices waits until actual payment, and the interest under Section 16 is not deductible under Section 23 of the MSMED Act. Your tax auditor will also report this interest.\n\nWe value our relationship and request settlement by ${fmtDate(addDays(asOf, 15))}.\n\n${DISCLAIMER}` },
+      bodyMarkdown: `Dear Sir,\n\nPlease find our statement of account.${settled ? ` ${settled}` : ""}\n\n${table}\n\nAs a ${supplier.classification} enterprise (Udyam ${supplier.udyamNo}), payments to us fall under the 45-day limit in Section 15 of the MSMED Act, 2006. Under Section 37(2)(g) of the Income-tax Act, 2025 (Section 43B(h) for earlier years), your expense deduction for these invoices waits until actual payment.${taxLine} The interest under Section 16 is not deductible under Section 23 of the MSMED Act. Your tax auditor will also report this interest.\n\nWe value our relationship and request settlement by ${fmtDate(addDays(asOf, 15))}.\n\n${DISCLAIMER}` },
     { tier: 2, title: "Demand notice under Sections 15 and 16, MSMED Act", to, subject: `Demand for ${inr(totals.recoverable)} including Section 16 interest`,
       bodyMarkdown: `Dear Sir,\n\nThe following amounts are overdue beyond the period allowed by Section 15 of the MSMED Act, 2006. Interest under Section 16 is compounded with monthly rests at three times the RBI Bank Rate (currently ${totals.currentAnnualRate}% p.a.).\n\n${table}\n\nPlease pay within 15 days of this notice. Interest continues to accrue daily. Failing payment, we will refer the matter to the Micro and Small Enterprises Facilitation Council through the MSME ODR portal under Section 18.\n\n${DISCLAIMER}` },
     { tier: 3, title: "ODR filing pack", to: "Micro and Small Enterprises Facilitation Council (via odr.msme.gov.in)",
