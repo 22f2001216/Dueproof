@@ -268,46 +268,57 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
         {/* Rate-coloured Section 16 interest band directly beneath overdue line */}
         {hasOverdueStretch && invoice.interestSegments.length > 0 ? (
           <div
-            className="absolute top-[79px] h-[6px] flex overflow-hidden rounded-[1px]"
+            className="absolute top-[79px] h-[6px] flex"
             style={{
               left: `${duePct!}%`,
               width: `${Math.max(0, todayPct - duePct!)}%`,
             }}
           >
-            {invoice.interestSegments.map((seg) => {
+            {invoice.interestSegments.map((seg, segIdx) => {
               const segStart = toPct(seg.from);
               const segEnd = toPct(seg.to);
               const totalBand = Math.max(todayPct - duePct!, 0.01);
               const widthPct = Math.max(((segEnd - segStart) / totalBand) * 100, 1.5);
+              const isFirst = segIdx === 0;
+              const isLast = segIdx === invoice.interestSegments.length - 1;
               return (
-                <Tooltip key={`${seg.from}-${seg.to}`}>
-                  <TooltipTrigger asChild>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openDrawer(
-                          { kind: "invoice-interest", invoiceNo: invoice.invoiceNo },
-                          e.currentTarget
-                        );
-                      }}
-                      style={{
-                        width: `${widthPct}%`,
-                        backgroundColor: getRateColor(seg.annualRate),
-                      }}
-                      aria-label={`Interest ${formatDate(seg.from)} to ${formatDate(seg.to)} at ${seg.annualRate}%: ${formatINR(seg.interest)}`}
-                      className="h-full cursor-pointer hover:opacity-85 transition-opacity border-r border-white/40 last:border-r-0"
-                    />
-                  </TooltipTrigger>
-                  <TooltipContent className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--hairline-strong)] shadow-sm px-2.5 py-1.5 text-[12px]">
-                    <div className="font-data">
-                      {formatDate(seg.from)} – {formatDate(seg.to)} ({seg.days}d)
-                    </div>
-                    <div className="font-data font-semibold">
-                      {seg.annualRate}% p.a. → {formatINR(seg.interest)}
-                    </div>
-                  </TooltipContent>
-                </Tooltip>
+                <div
+                  key={`${seg.from}-${seg.to}`}
+                  style={{ width: `${widthPct}%` }}
+                  className="relative h-full group/seg"
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{ backgroundColor: getRateColor(seg.annualRate) }}
+                    className={`block w-full h-full border-r border-white/40 group-hover/seg:opacity-85 transition-opacity ${
+                      isFirst ? "rounded-l-[1px]" : ""
+                    } ${isLast ? "rounded-r-[1px] border-r-0" : ""}`}
+                  />
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openDrawer(
+                            { kind: "invoice-interest", invoiceNo: invoice.invoiceNo },
+                            e.currentTarget
+                          );
+                        }}
+                        aria-label={`Interest ${formatDate(seg.from)} to ${formatDate(seg.to)} at ${seg.annualRate}%: ${formatINR(seg.interest)}`}
+                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 min-w-[24px] w-full min-h-[24px] h-6 bg-transparent cursor-pointer z-10 rounded-[2px] focus-visible:outline-none focus-visible:shadow-[var(--focus)]"
+                      />
+                    </TooltipTrigger>
+                    <TooltipContent className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--hairline-strong)] shadow-sm px-2.5 py-1.5 text-[12px]">
+                      <div className="font-data">
+                        {formatDate(seg.from)} – {formatDate(seg.to)} ({seg.days}d)
+                      </div>
+                      <div className="font-data font-semibold">
+                        {seg.annualRate}% p.a. → {formatINR(seg.interest)}
+                      </div>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
               );
             })}
           </div>
@@ -335,14 +346,14 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
             <div
               key={k.id}
               className="absolute -translate-x-1/2"
-              style={{ left: `${k.pct}%`, top: "67px" }}
+              style={{ left: `${k.pct}%`, top: "62px" }}
             >
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Traceable
                     target={k.target}
                     aria-label={k.tooltipLabel}
-                    className="flex flex-col items-center p-0.5 hover:bg-transparent"
+                    className="size-6 min-w-[24px] min-h-[24px] flex items-center justify-center rounded-full hover:bg-[var(--row-hover)]/70"
                   >
                     <span className={`size-3 rounded-full border block ${dotClass}`} />
                   </Traceable>
@@ -356,10 +367,10 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
                 <div
                   className={`absolute whitespace-nowrap pointer-events-none ${alignClass} ${
                     k.placement === "top"
-                      ? "bottom-5"
+                      ? "bottom-7"
                       : k.placement === "bottom-low"
-                        ? "top-11"
-                        : "top-5"
+                        ? "top-[52px]"
+                        : "top-7"
                   }`}
                 >
                   <div className="text-[11px] leading-3.5 font-medium text-[var(--ink)]">
@@ -384,12 +395,12 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
             <div
               key={pmt.eventId}
               className="absolute -translate-x-1/2"
-              style={{ left: `${pPct}%`, top: "61px" }}
+              style={{ left: `${pPct}%`, top: "60px" }}
             >
               <Traceable
                 target={{ kind: "invoice-status", invoiceNo: invoice.invoiceNo }}
                 aria-label={`Payment ${pLabel} on ${formatDate(pmt.date)}`}
-                className="flex flex-col items-center p-0.5 hover:bg-transparent"
+                className="min-w-[24px] min-h-[28px] h-7 flex items-center justify-center rounded-[var(--radius-s)] hover:bg-[var(--row-hover)]/70"
               >
                 <span className="h-6 w-[3px] rounded-full bg-[var(--cleared)] block" />
               </Traceable>
@@ -429,7 +440,7 @@ export function EvidenceRail({ invoice, asOf }: EvidenceRailProps) {
         {uniqueRates.length > 0 ? (
           <Traceable
             target={{ kind: "invoice-interest", invoiceNo: invoice.invoiceNo }}
-            className="inline-flex items-center gap-2.5 shrink-0 px-1.5 py-0.5 text-[11px] text-[var(--ink-muted)]"
+            className="min-h-[24px] min-w-[24px] inline-flex items-center gap-2.5 shrink-0 px-2 py-1 text-[11px] text-[var(--ink-muted)]"
           >
             <span>Rates:</span>
             {uniqueRates.map((rate) => (

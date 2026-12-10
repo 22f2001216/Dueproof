@@ -84,13 +84,13 @@ export function LedgerTimelineTab() {
                     isOpen ? "bg-[var(--row-hover)]/50" : ""
                   }`}
                 >
-                  <TableCell className="px-1.5 py-2.5 align-middle">
+                  <TableCell className="px-1.5 py-2 align-middle">
                     <button
                       type="button"
                       onClick={() => toggleRow(inv.invoiceNo)}
                       aria-expanded={isOpen}
                       aria-label={`${isOpen ? "Collapse" : "Expand"} evidence rail for ${inv.invoiceNo}`}
-                      className="size-7 inline-flex items-center justify-center rounded-[var(--radius-s)] text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)] cursor-pointer"
+                      className="size-7 min-w-[24px] min-h-[24px] inline-flex items-center justify-center rounded-[var(--radius-s)] text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)] cursor-pointer"
                     >
                       {isOpen ? (
                         <ChevronDown className="size-4" aria-hidden="true" />
@@ -100,56 +100,56 @@ export function LedgerTimelineTab() {
                     </button>
                   </TableCell>
 
-                  <TableCell className="px-2 py-2.5 align-middle">
+                  <TableCell className="px-2 py-2 align-middle">
                     <button
                       type="button"
                       onClick={() => toggleRow(inv.invoiceNo)}
-                      className="font-data text-[12.5px] font-medium text-[var(--ink)] hover:text-[var(--authority)] cursor-pointer text-left whitespace-nowrap rounded-[var(--radius-s)]"
+                      className="min-h-[24px] min-w-[24px] inline-flex items-center px-1 py-0.5 font-data text-[12.5px] font-medium text-[var(--ink)] hover:text-[var(--authority)] cursor-pointer text-left whitespace-nowrap rounded-[var(--radius-s)]"
                     >
                       {inv.invoiceNo}
                     </button>
                   </TableCell>
 
-                  <TableCell className="px-2 py-2.5 align-middle">
+                  <TableCell className="px-2 py-2 align-middle">
                     <Traceable
                       target={{ kind: "invoice-status", invoiceNo: inv.invoiceNo }}
-                      className="px-0.5 py-0.5"
+                      className="min-h-[24px] min-w-[24px] inline-flex items-center px-1 py-0.5"
                     >
                       <StatusChip invoice={inv} />
                     </Traceable>
                   </TableCell>
 
-                  <TableCell className="px-2 py-2.5 align-middle">
+                  <TableCell className="px-2 py-2 align-middle">
                     <Traceable
                       target={{ kind: "invoice-due-date", invoiceNo: inv.invoiceNo }}
-                      className="px-1 py-0.5 font-data text-[12.5px] text-[var(--ink)] whitespace-nowrap"
+                      className="min-h-[24px] min-w-[24px] inline-flex items-center px-1.5 py-0.5 font-data text-[12.5px] text-[var(--ink)] whitespace-nowrap"
                     >
                       {formatDate(inv.dueDate)}
                     </Traceable>
                   </TableCell>
 
-                  <TableCell className="px-2 py-2.5 align-middle text-right">
+                  <TableCell className="px-2 py-2 align-middle text-right">
                     <Traceable
                       target={{ kind: "invoice-due-date", invoiceNo: inv.invoiceNo }}
-                      className="px-1 py-0.5 font-data text-[12.5px] text-[var(--ink-muted)] whitespace-nowrap ml-auto"
+                      className="min-h-[24px] min-w-[24px] inline-flex items-center justify-end px-1.5 py-0.5 font-data text-[12.5px] text-[var(--ink-muted)] whitespace-nowrap ml-auto"
                     >
                       {inv.overdueDays}d
                     </Traceable>
                   </TableCell>
 
-                  <TableCell className="px-2 py-2.5 align-middle text-right">
+                  <TableCell className="px-2 py-2 align-middle text-right">
                     <Traceable
                       target={{ kind: "invoice-outstanding", invoiceNo: inv.invoiceNo }}
-                      className="px-1 py-0.5 font-data text-[12.5px] text-[var(--ink)] whitespace-nowrap ml-auto"
+                      className="min-h-[24px] min-w-[24px] inline-flex items-center justify-end px-1.5 py-0.5 font-data text-[12.5px] text-[var(--ink)] whitespace-nowrap ml-auto"
                     >
                       {formatINR(inv.outstanding)}
                     </Traceable>
                   </TableCell>
 
-                  <TableCell className="px-2 py-2.5 align-middle text-right">
+                  <TableCell className="px-2 py-2 align-middle text-right">
                     <Traceable
                       target={{ kind: "invoice-interest", invoiceNo: inv.invoiceNo }}
-                      className={`px-1 py-0.5 font-data text-[12.5px] whitespace-nowrap ml-auto ${
+                      className={`min-h-[24px] min-w-[24px] inline-flex items-center justify-end px-1.5 py-0.5 font-data text-[12.5px] whitespace-nowrap ml-auto ${
                         inv.interest !== "0.00"
                           ? "text-[var(--overdue)] font-medium"
                           : "text-[var(--ink-muted)]"
@@ -159,10 +159,10 @@ export function LedgerTimelineTab() {
                     </Traceable>
                   </TableCell>
 
-                  <TableCell className="px-2.5 py-2.5 align-middle text-right">
+                  <TableCell className="px-2.5 py-2 align-middle text-right">
                     <Traceable
                       target={{ kind: "invoice-total", invoiceNo: inv.invoiceNo }}
-                      className="px-1 py-0.5 font-data text-[13px] font-semibold text-[var(--ink)] whitespace-nowrap ml-auto"
+                      className="min-h-[24px] min-w-[24px] inline-flex items-center justify-end px-1.5 py-0.5 font-data text-[13px] font-semibold text-[var(--ink)] whitespace-nowrap ml-auto"
                     >
                       {totalClaim !== null
                         ? formatINR(totalClaim)
