@@ -3,7 +3,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { CaseResult } from "../contracts";
-import { checkRebuttal, RebutAnswer, type Lang, type Rebuttal } from "./rebut-check";
+import { RebutAnswer, type Lang } from "./rebut-check";
 
 export * from "./rebut-check";
 
@@ -17,10 +17,6 @@ Rules:
 - verdict: "answerable" if the evidence fully answers the excuse, "partly" if only in part, "not_answerable" if it does not (then say plainly what proof is missing, with no points that overclaim).
 - Language: write points and reply in the language asked for. For Hindi use simple everyday Hindi in Devanagari, the way a shop owner writes on WhatsApp; common English business words (invoice, payment, MSME) may stay in English.`;
 
-
-export async function answerExcuse(c: CaseResult, excuse: string, lang: Lang, client = new Anthropic(), signal?: AbortSignal): Promise<Rebuttal> {
-  return checkRebuttal(c, await askClaude(c, excuse, lang, client, signal));
-}
 
 // Raw model answer, before the checks; exported so the demo recording stores exactly what Claude said.
 export async function askClaude(c: CaseResult, excuse: string, lang: Lang, client = new Anthropic(), signal?: AbortSignal): Promise<RebutAnswer> {
