@@ -1,0 +1,20 @@
+[
+  {
+    "effectiveFrom": "2025-12-05",
+    "bankRate": "5.50",
+    "source": "RBI MPC resolution, 5 Dec 2025: https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61749",
+    "verified": true
+  },
+  {
+    "effectiveFrom": "2026-10-07",
+    "bankRate": "5.75",
+    "source": "Derived: repo hiked to 5.50% on 7 Oct 2026, Bank Rate = MSF = repo + 0.25%. Verify on rbi.org.in",
+    "verified": false
+  },
+  {
+    "effectiveFrom": "2026-12-04",
+    "bankRate": "6.25",
+    "source": "RBI MPC, 4 Dec 2026, reported in press (repo 6.00%). Secondary sources conflicted; verify on rbi.org.in",
+    "verified": false
+  }
+]
