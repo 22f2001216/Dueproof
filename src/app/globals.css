@@ -1,26 +1,117 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: var(--radius-s);
+  --radius-md: var(--radius-m);
+  --radius-lg: var(--radius-m);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* DueProof forensic tokens */
+  --canvas: #F8FAFC;
+  --surface: #FFFFFF;
+  --hairline: #E2E8F0;
+  --hairline-strong: #CBD5E1;
+  --row-hover: #F1F5F9;
+
+  --ink: #0F172A;
+  --ink-muted: #475569;
+  --ink-faint: #64748B;
+
+  --authority: #1E3A8A;
+  --authority-tint: #EEF2FF;
+
+  --cleared: #047857;
+  --cleared-tint: #ECFDF5;
+  --attention: #B45309;
+  --attention-tint: #FFFBEB;
+  --overdue: #BE123C;
+  --overdue-tint: #FFF1F2;
+
+  --rate-1: #FDA4AF;
+  --rate-2: #F43F5E;
+  --rate-3: #9F1239;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--authority);
+
+  /* shadcn semantic mapping */
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--authority);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--row-hover);
+  --secondary-foreground: var(--ink);
+  --muted: var(--row-hover);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--authority-tint);
+  --accent-foreground: var(--authority);
+  --destructive: var(--overdue);
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
+  --ring: var(--authority);
+  --radius: var(--radius-m);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-data {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.traceable-trigger:focus-visible,
+button:focus-visible,
+[role="tab"]:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
