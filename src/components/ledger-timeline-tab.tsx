@@ -173,7 +173,7 @@ export function LedgerTimelineTab() {
 
                 {isOpen ? (
                   <TableRow className="hover:bg-transparent">
-                    <TableCell colSpan={8} className="p-0">
+                    <TableCell colSpan={8} className="p-0 whitespace-normal">
                       <EvidenceRail invoice={inv} asOf={caseResult.asOf} />
                     </TableCell>
                   </TableRow>
