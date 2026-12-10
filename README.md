@@ -1,6 +1,6 @@
 # DueProof
 
-DueProof turns a supplier's folder of purchase orders, tax invoices, delivery proofs, bank statements, emails, and WhatsApp exports into a cited MSME delayed-payment recovery pack — showing what is owed, since when, how much MSMED Act Section 16 interest has accrued, what proof is missing, and three escalating recovery notices.
+DueProof turns a supplier's folder of purchase orders, tax invoices, delivery proofs, bank statements, emails, and WhatsApp exports into a cited MSME delayed-payment recovery pack, showing what is owed, since when, how much MSMED Act Section 16 interest has accrued, what proof is missing, and three escalating recovery notices.
 
 > **Evidence preparation and reconciliation tool.** Review with your CA or advocate before sending or filing. Not legal advice.
 
@@ -22,7 +22,7 @@ DueProof turns a supplier's folder of purchase orders, tax invoices, delivery pr
 
 ## Running the demo
 
-The demo replays a synthetic 15-document case (`Shree Ganesh Precision Works vs Vardhan Auto Systems Pvt Ltd`, as of `10 Dec 2026`) from committed fixtures — no API key or internet connection required.
+The demo replays a synthetic 15-document case (`Shree Ganesh Precision Works vs Vardhan Auto Systems Pvt Ltd`, as of `10 Dec 2026`) from committed fixtures. No API key or internet connection required.
 
 ```bash
 npm install
@@ -39,7 +39,7 @@ Open [http://localhost:3000](http://localhost:3000) and click **Load demo case (
 
 ### Optional live extraction
 
-To run Stage A extraction on your own uploaded files (`POST /api/extract`), set `ANTHROPIC_API_KEY` in `.env.local` (or authenticate with `ant auth login`), then upload or drop files on the start screen.
+To run Stage A extraction on your own uploaded files (`POST /api/extract`), set `ANTHROPIC_API_KEY` in `.env.local` (never commit it), then upload or drop files on the start screen.
 
 ## How the numbers are verified
 
