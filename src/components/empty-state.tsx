@@ -75,8 +75,8 @@ export function EmptyState({
     }
 
     let raf = 0;
-    const startDelay = 340;
-    const countDuration = 520; // Total entrance finishes in 860 ms (< 900 ms)
+    const startDelay = 240;
+    const countDuration = 460; // Total entrance finishes in 700 ms (< 900 ms)
     const mountedAt = performance.now();
 
     const tick = (now: number) => {
@@ -265,13 +265,13 @@ export function EmptyState({
             </span>
             <Traceable
               target={{ kind: "summary-recoverable" }}
-              aria-label={`Inspect ${targetDisplay} recoverable claim working`}
               className="px-2 py-1 inline-flex items-baseline gap-2"
             >
               <span className="font-data text-[30px] xl:text-[36px] leading-[36px] xl:leading-[42px] font-semibold text-[var(--ink)] tracking-tight">
                 {displayAmount}
               </span>
               <span className="text-[14px] font-medium text-[var(--ink-muted)]">recoverable</span>
+              <span className="sr-only">, open claim working</span>
             </Traceable>
           </div>
         </section>
