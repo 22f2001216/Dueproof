@@ -6,6 +6,7 @@ import { FIELD_KEYS, StageAOutput } from "../src/extract/schema";
 import { documentText, locate } from "../src/extract/verify";
 import { runExtraction, type Reader, type UploadedFile } from "../src/extract/pipeline";
 import { GET } from "../src/app/api/demo/route";
+import { GET as demoFile } from "../src/app/api/demo/files/[name]/route";
 
 const root = (p: string) => new URL(`../${p}`, import.meta.url);
 const ex = JSON.parse(readFileSync(root("fixtures/extraction.demo.json"), "utf8"));
@@ -114,5 +115,21 @@ describe("cancel", () => {
     expect(seen.length).toBe(5); // the first batch was already in flight
     expect(seen.every((s) => s === ctl.signal)).toBe(true);
     expect(lines.some((l) => l.type === "result")).toBe(false);
+  });
+});
+
+describe("demo originals route", () => {
+  const get = (name: string) => demoFile(new Request("http://x"), { params: Promise.resolve({ name }) });
+  it("serves a demo-pack file whose bytes match the manifest hash", async () => {
+    const doc = ex.documents.find((d: any) => d.filename === "05_INV_SGP-26-27-102.pdf");
+    const res = await get(doc.filename);
+    expect(res.status).toBe(200);
+    const hash = (await import("node:crypto")).createHash("sha256").update(new Uint8Array(await res.arrayBuffer())).digest("hex");
+    expect(hash).toBe(doc.sha256);
+  });
+  it("refuses anything not in the demo manifest", async () => {
+    expect((await get("../package.json")).status).toBe(404);
+    expect((await get("..%2Ffixtures%2Fextraction.demo.json")).status).toBe(404);
+    expect((await get("nope.pdf")).status).toBe(404);
   });
 });

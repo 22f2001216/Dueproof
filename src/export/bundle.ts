@@ -74,6 +74,16 @@ export async function exportRecoveryPackZip(
       originals?.file(file.name, file);
     }
   } else {
+    if (caseResult.synthetic) {
+      // Demo case: add the synthetic pack's originals, only where the bytes still match the manifest hash.
+      for (const m of caseResult.dossier.manifest) {
+        const res = await fetch(`/api/demo/files/${encodeURIComponent(m.filename)}`);
+        if (!res.ok) continue;
+        const bytes = await res.arrayBuffer();
+        const hex = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (x) => x.toString(16).padStart(2, "0")).join("");
+        if (hex === m.sha256) zip.file(`originals/${m.filename}`, bytes);
+      }
+    }
     const indexLines = [
       `Case: ${caseResult.supplier.name} vs ${caseResult.buyer.name}`,
       `As of: ${caseResult.asOf}`,
