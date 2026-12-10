@@ -59,6 +59,18 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
 
   const now = days[Math.min(offset, span)];
   const afterCliff = now.tax.extraTax !== "0.00";
+  const prevAfterCliffRef = React.useRef(false);
+  const [taxJumpActive, setTaxJumpActive] = React.useState(false);
+
+  React.useEffect(() => {
+    if (afterCliff && !prevAfterCliffRef.current && !reducedMotion()) {
+      setTaxJumpActive(true);
+      const timer = window.setTimeout(() => setTaxJumpActive(false), 450);
+      prevAfterCliffRef.current = afterCliff;
+      return () => window.clearTimeout(timer);
+    }
+    prevAfterCliffRef.current = afterCliff;
+  }, [afterCliff]);
   const taxYear = `${Number(yearEnd.slice(0, 4)) - 1}-${yearEnd.slice(2, 4)}`;
   const fullTax = days[Math.min(cliff, span)].tax;
   const pct = (d: number) => `${(100 * d) / span}%`;
@@ -96,13 +108,13 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
   };
 
   return (
-    <div className="space-y-4">
-      <section aria-labelledby="payby-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-5">
+    <div className="space-y-8">
+      <section aria-labelledby="payby-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-6">
         <h2 id="payby-heading" className="text-[20px] leading-[28px] font-semibold text-[var(--ink)]">
           If {buyer} pays on <span className="font-data">{formatDate(now.day)}</span>
         </h2>
 
-        <div className="mt-3 flex flex-wrap items-end gap-x-10 gap-y-2">
+        <div className="mt-4 flex flex-wrap items-end gap-x-12 gap-y-3">
           <div>
             <p className="text-[12px] leading-4 text-[var(--ink-faint)]">They owe you</p>
             <Traceable target={{ kind: "plan-claim", payDate: now.day }} aria-label={`How ${formatINR(now.claim.recoverable)} is worked out`} className="block font-data text-[32px] leading-10 font-semibold text-[var(--ink)]">{formatINR(now.claim.recoverable)}</Traceable>
@@ -114,7 +126,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
           <div>
             <p className="text-[12px] leading-4 text-[var(--ink-faint)]">Extra tax {short} pays for {taxYear}</p>
             <Traceable target={{ kind: "plan-tax", payDate: now.day }} aria-label={`How the extra tax of ${formatINR(now.tax.extraTax)} is worked out`}
-              className={`block font-data text-[32px] leading-10 font-semibold ${afterCliff ? "text-[var(--overdue)]" : "text-[var(--ink-faint)]"}`}>
+              className={`inline-block rounded-[var(--radius-s)] px-1 -mx-1 font-data text-[32px] leading-10 font-semibold ${afterCliff ? "text-[var(--overdue)]" : "text-[var(--ink-faint)]"} ${taxJumpActive ? "tax-cliff-pop" : ""}`}>
               {formatINR(now.tax.extraTax)}
             </Traceable>
             <p className="text-[14px] leading-5 text-[var(--ink-muted)]">
@@ -158,8 +170,8 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
         </p>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <section aria-labelledby="cost-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-5">
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section aria-labelledby="cost-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-6">
           <h2 id="cost-heading" className="text-[16px] leading-6 font-semibold text-[var(--ink)]">What waiting costs {short}</h2>
           <dl className="mt-3 divide-y divide-[var(--hairline)]">
             {([
@@ -176,7 +188,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
           </dl>
         </section>
 
-        <section aria-labelledby="steps-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-5">
+        <section aria-labelledby="steps-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-6">
           <h2 id="steps-heading" className="text-[16px] leading-6 font-semibold text-[var(--ink)]">Your next steps</h2>
           <ol className="mt-3 divide-y divide-[var(--hairline)]">
             {plan.map((s) => (

@@ -49,12 +49,12 @@ export function SummaryStrip() {
         {/* 2. Principal */}
         <Traceable
           target={{ kind: "summary-principal" }}
-          className="px-4 py-2.5 lg:py-2 flex flex-col justify-center lg:flex-1 min-w-0"
+          className="px-4 py-2.5 lg:py-2 flex flex-col justify-center lg:flex-[0.9] min-w-0"
         >
           <span className="text-[12px] leading-4 text-[var(--ink-faint)]">
             Principal outstanding
           </span>
-          <span className="mt-0.5 font-data text-[20px] leading-7 font-semibold text-[var(--ink)] truncate">
+          <span className="mt-0.5 font-data text-[16px] xl:text-[18px] leading-6 font-medium text-[var(--ink)] truncate">
             {formatINR(caseResult.totals.principal)}
           </span>
         </Traceable>
@@ -62,11 +62,11 @@ export function SummaryStrip() {
         {/* 3. Interest */}
         <Traceable
           target={{ kind: "summary-interest" }}
-          className="px-4 py-2.5 lg:py-2 flex flex-col justify-center lg:flex-1 min-w-0"
+          className="px-4 py-2.5 lg:py-2 flex flex-col justify-center lg:flex-[0.95] min-w-0"
         >
           <span className="text-[12px] leading-4 text-[var(--ink-faint)]">Section 16 interest</span>
           <div className="mt-0.5 flex items-baseline gap-2 flex-wrap">
-            <span className="font-data text-[20px] leading-7 font-semibold text-[var(--overdue)]">
+            <span className="font-data text-[16px] xl:text-[18px] leading-6 font-medium text-[var(--overdue)]">
               {formatINR(caseResult.totals.interest)}
             </span>
             <span className="text-[12px] text-[var(--ink-muted)] whitespace-nowrap">
@@ -75,13 +75,13 @@ export function SummaryStrip() {
           </div>
         </Traceable>
 
-        {/* 4. Recoverable (largest figure, 32px on xl) */}
+        {/* 4. Recoverable (largest figure on screen) */}
         <Traceable
           target={{ kind: "summary-recoverable" }}
-          className="px-4 py-2.5 lg:py-2 flex flex-col justify-center lg:flex-[1.25] min-w-0"
+          className="px-4 py-2.5 lg:py-2 flex flex-col justify-center lg:flex-[1.35] min-w-0"
         >
           <span className="text-[12px] leading-4 text-[var(--ink-faint)]">Total recoverable</span>
-          <span className="mt-0.5 font-data text-[26px] xl:text-[32px] leading-[32px] xl:leading-[40px] font-semibold text-[var(--ink)] tracking-tight truncate">
+          <span className="mt-0.5 font-data text-[30px] xl:text-[36px] leading-[36px] xl:leading-[44px] font-semibold text-[var(--ink)] tracking-tight truncate">
             {formatINR(caseResult.totals.recoverable)}
           </span>
         </Traceable>
@@ -89,11 +89,11 @@ export function SummaryStrip() {
         {/* 5. Evidence completeness */}
         <Traceable
           target={{ kind: "summary-evidence" }}
-          className="px-4 py-2.5 lg:py-2 flex flex-col justify-center lg:w-[195px] lg:shrink-0 md:col-span-2 lg:col-span-1"
+          className="px-4 py-2.5 lg:py-2 flex flex-col justify-center lg:w-[190px] lg:shrink-0 md:col-span-2 lg:col-span-1"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-[12px] leading-4 text-[var(--ink-faint)]">Evidence</span>
-            <span className="font-data text-[16px] leading-5 font-semibold text-[var(--ink)]">
+            <span className="font-data text-[15px] leading-5 font-medium text-[var(--ink)]">
               {caseResult.totals.evidenceCompleteness}%
             </span>
           </div>

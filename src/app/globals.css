@@ -120,6 +120,26 @@ a:focus-visible {
   animation: hero-card-settle 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes tax-cliff-pop {
+  0% {
+    transform: scale(1);
+    background-color: var(--overdue-tint);
+  }
+  45% {
+    transform: scale(1.06);
+    background-color: var(--overdue-tint);
+  }
+  100% {
+    transform: scale(1);
+    background-color: transparent;
+  }
+}
+
+.tax-cliff-pop {
+  transform-origin: left center;
+  animation: tax-cliff-pop 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
