@@ -29,6 +29,7 @@ export function linkInvoices(events: ExtractedEvent[], statements: BankStatement
   const invoices = events.filter((e) => e.kind === "invoice_issued" && e.refs.invoiceNo);
   const orders = events.filter((e) => e.kind === "order_placed");
   const deliveries = events.filter((e) => e.kind === "goods_delivered");
+  // shortcut: buyer matched on the first word of its name in the narration; match on GSTIN or account number when real statements arrive.
   const buyerCredits = statements.flatMap((s) => s.credits).filter((c) => buyerWord && c.narration.toUpperCase().includes(buyerWord));
 
   const links = invoices.map((inv): InvoiceLinks => {

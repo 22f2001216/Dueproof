@@ -1,6 +1,7 @@
 // Unit tests for the engine's edge cases the golden case does not exercise.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { addDays, addMonths, classifyCredit, inr, parseBankCsv, sec16Interest } from "../src/engine";
+import { addDays, addMonths, buildCase, classifyCredit, inr, parseBankCsv, sec16Interest } from "../src/engine";
 
 describe("dates", () => {
   it("addMonths counts from the original day and clamps to month end", () => {
@@ -57,5 +58,25 @@ describe("inr", () => {
   it("Indian grouping with paise and no hidden spaces", () => {
     expect(inr("652400")).toBe("₹6,52,400.00");
     expect(inr("4946.93")).toBe("₹4,946.93");
+  });
+});
+
+describe("buildCase legal branches the golden case does not reach", () => {
+  const ex = JSON.parse(readFileSync(new URL("../fixtures/extraction.demo.json", import.meta.url), "utf8"));
+  const csv = readFileSync(new URL("../demo-pack/12_Bank_Statement_01Jun-10Dec-2026.csv", import.meta.url), "utf8");
+  const run = (events = ex.events, text = csv) => buildCase({ ...ex, events, statements: [parseBankCsv("doc-12", text)] });
+  const inv = (r: ReturnType<typeof run>, n: string) => r.invoices.find((i) => i.invoiceNo === `SGP/26-27/${n}`)!;
+
+  it("a part payment after the due date warns and claims interest only on the outstanding part", () => {
+    const r = inv(run(ex.events, csv.replace("2026-08-10,RTGS", "2026-08-20,RTGS")), "102");
+    expect(r.checks.filter((c) => c.id.startsWith("late-102")).map((c) => c.result)).toEqual(["warn"]);
+    expect([r.outstanding, r.interest]).toEqual(["86000.00", "4946.93"]);
+  });
+
+  it("an unresolved written objection makes the invoice disputed with no interest", () => {
+    const objection = { ...ex.events[0], id: "ev-obj", kind: "written_objection", date: "2026-07-15", amount: null,
+      refs: { poNo: null, invoiceNo: "SGP/26-27/103", udyamNo: null, gstin: null }, fields: {} };
+    const r = inv(run([...ex.events, objection]), "103");
+    expect([r.status, r.acceptanceBasis, r.dueDate, r.interest]).toEqual(["disputed", "disputed", null, "0.00"]);
   });
 });
