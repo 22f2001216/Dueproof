@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { AlertTriangle, Check, FileText, Fingerprint, Loader2, X } from "lucide-react";
 import type { DocumentArtifact, ProgressStep } from "@/contracts";
 import { useCase } from "@/components/case-provider";
@@ -41,8 +42,23 @@ interface ProcessingViewProps {
   onCancel: () => void;
 }
 
+function formatElapsed(totalSeconds: number): string {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  return `${mins}:${String(secs).padStart(2, "0")}`;
+}
+
 export function ProcessingView({ docs, onCancel }: ProcessingViewProps) {
   const { progressEvents, streamError } = useCase();
+  const [elapsedSec, setElapsedSec] = React.useState(0);
+
+  React.useEffect(() => {
+    const startedAt = Date.now();
+    const id = window.setInterval(() => {
+      setElapsedSec(Math.floor((Date.now() - startedAt) / 1000));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const latest = progressEvents.at(-1);
   const currentPct = latest?.pct ?? 0;
@@ -55,6 +71,7 @@ export function ProcessingView({ docs, onCancel }: ProcessingViewProps) {
   const readingDocs = new Set(
     progressEvents.filter((e) => e.step === "reading" && e.docId).map((e) => e.docId!)
   );
+  const readCount = currentRank > 2 ? docs.length : readingDocs.size;
   const lastReadingDocId = [...progressEvents]
     .reverse()
     .find((e) => e.step === "reading" && e.docId)?.docId;
@@ -155,6 +172,15 @@ export function ProcessingView({ docs, onCancel }: ProcessingViewProps) {
                 Hashing originals, extracting verbatim excerpts, and running deterministic Section 16
                 reconciliation.
               </p>
+              <div className="mt-2.5 flex flex-wrap items-center gap-5 text-[13px] text-[var(--ink-muted)]">
+                <span>
+                  <span className="font-data text-[var(--ink)]">{readCount}</span> of{" "}
+                  <span className="font-data text-[var(--ink)]">{docs.length}</span> read
+                </span>
+                <span>
+                  Elapsed <span className="font-data text-[var(--ink)]">{formatElapsed(elapsedSec)}</span>
+                </span>
+              </div>
             </div>
             <Button
               type="button"
@@ -192,11 +218,17 @@ export function ProcessingView({ docs, onCancel }: ProcessingViewProps) {
               if (step.key === "hashing") {
                 if (isDone) statusMeta = `${docs.length} of ${docs.length}`;
                 else if (isNow) statusMeta = `${hashedDocs.size} of ${docs.length}`;
+              } else if (step.key === "reading") {
+                if (isDone) statusMeta = `${docs.length} of ${docs.length} read`;
+                else if (isNow) {
+                  const activeFile =
+                    nowEvent?.docId && docById.get(nowEvent.docId)?.filename;
+                  statusMeta = activeFile
+                    ? `${readCount} of ${docs.length} read (${activeFile})`
+                    : `${readCount} of ${docs.length} read`;
+                }
               } else if (isNow && nowEvent) {
-                statusMeta =
-                  nowEvent.docId && docById.get(nowEvent.docId)
-                    ? `Reading ${docById.get(nowEvent.docId)!.filename}`
-                    : nowEvent.message;
+                statusMeta = nowEvent.message;
               }
 
               return (
