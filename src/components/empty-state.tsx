@@ -40,13 +40,6 @@ function HeroDocIcon({ docType }: { docType: DocumentArtifact["docType"] }) {
   }
 }
 
-const countUpFormatter = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
 export function EmptyState({
   demoDocs,
   demoRecoverable,
@@ -57,49 +50,6 @@ export function EmptyState({
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const [dragOver, setDragOver] = React.useState(false);
   const targetDisplay = formatINR(demoRecoverable);
-  const [displayAmount, setDisplayAmount] = React.useState(targetDisplay);
-
-  React.useEffect(() => {
-    if (
-      typeof window === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setDisplayAmount(targetDisplay);
-      return;
-    }
-
-    const numericTarget = Number(demoRecoverable);
-    if (!Number.isFinite(numericTarget) || numericTarget <= 0) {
-      setDisplayAmount(targetDisplay);
-      return;
-    }
-
-    let raf = 0;
-    const startDelay = 240;
-    const countDuration = 460; // Total entrance finishes in 700 ms (< 900 ms)
-    const mountedAt = performance.now();
-
-    const tick = (now: number) => {
-      const elapsed = now - mountedAt;
-      if (elapsed < startDelay) {
-        setDisplayAmount(countUpFormatter.format(0));
-        raf = requestAnimationFrame(tick);
-        return;
-      }
-      const p = Math.min(1, (elapsed - startDelay) / countDuration);
-      if (p >= 1) {
-        setDisplayAmount(targetDisplay);
-        return;
-      }
-      const eased = 1 - Math.pow(1 - p, 3);
-      setDisplayAmount(countUpFormatter.format(numericTarget * eased));
-      raf = requestAnimationFrame(tick);
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [demoRecoverable, targetDisplay]);
-
   const handleFiles = (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
     onUploadFiles(Array.from(fileList));
@@ -131,7 +81,7 @@ export function EmptyState({
               </Button>
             </div>
 
-            <div className="hidden md:block pt-3 border-t border-[var(--hairline)] space-y-2.5">
+            <div className="pt-3 border-t border-[var(--hairline)] space-y-2.5">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="text-[13px] text-[var(--ink-muted)]">
                   Or upload your own folder:
@@ -193,10 +143,6 @@ export function EmptyState({
             />
           </div>
 
-          <p className="text-[14px] text-[var(--ink-muted)] md:hidden">
-            Open on a laptop to upload and export.
-          </p>
-
           {uploadNotice ? (
             <div
               role="status"
@@ -221,7 +167,7 @@ export function EmptyState({
             </div>
           ) : null}
 
-          <p className="text-[13px] leading-5 text-[var(--ink-faint)] max-w-xl">{DISCLAIMER}</p>
+          <p className="text-[13px] leading-5 text-[var(--ink-faint)] max-w-xl text-pretty">{DISCLAIMER}</p>
         </div>
 
         {/* Right column: stack of the 15 real demo file cards + recoverable headline figure */}
@@ -236,7 +182,7 @@ export function EmptyState({
             <span>Synthetic demo data</span>
           </div>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {demoDocs.map((doc, idx) => (
               <li
                 key={doc.id}
@@ -268,7 +214,7 @@ export function EmptyState({
               className="px-2 py-1 inline-flex items-baseline gap-2"
             >
               <span className="font-data text-[30px] xl:text-[36px] leading-[36px] xl:leading-[42px] font-semibold text-[var(--ink)] tracking-tight">
-                {displayAmount}
+                {targetDisplay}
               </span>
               <span className="text-[14px] font-medium text-[var(--ink-muted)]">recoverable</span>
               <span className="sr-only">, open claim working</span>

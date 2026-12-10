@@ -3,7 +3,7 @@
 import { AlertTriangle, CheckCircle2, Info, XCircle } from "lucide-react";
 import { useCase } from "@/components/case-provider";
 import { Traceable } from "@/components/traceable";
-import { formatINR } from "@/lib/format";
+import { formatINR, formatShortDate } from "@/lib/format";
 
 export function SummaryStrip() {
   const { caseResult } = useCase();
@@ -64,7 +64,7 @@ export function SummaryStrip() {
           target={{ kind: "summary-interest" }}
           className="px-4 py-2.5 lg:py-2 flex flex-col justify-center lg:flex-[0.95] min-w-0"
         >
-          <span className="text-[12px] leading-4 text-[var(--ink-faint)]">Section 16 interest</span>
+          <span className="text-[12px] leading-4 text-[var(--ink-faint)]">Interest to {formatShortDate(caseResult.asOf)}</span>
           <div className="mt-0.5 flex items-baseline gap-2 flex-wrap">
             <span className="font-data text-[16px] xl:text-[18px] leading-6 font-medium text-[var(--overdue)]">
               {formatINR(caseResult.totals.interest)}

@@ -19,7 +19,6 @@ import { RecoveryPlan } from "@/components/recovery-plan";
 import { RebutTab } from "@/components/rebut-tab";
 import { Button } from "@/components/ui/button";
 import { downloadSingleLetterPdf } from "@/export/bundle";
-import { shortHash } from "@/lib/format";
 import { hashFilesInBrowser, replayDemoStream, streamLiveExtract } from "@/lib/stream";
 
 interface WorkbenchInnerProps {
@@ -156,14 +155,9 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
     } catch (err) {
       setIsProcessing(false);
       if ((err as Error).name !== "AbortError") {
-        const firstHash = hashed[0] ? shortHash(hashed[0].sha256) : "";
         const baseMsg =
           err instanceof Error ? err.message : "Upload extraction is currently unavailable.";
-        setUploadNotice(
-          `Hashed ${files.length} file${files.length === 1 ? "" : "s"} in your browser${
-            firstHash ? ` (${firstHash}…)` : ""
-          }. ${baseMsg}`
-        );
+        setUploadNotice(`${baseMsg} Try again, or load the demo case to see how it works.`);
       }
     } finally {
       if (!controller.signal.aborted) {
@@ -264,11 +258,11 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
                   </Button>
                 </div>
 
-                <TabsContent value="plan" className="mt-0">
+                <TabsContent value="plan" forceMount className="mt-0 data-[state=inactive]:hidden">
                   <RecoveryPlan onOpenLetters={() => setActiveTab("dossier")} onOpenGraph={() => setActiveTab("graph")} />
                 </TabsContent>
 
-                <TabsContent value="rebut" className="mt-0">
+                <TabsContent value="rebut" forceMount className="mt-0 data-[state=inactive]:hidden">
                   <RebutTab />
                 </TabsContent>
 

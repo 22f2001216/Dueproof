@@ -12,7 +12,7 @@ import type { Lang } from "@/extract/rebut-check";
 const STEP_LABEL: Record<PlanStep["key"], string> = {
   tier1: "Send letter 1: statement and tax note",
   tier2: "Send letter 2: demand notice",
-  file: "File on the MSME ODR portal",
+  file: "File with the MSME council online (ODR portal)",
   taxYearEnd: "Buyer's tax year ends",
   councilDecision: "Council decision due",
 };
@@ -42,22 +42,25 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
   const [offset, setOffset] = React.useState(0);
   const [copiedWhatsapp, setCopiedWhatsapp] = React.useState(false);
   const [whatsappLang, setWhatsappLang] = React.useState<Lang>("en");
+  const [showAllSteps, setShowAllSteps] = React.useState(false);
   const touched = React.useRef(false);
+  const sweepRaf = React.useRef(0);
+  React.useEffect(() => () => cancelAnimationFrame(sweepRaf.current), []);
 
-  // The page's one orchestrated moment: the pay date sweeps from today to the day after the tax year ends.
-  React.useEffect(() => {
+  // The page's one orchestrated moment, on request: the pay date sweeps from today to the day after the tax year ends.
+  const showTaxJump = () => {
+    cancelAnimationFrame(sweepRaf.current);
+    touched.current = false;
     if (reducedMotion()) { setOffset(cliff); return; }
-    let raf = 0;
     const start = performance.now(), ms = 1600;
     const tick = (t: number) => {
       if (touched.current) return;
       const p = Math.max(0, Math.min(1, (t - start) / ms)) /* rAF time can precede start */, eased = 1 - Math.pow(1 - p, 3);
       setOffset(Math.round(eased * cliff));
-      if (p < 1) raf = requestAnimationFrame(tick);
+      if (p < 1) sweepRaf.current = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [cliff]);
+    sweepRaf.current = requestAnimationFrame(tick);
+  };
 
   const now = days[Math.min(offset, span)];
   const afterCliff = now.tax.extraTax !== "0.00";
@@ -120,20 +123,33 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
         ? <>Fix proof first for <span className="font-data">{s.blockers.join(", ")}</span>.</>
         : "Attach the letters, the evidence manifest and the original files.";
       case "taxYearEnd": return <>Still unpaid after this, {short} pays about <Traceable inline target={{ kind: "plan-tax", payDate: days[Math.min(cliff, span)].day }} className="font-data">{formatINR(fullTax.extraTax)}</Traceable> more tax for {taxYear}.</>;
-      case "councilDecision": return "The council must decide within 90 days of the reference (MSMED Act s.18(5)).";
+      case "councilDecision": return "The council has 90 days to decide once your case is referred (MSMED Act s.18(5)).";
     }
   };
 
   return (
     <div className="space-y-8">
       <section aria-labelledby="payby-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-6">
-        <h2 id="payby-heading" className="text-[20px] leading-[28px] font-semibold text-[var(--ink)]">
-          If {buyer} pays on <span className="font-data">{formatDate(now.day)}</span>
-        </h2>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h2 id="payby-heading" className="text-[20px] leading-[28px] font-semibold text-[var(--ink)] text-balance">
+            If {buyer} pays on <span className="font-data">{formatDate(now.day)}</span>
+          </h2>
+          {offset === 0 ? (
+            <button type="button" onClick={showTaxJump}
+              className="min-h-9 inline-flex items-center rounded-[var(--radius-s)] border border-[var(--overdue)] bg-[var(--surface)] px-3 text-[13px] font-medium text-[var(--overdue)] hover:bg-[var(--overdue-tint)] focus-visible:outline-none focus-visible:shadow-[var(--focus)] cursor-pointer">
+              Show the {formatShortDate(yearEnd)} tax jump
+            </button>
+          ) : (
+            <button type="button" onClick={() => { touched.current = true; cancelAnimationFrame(sweepRaf.current); setOffset(0); }}
+              className="min-h-9 inline-flex items-center rounded-[var(--radius-s)] px-3 text-[13px] font-medium text-[var(--authority)] hover:underline underline-offset-2 focus-visible:outline-none focus-visible:shadow-[var(--focus)] cursor-pointer">
+              Back to today
+            </button>
+          )}
+        </div>
 
         <div className="mt-4 flex flex-wrap items-end gap-x-12 gap-y-3">
           <div>
-            <p className="text-[12px] leading-4 text-[var(--ink-faint)]">They owe you</p>
+            <p className="text-[13px] leading-5 text-[var(--ink-muted)]">They owe you</p>
             <Traceable target={{ kind: "plan-claim", payDate: now.day }} aria-label={`How ${formatINR(now.claim.recoverable)} is worked out`} className="block font-data text-[32px] leading-10 font-semibold text-[var(--ink)]">{formatINR(now.claim.recoverable)}</Traceable>
             <p className="text-[14px] leading-5 text-[var(--ink-muted)]">
               {now.claim.extraInterest === "0.00" ? "Principal plus Section 16 interest to today." : <>
@@ -141,7 +157,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
             </p>
           </div>
           <div>
-            <p className="text-[12px] leading-4 text-[var(--ink-faint)]">Extra tax {short} pays for {taxYear}</p>
+            <p className="text-[13px] leading-5 text-[var(--ink-muted)]">Extra tax {short} pays for {taxYear}</p>
             <Traceable target={{ kind: "plan-tax", payDate: now.day }} aria-label={`How the extra tax of ${formatINR(now.tax.extraTax)} is worked out`}
               className={`inline-block rounded-[var(--radius-s)] px-1 -mx-1 font-data text-[32px] leading-10 font-semibold ${afterCliff ? "text-[var(--overdue)]" : "text-[var(--ink-faint)]"} ${taxJumpActive ? "tax-cliff-pop" : ""}`}>
               {formatINR(now.tax.extraTax)}
@@ -167,7 +183,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
               </div>
             );
           })}
-          <span aria-hidden="true" className="absolute top-0 -translate-x-1/2 size-0 border-x-[6px] border-x-transparent border-t-[8px] border-t-[var(--ink)]" style={{ left: pct(Math.min(offset, span)) }} />
+          <span aria-hidden="true" className="pointer-events-none absolute top-[13px] z-10 -translate-x-1/2 size-[22px] rounded-full border-2 border-[var(--authority)] bg-[var(--surface)] shadow-[0_2px_6px_rgb(15_23_42/0.18)]" style={{ left: pct(Math.min(offset, span)) }} />
           <label htmlFor="payby" className="sr-only">Pay date</label>
           <input
             id="payby"
@@ -182,8 +198,8 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
           />
         </div>
 
-        <p className="mt-2 text-[12px] leading-4 text-[var(--ink-faint)]">
-          Drag along the line, or focus it and use the arrow keys, to pick a pay date. Assumes the RBI Bank Rate stays at {bankRate}% after today and that the buyer pays tax at the {fullTax.rate}% company rate.
+        <p className="mt-2 text-[13px] leading-5 text-[var(--ink-muted)] text-pretty">
+          Drag the handle, or use the arrow keys, to pick a pay date. Assumes the RBI Bank Rate stays at <span className="font-data">{bankRate}%</span> and the buyer pays company tax at <span className="font-data">{fullTax.rate}%</span>.
         </p>
       </section>
 
@@ -192,14 +208,13 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
           <h2 id="cost-heading" className="text-[16px] leading-6 font-semibold text-[var(--ink)]">What waiting costs {short}</h2>
           <dl className="mt-3 divide-y divide-[var(--hairline)]">
             {([
-              ["Section 16 interest", now.claim.interest, "plan-claim", now.day, `Compounds monthly at ${c.totals.currentAnnualRate}% a year, three times the RBI Bank Rate.`],
-              ["Never tax-deductible", now.tax.nonDeductibleInterest, "plan-claim", now.day, "MSMED Act s.23: the buyer cannot deduct this interest in any year."],
-              [`Extra tax for ${taxYear}`, fullTax.extraTax, "plan-tax", days[Math.min(cliff, span)].day, `If unpaid on ${formatDate(yearEnd)}: s.37(2)(g) Income-tax Act 2025 (s.43B(h) before) defers the deduction for unpaid invoices, taxable value only.`],
+              [`Late-payment interest to ${formatShortDate(now.day)}`, now.claim.interest, "plan-claim", now.day, `Grows every month at ${c.totals.currentAnnualRate}% a year, three times the RBI Bank Rate. The buyer can never claim this interest as a business expense (MSMED Act s.23).`],
+              [`Extra tax for ${taxYear}`, fullTax.extraTax, "plan-tax", days[Math.min(cliff, span)].day, `If still unpaid on ${formatDate(yearEnd)}, the buyer cannot deduct these invoices from this year's profit, so pays more tax now (Income-tax Act 2025 s.37(2)(g), earlier s.43B(h)).`],
             ] as const).map(([label, value, kind, payDate, note]) => (
               <div key={label} className="py-3 grid grid-cols-[1fr_auto] gap-x-4">
                 <dt className="text-[14px] leading-5 font-medium text-[var(--ink)]">{label}</dt>
                 <dd className="text-right"><Traceable inline target={{ kind, payDate }} className="font-data text-[14px] leading-5 text-[var(--ink)]">{formatINR(value)}</Traceable></dd>
-                <dd className="col-span-2 mt-1 text-[12px] leading-4 text-[var(--ink-muted)]">{note}</dd>
+                <dd className="col-span-2 mt-1 text-[13px] leading-5 text-[var(--ink-muted)] text-pretty">{note}</dd>
               </div>
             ))}
           </dl>
@@ -208,21 +223,21 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
         <section aria-labelledby="steps-heading" className="rounded-[var(--radius-m)] border border-[var(--hairline)] bg-[var(--surface)] p-6">
           <h2 id="steps-heading" className="text-[16px] leading-6 font-semibold text-[var(--ink)]">Your next steps</h2>
           <ol className="mt-3 divide-y divide-[var(--hairline)]">
-            {plan.map((s) => (
-              <li key={s.key} className="py-3 grid grid-cols-[88px_1fr_auto] gap-x-3 items-start">
+            {(showAllSteps ? plan : plan.slice(0, 1)).map((s) => (
+              <li key={s.key} className="py-3 grid grid-cols-[72px_1fr] gap-x-3 items-start">
                 <span className="font-data text-[13px] leading-5 text-[var(--ink-muted)]">{formatShortDate(s.date)}</span>
                 <div>
                   <p className="text-[14px] leading-5 font-medium text-[var(--ink)]">{STEP_LABEL[s.key]}</p>
-                  <p className={`mt-0.5 text-[12px] leading-4 ${s.blockers.length ? "text-[var(--attention)]" : "text-[var(--ink-muted)]"}`}>{detail(s)}</p>
+                  <p className={`mt-0.5 text-[13px] leading-5 text-pretty ${s.blockers.length ? "text-[var(--attention)]" : "text-[var(--ink-muted)]"}`}>{detail(s)}</p>
                 </div>
                 {s.tier ? (
-                  <div className="flex flex-col items-end gap-1.5">
+                  <div className="col-start-2 mt-2 flex flex-wrap items-center gap-2">
                     <button type="button" onClick={s.blockers.length ? onOpenGraph : onOpenLetters}
                       className="min-h-[24px] text-[13px] leading-5 font-medium text-[var(--authority)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:shadow-[var(--focus)] rounded-[var(--radius-s)] px-1 cursor-pointer">
                       {s.blockers.length ? "See missing proof" : s.tier === 3 ? "Open filing pack" : `Open letter ${s.tier}`}
                     </button>
                     {s.key === "tier1" ? (
-                      <div className="flex flex-wrap items-center justify-end gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <div
                           role="group"
                           aria-label="WhatsApp message language"
@@ -264,10 +279,14 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
                       </div>
                     ) : null}
                   </div>
-                ) : <span />}
+                ) : null}
               </li>
             ))}
           </ol>
+          <button type="button" onClick={() => setShowAllSteps((v) => !v)} aria-expanded={showAllSteps}
+            className="mt-1 min-h-9 text-[13px] font-medium text-[var(--authority)] hover:underline underline-offset-2 focus-visible:outline-none focus-visible:shadow-[var(--focus)] rounded-[var(--radius-s)] px-1 cursor-pointer">
+            {showAllSteps ? "Show only the next step" : `See all ${plan.length} steps`}
+          </button>
         </section>
       </div>
     </div>

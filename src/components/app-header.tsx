@@ -10,7 +10,10 @@ interface AppHeaderProps {
 }
 
 export function AppHeader({ onOpenExport }: AppHeaderProps) {
-  const { caseResult, isProcessing, resetCase } = useCase();
+  const { caseResult, isProcessing, resetCase: clearCase } = useCase();
+  const resetCase = () => {
+    if (!caseResult || window.confirm("Start a new case? The current case is cleared from this page.")) clearCase();
+  };
 
   return (
     <header className="h-14 shrink-0 border-b border-[var(--hairline)] bg-[var(--surface)] px-4 lg:px-6 flex items-center justify-between gap-4">
