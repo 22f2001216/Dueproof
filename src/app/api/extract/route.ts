@@ -27,5 +27,5 @@ export async function POST(request: Request) {
   const uploads = await Promise.all(files.map(async (f) =>
     ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()), clientSha256: String(hashes[f.name] ?? "") })));
   const asOf = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); // YYYY-MM-DD, Indian date
-  return ndjsonResponse(runExtraction(uploads, claudeReader(), asOf));
+  return ndjsonResponse(runExtraction(uploads, claudeReader(), asOf, request.signal));
 }

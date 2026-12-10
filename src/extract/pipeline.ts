@@ -6,7 +6,7 @@ import type { StageAOutput } from "./schema";
 import { documentText, locate, type DocText } from "./verify";
 
 export type UploadedFile = { name: string; bytes: Uint8Array; clientSha256: string };
-export type Reader = (file: UploadedFile) => Promise<StageAOutput>;
+export type Reader = (file: UploadedFile, signal?: AbortSignal) => Promise<StageAOutput>;
 
 const MIME: Record<string, string> = {
   pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
@@ -23,7 +23,7 @@ const RANK: Partial<Record<ExtractedEvent["kind"], number>> = { udyam_registrati
 const CONCURRENCY = 5;
 const MARKER = "SYNTHETIC DEMO DOCUMENT";
 
-export async function* runExtraction(files: UploadedFile[], read: Reader, asOf: string): AsyncGenerator<StreamLine> {
+export async function* runExtraction(files: UploadedFile[], read: Reader, asOf: string, signal?: AbortSignal): AsyncGenerator<StreamLine> {
   const sorted = [...files].sort((a, b) => a.name.localeCompare(b.name));
   const total = sorted.length * 2 + 7;
   let n = 0;
@@ -50,9 +50,10 @@ export async function* runExtraction(files: UploadedFile[], read: Reader, asOf: 
   const statements = [];
   const failures: string[] = [];
   for (let i = 0; i < sorted.length; i += CONCURRENCY) {
+    if (signal?.aborted) return; // client went away: start no more billed reads
     const batch = sorted.slice(i, i + CONCURRENCY).map((f, j) => ({ f, doc: docs[i + j] }));
     const outs = await Promise.all(batch.map(({ f, doc }) =>
-      doc.mime === "text/csv" ? Promise.resolve(null) : read(f).catch((e: unknown) => e instanceof Error ? e : new Error(String(e)))));
+      doc.mime === "text/csv" ? Promise.resolve(null) : read(f, signal).catch((e: unknown) => e instanceof Error ? e : new Error(String(e)))));
     for (const [j, { f, doc }] of batch.entries()) {
       const out = outs[j];
       if (out === null) { // bank CSV is parsed in code, never by the model

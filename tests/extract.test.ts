@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { StreamLine } from "../src/contracts";
 import { FIELD_KEYS, StageAOutput } from "../src/extract/schema";
 import { documentText, locate } from "../src/extract/verify";
-import { runExtraction, type UploadedFile } from "../src/extract/pipeline";
+import { runExtraction, type Reader, type UploadedFile } from "../src/extract/pipeline";
 import { GET } from "../src/app/api/demo/route";
 
 const root = (p: string) => new URL(`../${p}`, import.meta.url);
@@ -98,5 +98,21 @@ describe("/api/demo", () => {
     const lines = (await res.text()).trim().split("\n").map((l) => StreamLine.parse(JSON.parse(l)));
     expect(lines.at(-1)).toEqual({ type: "result", case: golden });
     expect(lines.filter((l) => l.type === "progress").length).toBeGreaterThan(15);
+  });
+});
+
+describe("cancel", () => {
+  it("stops starting model reads once the request is aborted, and passes the signal to each read", async () => {
+    const ctl = new AbortController();
+    const seen: (AbortSignal | undefined)[] = [];
+    const reader: Reader = async (f, signal) => {
+      seen.push(signal);
+      ctl.abort();
+      return fakeModel(f);
+    };
+    const lines = await collect(runExtraction(upload(), reader, "2026-12-10", ctl.signal));
+    expect(seen.length).toBe(5); // the first batch was already in flight
+    expect(seen.every((s) => s === ctl.signal)).toBe(true);
+    expect(lines.some((l) => l.type === "result")).toBe(false);
   });
 });

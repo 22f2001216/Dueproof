@@ -30,7 +30,7 @@ A document may hold several events (a chat can confirm a delivery and carry remi
 type ImageType = "image/png" | "image/jpeg" | "image/webp";
 
 export function claudeReader(client = new Anthropic()): Reader {
-  return async (file) => {
+  return async (file, signal) => {
     const mime = mimeOf(file.name);
     const data = Buffer.from(file.bytes).toString("base64");
     const body = mime === "application/pdf"
@@ -46,7 +46,7 @@ export function claudeReader(client = new Anthropic()): Reader {
       system: SYSTEM,
       output_config: { effort: "medium", format: betaZodOutputFormat(StageAOutput) },
       messages: [{ role: "user", content: [{ type: "text", text: `File name: ${file.name}` }, body] }],
-    });
+    }, { signal });
     if (res.stop_reason === "refusal") throw new Error("the model declined to read it");
     if (res.stop_reason === "max_tokens") throw new Error("the answer was cut off");
     if (!res.parsed_output) throw new Error("the answer did not match the expected format");
