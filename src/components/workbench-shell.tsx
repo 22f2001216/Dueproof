@@ -16,6 +16,7 @@ import { ProvenanceDrawer } from "@/components/provenance-drawer";
 import { ExportDialog } from "@/components/export-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RecoveryPlan } from "@/components/recovery-plan";
+import { RebutTab } from "@/components/rebut-tab";
 import { Button } from "@/components/ui/button";
 import { downloadSingleLetterPdf } from "@/export/bundle";
 import { shortHash } from "@/lib/format";
@@ -217,13 +218,19 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hairline)] pb-1">
                   <TabsList
                     variant="line"
-                    className="gap-4 p-0 h-9 bg-transparent"
+                    className="gap-4 p-0 min-h-9 h-auto bg-transparent flex-wrap"
                   >
                     <TabsTrigger
                       value="plan"
                       className="px-1 pb-2 text-[14px] font-medium text-[var(--ink-muted)] data-active:text-[var(--ink)] after:bg-[var(--authority)] cursor-pointer"
                     >
                       Recovery plan
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="rebut"
+                      className="px-1 pb-2 text-[14px] font-medium text-[var(--ink-muted)] data-active:text-[var(--ink)] after:bg-[var(--authority)] cursor-pointer"
+                    >
+                      Answer an excuse
                     </TabsTrigger>
                     <TabsTrigger
                       value="ledger"
@@ -259,6 +266,10 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
 
                 <TabsContent value="plan" className="mt-0">
                   <RecoveryPlan onOpenLetters={() => setActiveTab("dossier")} onOpenGraph={() => setActiveTab("graph")} />
+                </TabsContent>
+
+                <TabsContent value="rebut" className="mt-0">
+                  <RebutTab />
                 </TabsContent>
 
                 <TabsContent value="ledger" className="mt-0">

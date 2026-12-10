@@ -4,7 +4,7 @@ import * as React from "react";
 import type { CaseResult, ProgressEvent } from "@/contracts";
 import type { TraceableTarget } from "@/lib/targets";
 
-export type WorkbenchTab = "plan" | "ledger" | "graph" | "dossier";
+export type WorkbenchTab = "plan" | "rebut" | "ledger" | "graph" | "dossier";
 
 export interface LocalFileStatus {
   id: string;
