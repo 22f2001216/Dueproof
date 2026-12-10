@@ -7,6 +7,7 @@ import { Traceable } from "@/components/traceable";
 import { addDays, daysBetween } from "@/engine/dates";
 import { actionPlan, buyerTaxHit, projectClaim, type PlanStep } from "@/engine/leverage";
 import { formatDate, formatINR, formatShortDate } from "@/lib/format";
+import type { Lang } from "@/extract/rebut-check";
 
 const STEP_LABEL: Record<PlanStep["key"], string> = {
   tier1: "Send letter 1: statement and tax note",
@@ -40,6 +41,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
 
   const [offset, setOffset] = React.useState(0);
   const [copiedWhatsapp, setCopiedWhatsapp] = React.useState(false);
+  const [whatsappLang, setWhatsappLang] = React.useState<Lang>("en");
   const touched = React.useRef(false);
 
   // The page's one orchestrated moment: the pay date sweeps from today to the day after the tax year ends.
@@ -79,12 +81,27 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
   const payByDate = formatDate(addDays(c.asOf, 15));
 
   const handleCopyWhatsapp = async () => {
-    const message = [
-      `Hi ${buyer} team,`,
-      `Gentle reminder regarding our overdue invoices totalling ${formatINR(c.totals.recoverable)} (including ${formatINR(c.totals.interest)} Section 16 interest to ${formatDate(c.asOf)}).`,
-      `Please settle by ${payByDate}. If unpaid by ${formatDate(yearEnd)}, your Section 37(2)(g) deduction of ${formatINR(fullTax.deferredDeduction)} is deferred.`,
-      `Thank you, ${c.supplier.name}`,
-    ].join("\n\n");
+    const recoverableText = formatINR(c.totals.recoverable);
+    const interestText = formatINR(c.totals.interest);
+    const asOfText = formatDate(c.asOf);
+    const yearEndText = formatDate(yearEnd);
+    const deferredText = formatINR(fullTax.deferredDeduction);
+
+    const message = (
+      whatsappLang === "hi"
+        ? [
+            `नमस्ते ${buyer} टीम,`,
+            `हमारे बकाया invoices का कुल payment ${recoverableText} है (जिसमें ${asOfText} तक Section 16 का ब्याज ${interestText} शामिल है)।`,
+            `कृपया ${payByDate} तक payment कर दें। अगर ${yearEndText} तक payment नहीं हुआ, तो आपका Section 37(2)(g) deduction (${deferredText}) अगले साल के लिए टल जाएगा।`,
+            `धन्यवाद, ${c.supplier.name}`,
+          ]
+        : [
+            `Hi ${buyer} team,`,
+            `Gentle reminder regarding our overdue invoices totalling ${recoverableText} (including ${interestText} Section 16 interest to ${asOfText}).`,
+            `Please settle by ${payByDate}. If unpaid by ${yearEndText}, your Section 37(2)(g) deduction of ${deferredText} is deferred.`,
+            `Thank you, ${c.supplier.name}`,
+          ]
+    ).join("\n\n");
 
     try {
       await navigator.clipboard.writeText(message);
@@ -205,23 +222,46 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
                       {s.blockers.length ? "See missing proof" : s.tier === 3 ? "Open filing pack" : `Open letter ${s.tier}`}
                     </button>
                     {s.key === "tier1" ? (
-                      <button
-                        type="button"
-                        onClick={handleCopyWhatsapp}
-                        className="min-h-[28px] inline-flex items-center gap-1.5 rounded-[var(--radius-s)] border border-[var(--hairline-strong)] bg-[var(--surface)] px-2.5 py-1 text-[12px] font-medium text-[var(--ink)] hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:shadow-[var(--focus)] cursor-pointer whitespace-nowrap"
-                      >
-                        {copiedWhatsapp ? (
-                          <>
-                            <Check className="size-3.5 text-[var(--cleared)]" aria-hidden="true" />
-                            Copied
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="size-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
-                            Copy WhatsApp message
-                          </>
-                        )}
-                      </button>
+                      <div className="flex flex-wrap items-center justify-end gap-1.5">
+                        <div
+                          role="group"
+                          aria-label="WhatsApp message language"
+                          className="inline-flex rounded-[var(--radius-s)] border border-[var(--hairline-strong)] bg-[var(--canvas)] p-0.5"
+                        >
+                          {(["en", "hi"] as const).map((code) => (
+                            <button
+                              key={code}
+                              type="button"
+                              onClick={() => setWhatsappLang(code)}
+                              aria-pressed={whatsappLang === code}
+                              className={`min-h-[24px] rounded-[calc(var(--radius-s)-1px)] px-2 text-[12px] leading-4 font-medium cursor-pointer ${
+                                whatsappLang === code
+                                  ? "bg-[var(--surface)] text-[var(--ink)]"
+                                  : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                              }`}
+                            >
+                              {code === "en" ? "English" : "हिन्दी"}
+                            </button>
+                          ))}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleCopyWhatsapp}
+                          className="min-h-[28px] inline-flex items-center gap-1.5 rounded-[var(--radius-s)] border border-[var(--hairline-strong)] bg-[var(--surface)] px-2.5 py-1 text-[12px] font-medium text-[var(--ink)] hover:bg-[var(--row-hover)] focus-visible:outline-none focus-visible:shadow-[var(--focus)] cursor-pointer whitespace-nowrap"
+                        >
+                          {copiedWhatsapp ? (
+                            <>
+                              <Check className="size-3.5 text-[var(--cleared)]" aria-hidden="true" />
+                              Copied
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="size-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
+                              Copy WhatsApp message
+                            </>
+                          )}
+                        </button>
+                      </div>
                     ) : null}
                   </div>
                 ) : <span />}

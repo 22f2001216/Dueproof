@@ -5,9 +5,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-latin-sans), var(--font-devanagari), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-latin-sans), var(--font-devanagari), system-ui, -apple-system, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -88,7 +88,7 @@
   body {
     background-color: var(--canvas);
     color: var(--ink);
-    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-latin-sans), var(--font-devanagari), system-ui, -apple-system, sans-serif;
   }
 }
 
