@@ -41,3 +41,7 @@ yarn-error.log*
 next-env.d.ts
 __pycache__/
 graphify-out/
+
+# submission video outputs
+video/out/
+*.mp4
