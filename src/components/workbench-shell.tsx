@@ -61,6 +61,14 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
     }, 4000);
   }, []);
 
+  const handleCancelProcessing = React.useCallback(() => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    resetCase();
+    setUploadedFiles([]);
+    setUploadNotice(null);
+  }, [resetCase]);
+
   const handleLoadDemo = async () => {
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -177,7 +185,9 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
         />
       ) : null}
 
-      {isProcessing ? <ProcessingView docs={activeProcessingDocs} /> : null}
+      {isProcessing ? (
+        <ProcessingView docs={activeProcessingDocs} onCancel={handleCancelProcessing} />
+      ) : null}
 
       {caseResult && !isProcessing ? (
         <div className="flex-1 flex flex-col min-h-0">

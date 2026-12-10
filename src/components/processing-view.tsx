@@ -1,8 +1,9 @@
 "use client";
 
-import { AlertTriangle, Check, FileText, Fingerprint, Loader2 } from "lucide-react";
+import { AlertTriangle, Check, FileText, Fingerprint, Loader2, X } from "lucide-react";
 import type { DocumentArtifact, ProgressStep } from "@/contracts";
 import { useCase } from "@/components/case-provider";
+import { Button } from "@/components/ui/button";
 import { shortHash, truncateMiddle } from "@/lib/format";
 
 const ORDERED_STEPS: Array<{ key: ProgressStep; num: number; label: string }> = [
@@ -37,9 +38,10 @@ interface ProcessingDoc {
 
 interface ProcessingViewProps {
   docs: ProcessingDoc[];
+  onCancel: () => void;
 }
 
-export function ProcessingView({ docs }: ProcessingViewProps) {
+export function ProcessingView({ docs, onCancel }: ProcessingViewProps) {
   const { progressEvents, streamError } = useCase();
 
   const latest = progressEvents.at(-1);
@@ -144,14 +146,27 @@ export function ProcessingView({ docs }: ProcessingViewProps) {
         </div>
 
         <div className="p-6 lg:p-10 max-w-2xl space-y-6">
-          <div>
-            <h1 className="text-[20px] leading-7 font-semibold text-[var(--ink)]">
-              Building verified case file
-            </h1>
-            <p className="text-[14px] text-[var(--ink-muted)] mt-1">
-              Hashing originals, extracting verbatim excerpts, and running deterministic Section 16
-              reconciliation.
-            </p>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h1 className="text-[20px] leading-7 font-semibold text-[var(--ink)]">
+                Building verified case file
+              </h1>
+              <p className="text-[14px] text-[var(--ink-muted)] mt-1">
+                Hashing originals, extracting verbatim excerpts, and running deterministic Section 16
+                reconciliation.
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onCancel}
+              aria-label="Cancel processing and return to start"
+              className="border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--row-hover)] rounded-[var(--radius-s)] h-9 px-3 text-[14px] font-medium cursor-pointer shrink-0"
+            >
+              <X className="size-4" aria-hidden="true" />
+              Cancel
+            </Button>
           </div>
 
           {streamError ? (
