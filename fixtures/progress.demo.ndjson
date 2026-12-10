@@ -1,37 +1,37 @@
-{"type": "progress", "step": "hashing", "docId": "doc-01", "message": "Fingerprinting 01_Udyam_Certificate.pdf", "pct": 3}
-{"type": "progress", "step": "hashing", "docId": "doc-02", "message": "Fingerprinting 02_PO_VAS-PO-2026-0412.pdf", "pct": 5}
-{"type": "progress", "step": "hashing", "docId": "doc-03", "message": "Fingerprinting 03_PO-B_WhatsApp_Order.png", "pct": 8}
-{"type": "progress", "step": "hashing", "docId": "doc-04", "message": "Fingerprinting 04_INV_SGP-26-27-101.pdf", "pct": 11}
-{"type": "progress", "step": "hashing", "docId": "doc-05", "message": "Fingerprinting 05_INV_SGP-26-27-102.pdf", "pct": 14}
-{"type": "progress", "step": "hashing", "docId": "doc-06", "message": "Fingerprinting 06_INV_SGP-26-27-103.pdf", "pct": 16}
-{"type": "progress", "step": "hashing", "docId": "doc-07", "message": "Fingerprinting 07_INV_SGP-26-27-104.pdf", "pct": 19}
-{"type": "progress", "step": "hashing", "docId": "doc-08", "message": "Fingerprinting 08_INV_SGP-26-27-105.pdf", "pct": 22}
-{"type": "progress", "step": "hashing", "docId": "doc-09", "message": "Fingerprinting 09_LR_for_INV-101.pdf", "pct": 24}
-{"type": "progress", "step": "hashing", "docId": "doc-10", "message": "Fingerprinting 10_LR_for_INV-102_scan.jpg", "pct": 27}
-{"type": "progress", "step": "hashing", "docId": "doc-11", "message": "Fingerprinting 11_DC_for_INV-104.pdf", "pct": 30}
-{"type": "progress", "step": "hashing", "docId": "doc-12", "message": "Fingerprinting 12_Bank_Statement_01Jun-10Dec-2026.csv", "pct": 32}
-{"type": "progress", "step": "hashing", "docId": "doc-13", "message": "Fingerprinting 13_Email_Stores_Receipt_INV-105.eml", "pct": 35}
-{"type": "progress", "step": "hashing", "docId": "doc-14", "message": "Fingerprinting 14_Email_Reminder_Thread.eml", "pct": 38}
-{"type": "progress", "step": "hashing", "docId": "doc-15", "message": "Fingerprinting 15_WhatsApp_Chat_Vardhan_Purchase.txt", "pct": 41}
-{"type": "progress", "step": "reading", "docId": "doc-01", "message": "Reading 01_Udyam_Certificate.pdf", "pct": 43}
-{"type": "progress", "step": "reading", "docId": "doc-02", "message": "Reading 02_PO_VAS-PO-2026-0412.pdf", "pct": 46}
-{"type": "progress", "step": "reading", "docId": "doc-03", "message": "Reading 03_PO-B_WhatsApp_Order.png", "pct": 49}
-{"type": "progress", "step": "reading", "docId": "doc-04", "message": "Reading 04_INV_SGP-26-27-101.pdf", "pct": 51}
-{"type": "progress", "step": "reading", "docId": "doc-05", "message": "Reading 05_INV_SGP-26-27-102.pdf", "pct": 54}
-{"type": "progress", "step": "reading", "docId": "doc-06", "message": "Reading 06_INV_SGP-26-27-103.pdf", "pct": 57}
-{"type": "progress", "step": "reading", "docId": "doc-07", "message": "Reading 07_INV_SGP-26-27-104.pdf", "pct": 59}
-{"type": "progress", "step": "reading", "docId": "doc-08", "message": "Reading 08_INV_SGP-26-27-105.pdf", "pct": 62}
-{"type": "progress", "step": "reading", "docId": "doc-09", "message": "Reading 09_LR_for_INV-101.pdf", "pct": 65}
-{"type": "progress", "step": "reading", "docId": "doc-10", "message": "Reading 10_LR_for_INV-102_scan.jpg", "pct": 68}
-{"type": "progress", "step": "reading", "docId": "doc-11", "message": "Reading 11_DC_for_INV-104.pdf", "pct": 70}
-{"type": "progress", "step": "reading", "docId": "doc-12", "message": "Reading 12_Bank_Statement_01Jun-10Dec-2026.csv", "pct": 73}
-{"type": "progress", "step": "reading", "docId": "doc-13", "message": "Reading 13_Email_Stores_Receipt_INV-105.eml", "pct": 76}
-{"type": "progress", "step": "reading", "docId": "doc-14", "message": "Reading 14_Email_Reminder_Thread.eml", "pct": 78}
-{"type": "progress", "step": "reading", "docId": "doc-15", "message": "Reading 15_WhatsApp_Chat_Vardhan_Purchase.txt", "pct": 81}
-{"type": "progress", "step": "verifying", "docId": null, "message": "Checking every excerpt against its file", "pct": 84}
-{"type": "progress", "step": "linking", "docId": null, "message": "Linking orders, invoices, deliveries and payments", "pct": 86}
-{"type": "progress", "step": "eligibility", "docId": null, "message": "Running eligibility checks", "pct": 89}
-{"type": "progress", "step": "reconciling", "docId": null, "message": "Reconciling payments and TDS", "pct": 92}
-{"type": "progress", "step": "interest", "docId": null, "message": "Calculating Section 16 interest", "pct": 95}
-{"type": "progress", "step": "dossier", "docId": null, "message": "Drafting the recovery pack", "pct": 97}
-{"type": "progress", "step": "done", "docId": null, "message": "Case ready", "pct": 100}
+{"type":"progress","step":"hashing","docId":"doc-01","message":"Fingerprinting 01_Udyam_Certificate.pdf","pct":3}
+{"type":"progress","step":"hashing","docId":"doc-02","message":"Fingerprinting 02_PO_VAS-PO-2026-0412.pdf","pct":5}
+{"type":"progress","step":"hashing","docId":"doc-03","message":"Fingerprinting 03_PO-B_WhatsApp_Order.png","pct":8}
+{"type":"progress","step":"hashing","docId":"doc-04","message":"Fingerprinting 04_INV_SGP-26-27-101.pdf","pct":11}
+{"type":"progress","step":"hashing","docId":"doc-05","message":"Fingerprinting 05_INV_SGP-26-27-102.pdf","pct":14}
+{"type":"progress","step":"hashing","docId":"doc-06","message":"Fingerprinting 06_INV_SGP-26-27-103.pdf","pct":16}
+{"type":"progress","step":"hashing","docId":"doc-07","message":"Fingerprinting 07_INV_SGP-26-27-104.pdf","pct":19}
+{"type":"progress","step":"hashing","docId":"doc-08","message":"Fingerprinting 08_INV_SGP-26-27-105.pdf","pct":22}
+{"type":"progress","step":"hashing","docId":"doc-09","message":"Fingerprinting 09_LR_for_INV-101.pdf","pct":24}
+{"type":"progress","step":"hashing","docId":"doc-10","message":"Fingerprinting 10_LR_for_INV-102_scan.jpg","pct":27}
+{"type":"progress","step":"hashing","docId":"doc-11","message":"Fingerprinting 11_DC_for_INV-104.pdf","pct":30}
+{"type":"progress","step":"hashing","docId":"doc-12","message":"Fingerprinting 12_Bank_Statement_01Jun-10Dec-2026.csv","pct":32}
+{"type":"progress","step":"hashing","docId":"doc-13","message":"Fingerprinting 13_Email_Stores_Receipt_INV-105.eml","pct":35}
+{"type":"progress","step":"hashing","docId":"doc-14","message":"Fingerprinting 14_Email_Reminder_Thread.eml","pct":38}
+{"type":"progress","step":"hashing","docId":"doc-15","message":"Fingerprinting 15_WhatsApp_Chat_Vardhan_Purchase.txt","pct":41}
+{"type":"progress","step":"reading","docId":"doc-01","message":"Reading 01_Udyam_Certificate.pdf","pct":43}
+{"type":"progress","step":"reading","docId":"doc-02","message":"Reading 02_PO_VAS-PO-2026-0412.pdf","pct":46}
+{"type":"progress","step":"reading","docId":"doc-03","message":"Reading 03_PO-B_WhatsApp_Order.png","pct":49}
+{"type":"progress","step":"reading","docId":"doc-04","message":"Reading 04_INV_SGP-26-27-101.pdf","pct":51}
+{"type":"progress","step":"reading","docId":"doc-05","message":"Reading 05_INV_SGP-26-27-102.pdf","pct":54}
+{"type":"progress","step":"reading","docId":"doc-06","message":"Reading 06_INV_SGP-26-27-103.pdf","pct":57}
+{"type":"progress","step":"reading","docId":"doc-07","message":"Reading 07_INV_SGP-26-27-104.pdf","pct":59}
+{"type":"progress","step":"reading","docId":"doc-08","message":"Reading 08_INV_SGP-26-27-105.pdf","pct":62}
+{"type":"progress","step":"reading","docId":"doc-09","message":"Reading 09_LR_for_INV-101.pdf","pct":65}
+{"type":"progress","step":"reading","docId":"doc-10","message":"Reading 10_LR_for_INV-102_scan.jpg","pct":68}
+{"type":"progress","step":"reading","docId":"doc-11","message":"Reading 11_DC_for_INV-104.pdf","pct":70}
+{"type":"progress","step":"reading","docId":"doc-12","message":"Reading 12_Bank_Statement_01Jun-10Dec-2026.csv","pct":73}
+{"type":"progress","step":"reading","docId":"doc-13","message":"Reading 13_Email_Stores_Receipt_INV-105.eml","pct":76}
+{"type":"progress","step":"reading","docId":"doc-14","message":"Reading 14_Email_Reminder_Thread.eml","pct":78}
+{"type":"progress","step":"reading","docId":"doc-15","message":"Reading 15_WhatsApp_Chat_Vardhan_Purchase.txt","pct":81}
+{"type":"progress","step":"verifying","docId":null,"message":"Checking every excerpt against its file","pct":84}
+{"type":"progress","step":"linking","docId":null,"message":"Linking orders, invoices, deliveries and payments","pct":86}
+{"type":"progress","step":"eligibility","docId":null,"message":"Running eligibility checks","pct":89}
+{"type":"progress","step":"reconciling","docId":null,"message":"Reconciling payments and TDS","pct":92}
+{"type":"progress","step":"interest","docId":null,"message":"Calculating Section 16 interest","pct":95}
+{"type":"progress","step":"dossier","docId":null,"message":"Drafting the recovery pack","pct":97}
+{"type":"progress","step":"done","docId":null,"message":"Case ready","pct":100}

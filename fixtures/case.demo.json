@@ -18,8 +18,8 @@
       "id": "doc-01",
       "filename": "01_Udyam_Certificate.pdf",
       "mime": "application/pdf",
-      "bytes": 184220,
-      "sha256": "0880dc5d9b8ade61667b38622017e362a8a344f229c4331f6ffb6ff4b15540d0",
+      "bytes": 3598,
+      "sha256": "cae9ea9da600cd0994882d3f95c22b4eb5bf53274f3552a46f27880dfbbde9f9",
       "docType": "udyam",
       "group": "udyam",
       "textLayer": true,
@@ -29,8 +29,8 @@
       "id": "doc-02",
       "filename": "02_PO_VAS-PO-2026-0412.pdf",
       "mime": "application/pdf",
-      "bytes": 96410,
-      "sha256": "c9792ae1f842dfbbc23dda209fa5dc16553ee22f3b089fb32795590f06bede95",
+      "bytes": 4679,
+      "sha256": "40bf8d8a5df6408dddc4ed57d57c8bc6976f254f1fa1b8e295096cf90d3d43fd",
       "docType": "purchase_order",
       "group": "orders",
       "textLayer": true,
@@ -40,8 +40,8 @@
       "id": "doc-03",
       "filename": "03_PO-B_WhatsApp_Order.png",
       "mime": "image/png",
-      "bytes": 212870,
-      "sha256": "5600085706ccd77553c741687f2310a56c21fc5f538f909d2f97106d4d44dfa2",
+      "bytes": 28277,
+      "sha256": "acf1cbebebfbb4cba58e40b0c63ae860510bd8ad52f87f48dce128c8bcc53e1e",
       "docType": "whatsapp_order",
       "group": "orders",
       "textLayer": false,
@@ -51,8 +51,8 @@
       "id": "doc-04",
       "filename": "04_INV_SGP-26-27-101.pdf",
       "mime": "application/pdf",
-      "bytes": 71300,
-      "sha256": "8f2e2efe589934085bfc958c82c8182b8451df020c1d973ae4c303edc9f788fd",
+      "bytes": 4948,
+      "sha256": "ddbe471a544d4546aba1193ab06278a21c97f9532d076cc45214ce2e29d60bf1",
       "docType": "tax_invoice",
       "group": "invoices",
       "textLayer": true,
@@ -62,8 +62,8 @@
       "id": "doc-05",
       "filename": "05_INV_SGP-26-27-102.pdf",
       "mime": "application/pdf",
-      "bytes": 71840,
-      "sha256": "1afd470f97c8fc24e02c42d2c0202c0d90c7c0c3470f9a86e218fe80ca5fe4b1",
+      "bytes": 4955,
+      "sha256": "337c844859bde16c146db28063417e1bb0175cf6089e45b9a3595be0903dda9d",
       "docType": "tax_invoice",
       "group": "invoices",
       "textLayer": true,
@@ -73,8 +73,8 @@
       "id": "doc-06",
       "filename": "06_INV_SGP-26-27-103.pdf",
       "mime": "application/pdf",
-      "bytes": 72115,
-      "sha256": "d6a3bedb7f978e0e5e1959a3332eabe3a875bb24cf65ee33e9adf444ca706358",
+      "bytes": 4962,
+      "sha256": "ea33021a92d35427fc3dc765866bbfc213184e0301580fcbb57363c7fdf11015",
       "docType": "tax_invoice",
       "group": "invoices",
       "textLayer": true,
@@ -84,8 +84,8 @@
       "id": "doc-07",
       "filename": "07_INV_SGP-26-27-104.pdf",
       "mime": "application/pdf",
-      "bytes": 71960,
-      "sha256": "425edef8a9c8d2fca5fac5e39adb752a2a0cc2ac5e4ba518417dd08ab2432c31",
+      "bytes": 4960,
+      "sha256": "bade2d8a92604e1c026a0f6748a497fe3a39dbaae9d382325ea7e7c0cec88b1b",
       "docType": "tax_invoice",
       "group": "invoices",
       "textLayer": true,
@@ -95,8 +95,8 @@
       "id": "doc-08",
       "filename": "08_INV_SGP-26-27-105.pdf",
       "mime": "application/pdf",
-      "bytes": 70480,
-      "sha256": "832415b327e85783de46456236b429b666a4c40249758748b2465c55b8cf6946",
+      "bytes": 4957,
+      "sha256": "e6b5ea3cfdac94e65247958a45b49633dd6769e0dd322b84b4ccdb8dd4e6cef6",
       "docType": "tax_invoice",
       "group": "invoices",
       "textLayer": true,
@@ -106,8 +106,8 @@
       "id": "doc-09",
       "filename": "09_LR_for_INV-101.pdf",
       "mime": "application/pdf",
-      "bytes": 58210,
-      "sha256": "dcb141523f4662077cdfb464dc924a7b9b8d2630ec0b54affc4098d79f467e0f",
+      "bytes": 3114,
+      "sha256": "812ebcc920d9f9f40b4d5b53b7d1ce6c738086d20413f6c99ddb38ff23202e3b",
       "docType": "lorry_receipt",
       "group": "delivery",
       "textLayer": true,
@@ -117,8 +117,8 @@
       "id": "doc-10",
       "filename": "10_LR_for_INV-102_scan.jpg",
       "mime": "image/jpeg",
-      "bytes": 1204660,
-      "sha256": "062efb973fad8154d3a8d8a495d0c641e70581ec55a9f4b660881564adbaa65f",
+      "bytes": 90773,
+      "sha256": "cb6acbab381c1ebac9a57c33a845389d48e714332f5510e92767eef0ff927adc",
       "docType": "lorry_receipt",
       "group": "delivery",
       "textLayer": false,
@@ -128,8 +128,8 @@
       "id": "doc-11",
       "filename": "11_DC_for_INV-104.pdf",
       "mime": "application/pdf",
-      "bytes": 61030,
-      "sha256": "8781c2da74f2be2192d4e38127a2bac189b5c6c3fcf78aa7c5d00cd2592b7e28",
+      "bytes": 2849,
+      "sha256": "8138b21bde2a5c98073c22bbe94d72dc7f1648d4481412e51ca804834d1f9a6a",
       "docType": "delivery_challan",
       "group": "delivery",
       "textLayer": true,
@@ -139,8 +139,8 @@
       "id": "doc-12",
       "filename": "12_Bank_Statement_01Jun-10Dec-2026.csv",
       "mime": "text/csv",
-      "bytes": 6912,
-      "sha256": "d770b09f05b9097ae97c1610eccb6227d437ab860852b000651c2f2818f9fd47",
+      "bytes": 869,
+      "sha256": "8f44d1a8d964bf6b6ae65917e606c3dd291706190c9f36ecc9c9d53c4db038e0",
       "docType": "bank_statement",
       "group": "bank",
       "textLayer": true,
@@ -150,8 +150,8 @@
       "id": "doc-13",
       "filename": "13_Email_Stores_Receipt_INV-105.eml",
       "mime": "message/rfc822",
-      "bytes": 4380,
-      "sha256": "0c74500bdfb3555da5ca5b26df8de170d07cb91aec177aa3ae39125ea6626405",
+      "bytes": 426,
+      "sha256": "8a1ae425ac7f8abe2c0f37b2bd0e65e5f32743a016608070b99665884ec53f33",
       "docType": "email",
       "group": "comms",
       "textLayer": true,
@@ -161,8 +161,8 @@
       "id": "doc-14",
       "filename": "14_Email_Reminder_Thread.eml",
       "mime": "message/rfc822",
-      "bytes": 9744,
-      "sha256": "121b938e7cb5cd877e3a77ca1f4b39fdc4448fb878b26829f1e09bf4387a11db",
+      "bytes": 748,
+      "sha256": "54cbb2ebd38d431122730b3a58c5bee7bf3622e0378d0331f8b4fd6954dde754",
       "docType": "email",
       "group": "comms",
       "textLayer": true,
@@ -172,8 +172,8 @@
       "id": "doc-15",
       "filename": "15_WhatsApp_Chat_Vardhan_Purchase.txt",
       "mime": "text/plain",
-      "bytes": 3205,
-      "sha256": "b10f33bd5bfc5a3996036b7d5dc961461d5dc7b58237c969e03746ab83d9a659",
+      "bytes": 3102,
+      "sha256": "88abfcfdaf839476d7f4c88ead231315b4bc91150131c2eb5c49c0d05c23c414",
       "docType": "whatsapp_chat",
       "group": "comms",
       "textLayer": true,
@@ -193,6 +193,7 @@
         "gstin": "27AAFFS4821M1ZQ"
       },
       "fields": {
+        "enterpriseName": "Shree Ganesh Precision Works",
         "classification": "Micro",
         "majorActivity": "Manufacturing",
         "nic2": "25",
@@ -218,6 +219,8 @@
         "gstin": "27AAACV7710R1Z5"
       },
       "fields": {
+        "buyerName": "Vardhan Auto Systems Pvt Ltd",
+        "buyerAddress": "Chakan, Pune, Maharashtra",
         "paymentTermDays": "60",
         "nature": "job work, customer-supplied castings"
       },
@@ -241,8 +244,10 @@
         "gstin": null
       },
       "fields": {
-        "nature": "job work, customer-supplied castings",
-        "rate": "160"
+        "itemCode": "BRK-22",
+        "qty": "500",
+        "rate": "160",
+        "nature": "job work, customer-supplied castings"
       },
       "source": {
         "docId": "doc-03",
@@ -267,7 +272,10 @@
         "taxableValue": "100000.00",
         "gst": "18000.00",
         "sac": "9988",
-        "pan4th": "F"
+        "itemCode": "MH-7",
+        "qty": "800",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
       },
       "source": {
         "docId": "doc-04",
@@ -292,7 +300,10 @@
         "taxableValue": "200000.00",
         "gst": "36000.00",
         "sac": "9988",
-        "pan4th": "F"
+        "itemCode": "FL-40",
+        "qty": "1600",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
       },
       "source": {
         "docId": "doc-05",
@@ -317,7 +328,10 @@
         "taxableValue": "150000.00",
         "gst": "27000.00",
         "sac": "9988",
-        "pan4th": "F"
+        "itemCode": "FL-40",
+        "qty": "1200",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
       },
       "source": {
         "docId": "doc-06",
@@ -342,7 +356,10 @@
         "taxableValue": "250000.00",
         "gst": "45000.00",
         "sac": "9988",
-        "pan4th": "F"
+        "itemCode": "MH-7",
+        "qty": "2000",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
       },
       "source": {
         "docId": "doc-07",
@@ -367,7 +384,11 @@
         "taxableValue": "80000.00",
         "gst": "14400.00",
         "sac": "9988",
-        "pan4th": "F"
+        "itemCode": "BRK-22",
+        "qty": "500",
+        "rate": "160",
+        "supplierGstin": "27AAFFS4821M1ZQ",
+        "orderDate": "2026-08-01"
       },
       "source": {
         "docId": "doc-08",
@@ -388,9 +409,7 @@
         "udyamNo": null,
         "gstin": null
       },
-      "fields": {
-        "proof": "lorry receipt"
-      },
+      "fields": {},
       "source": {
         "docId": "doc-09",
         "page": 1,
@@ -410,9 +429,7 @@
         "udyamNo": null,
         "gstin": null
       },
-      "fields": {
-        "proof": "lorry receipt (scan)"
-      },
+      "fields": {},
       "source": {
         "docId": "doc-10",
         "page": 1,
@@ -433,7 +450,8 @@
         "gstin": null
       },
       "fields": {
-        "proof": "WhatsApp message"
+        "itemCode": "FL-40",
+        "qty": "1200"
       },
       "source": {
         "docId": "doc-15",
@@ -454,9 +472,7 @@
         "udyamNo": null,
         "gstin": null
       },
-      "fields": {
-        "proof": "signed delivery challan"
-      },
+      "fields": {},
       "source": {
         "docId": "doc-11",
         "page": 1,
@@ -477,62 +493,19 @@
         "gstin": null
       },
       "fields": {
-        "proof": "buyer stores email"
+        "itemCode": "BRK-22",
+        "qty": "500"
       },
       "source": {
         "docId": "doc-13",
         "page": null,
-        "line": 9,
+        "line": 10,
         "excerpt": "Received 500 pcs BRK-22 against invoice SGP/26-27/105 in good condition.",
         "verified": true
       }
     },
     {
       "id": "ev-14",
-      "kind": "payment_received",
-      "date": "2026-07-20",
-      "amount": "116000.00",
-      "refs": {
-        "poNo": null,
-        "invoiceNo": "SGP/26-27/101",
-        "udyamNo": null,
-        "gstin": null
-      },
-      "fields": {
-        "narration": "NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101"
-      },
-      "source": {
-        "docId": "doc-12",
-        "page": null,
-        "line": 6,
-        "excerpt": "2026-07-20,NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101,,116000.00",
-        "verified": true
-      }
-    },
-    {
-      "id": "ev-15",
-      "kind": "payment_received",
-      "date": "2026-08-10",
-      "amount": "150000.00",
-      "refs": {
-        "poNo": null,
-        "invoiceNo": "SGP/26-27/102",
-        "udyamNo": null,
-        "gstin": null
-      },
-      "fields": {
-        "narration": "RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102"
-      },
-      "source": {
-        "docId": "doc-12",
-        "page": null,
-        "line": 9,
-        "excerpt": "2026-08-10,RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102,,150000.00",
-        "verified": true
-      }
-    },
-    {
-      "id": "ev-16",
       "kind": "reminder_sent",
       "date": "2026-09-02",
       "amount": null,
@@ -554,7 +527,7 @@
       }
     },
     {
-      "id": "ev-17",
+      "id": "ev-15",
       "kind": "reminder_sent",
       "date": "2026-09-12",
       "amount": null,
@@ -570,13 +543,13 @@
       "source": {
         "docId": "doc-14",
         "page": null,
-        "line": 12,
+        "line": 15,
         "excerpt": "Kindly release the payment against SGP/26-27/102 (balance), 103, 104 and 105 at the earliest.",
         "verified": true
       }
     },
     {
-      "id": "ev-18",
+      "id": "ev-16",
       "kind": "reminder_sent",
       "date": "2026-09-15",
       "amount": null,
@@ -593,13 +566,13 @@
       "source": {
         "docId": "doc-14",
         "page": null,
-        "line": 31,
+        "line": 8,
         "excerpt": "Noted, will check with accounts and revert.",
         "verified": true
       }
     },
     {
-      "id": "ev-19",
+      "id": "ev-17",
       "kind": "acknowledgement_of_debt",
       "date": "2026-09-18",
       "amount": null,
@@ -615,8 +588,52 @@
       "source": {
         "docId": "doc-15",
         "page": null,
-        "line": 44,
+        "line": 40,
         "excerpt": "18/09/26, 6:41 pm - Rakesh Sharma (Vardhan): Haan ji, next week release kar denge. Thoda fund issue hai abhi",
+        "verified": true
+      }
+    },
+    {
+      "id": "pay-doc-12-L6",
+      "kind": "payment_received",
+      "date": "2026-07-20",
+      "amount": "116000.00",
+      "refs": {
+        "poNo": null,
+        "invoiceNo": "SGP/26-27/101",
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "narration": "NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101"
+      },
+      "source": {
+        "docId": "doc-12",
+        "page": null,
+        "line": 6,
+        "excerpt": "2026-07-20,NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101,,116000.00,329930.00",
+        "verified": true
+      }
+    },
+    {
+      "id": "pay-doc-12-L8",
+      "kind": "payment_received",
+      "date": "2026-08-10",
+      "amount": "150000.00",
+      "refs": {
+        "poNo": null,
+        "invoiceNo": "SGP/26-27/102",
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "narration": "RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102"
+      },
+      "source": {
+        "docId": "doc-12",
+        "page": null,
+        "line": 8,
+        "excerpt": "2026-08-10,RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102,,150000.00,383930.00",
         "verified": true
       }
     }
@@ -642,7 +659,7 @@
       "id": "elig-activity",
       "label": "Manufacturer or service provider, not a trader",
       "result": "pass",
-      "detail": "Major activity Manufacturing, NIC 25920 (machining on a fee or contract basis).",
+      "detail": "Major activity Manufacturing, NIC 25920.",
       "citation": "Udyam notification: traders registered only for priority-sector lending",
       "sources": [
         {
@@ -718,7 +735,7 @@
       "dueDate": "2026-07-27",
       "payments": [
         {
-          "eventId": "ev-14",
+          "eventId": "pay-doc-12-L6",
           "date": "2026-07-20",
           "credited": "116000.00",
           "verdict": "net_of_tds",
@@ -806,7 +823,7 @@
               "docId": "doc-12",
               "page": null,
               "line": 6,
-              "excerpt": "2026-07-20,NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101,,116000.00",
+              "excerpt": "2026-07-20,NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101,,116000.00,329930.00",
               "verified": true
             }
           ]
@@ -839,7 +856,7 @@
             {
               "docId": "doc-15",
               "page": null,
-              "line": 44,
+              "line": 40,
               "excerpt": "18/09/26, 6:41 pm - Rakesh Sharma (Vardhan): Haan ji, next week release kar denge. Thoda fund issue hai abhi",
               "verified": true
             }
@@ -862,7 +879,7 @@
       "dueDate": "2026-08-11",
       "payments": [
         {
-          "eventId": "ev-15",
+          "eventId": "pay-doc-12-L8",
           "date": "2026-08-10",
           "credited": "150000.00",
           "verdict": "partial",
@@ -1005,15 +1022,15 @@
             {
               "docId": "doc-12",
               "page": null,
-              "line": 9,
-              "excerpt": "2026-08-10,RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102,,150000.00",
+              "line": 8,
+              "excerpt": "2026-08-10,RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102,,150000.00,383930.00",
               "verified": true
             },
             {
               "docId": "doc-12",
               "page": null,
-              "line": 58,
-              "excerpt": "2026-12-10,Closing balance",
+              "line": 17,
+              "excerpt": "2026-12-10,Closing balance,,,77910.00",
               "verified": true
             }
           ]
@@ -1046,7 +1063,7 @@
             {
               "docId": "doc-15",
               "page": null,
-              "line": 44,
+              "line": 40,
               "excerpt": "18/09/26, 6:41 pm - Rakesh Sharma (Vardhan): Haan ji, next week release kar denge. Thoda fund issue hai abhi",
               "verified": true
             }
@@ -1199,13 +1216,13 @@
           "step": "payment",
           "status": "proven",
           "date": null,
-          "label": "Unpaid. Bank statement covers 1 Jun to 10 Dec 2026 with no credit for this invoice",
+          "label": "Unpaid. Bank statement covers 1 Jun 2026 to 10 Dec 2026 with no credit for this invoice",
           "sources": [
             {
               "docId": "doc-12",
               "page": null,
-              "line": 58,
-              "excerpt": "2026-12-10,Closing balance",
+              "line": 17,
+              "excerpt": "2026-12-10,Closing balance,,,77910.00",
               "verified": true
             }
           ]
@@ -1238,7 +1255,7 @@
             {
               "docId": "doc-15",
               "page": null,
-              "line": 44,
+              "line": 40,
               "excerpt": "18/09/26, 6:41 pm - Rakesh Sharma (Vardhan): Haan ji, next week release kar denge. Thoda fund issue hai abhi",
               "verified": true
             }
@@ -1391,13 +1408,13 @@
           "step": "payment",
           "status": "proven",
           "date": null,
-          "label": "Unpaid. Bank statement covers 1 Jun to 10 Dec 2026 with no credit for this invoice",
+          "label": "Unpaid. Bank statement covers 1 Jun 2026 to 10 Dec 2026 with no credit for this invoice",
           "sources": [
             {
               "docId": "doc-12",
               "page": null,
-              "line": 58,
-              "excerpt": "2026-12-10,Closing balance",
+              "line": 17,
+              "excerpt": "2026-12-10,Closing balance,,,77910.00",
               "verified": true
             }
           ]
@@ -1430,7 +1447,7 @@
             {
               "docId": "doc-15",
               "page": null,
-              "line": 44,
+              "line": 40,
               "excerpt": "18/09/26, 6:41 pm - Rakesh Sharma (Vardhan): Haan ji, next week release kar denge. Thoda fund issue hai abhi",
               "verified": true
             }
@@ -1558,7 +1575,7 @@
             {
               "docId": "doc-13",
               "page": null,
-              "line": 9,
+              "line": 10,
               "excerpt": "Received 500 pcs BRK-22 against invoice SGP/26-27/105 in good condition.",
               "verified": true
             }
@@ -1573,7 +1590,7 @@
             {
               "docId": "doc-13",
               "page": null,
-              "line": 9,
+              "line": 10,
               "excerpt": "Received 500 pcs BRK-22 against invoice SGP/26-27/105 in good condition.",
               "verified": true
             }
@@ -1583,13 +1600,13 @@
           "step": "payment",
           "status": "proven",
           "date": null,
-          "label": "Unpaid. Bank statement covers 1 Jun to 10 Dec 2026 with no credit for this invoice",
+          "label": "Unpaid. Bank statement covers 1 Jun 2026 to 10 Dec 2026 with no credit for this invoice",
           "sources": [
             {
               "docId": "doc-12",
               "page": null,
-              "line": 58,
-              "excerpt": "2026-12-10,Closing balance",
+              "line": 17,
+              "excerpt": "2026-12-10,Closing balance,,,77910.00",
               "verified": true
             }
           ]
@@ -1622,7 +1639,7 @@
             {
               "docId": "doc-15",
               "page": null,
-              "line": 44,
+              "line": 40,
               "excerpt": "18/09/26, 6:41 pm - Rakesh Sharma (Vardhan): Haan ji, next week release kar denge. Thoda fund issue hai abhi",
               "verified": true
             }
@@ -1661,14 +1678,14 @@
       {
         "tier": 1,
         "title": "Reconciliation and tax-impact note",
-        "to": "Accounts Head, Vardhan Auto Systems Pvt Ltd, Chakan, Pune",
+        "to": "Accounts Head, Vardhan Auto Systems Pvt Ltd, Chakan, Pune, Maharashtra",
         "subject": "Statement of account and MSME payment position as on 10 Dec 2026",
         "bodyMarkdown": "Dear Sir,\n\nPlease find our statement of account. Invoice SGP/26-27/101 is settled (received ₹1,16,000.00 after 2% TDS of ₹2,000.00; we will confirm the credit in Form 26AS).\n\n| Invoice | Due date | Outstanding | Interest to 10 Dec 2026 | Total |\n|---|---|---|---|---|\n| SGP/26-27/102 | 11 Aug 2026 | ₹86,000.00 | ₹4,946.93 | ₹90,946.93 |\n| SGP/26-27/103 | 24 Aug 2026 | ₹1,77,000.00 | ₹9,096.35 | ₹1,86,096.35 |\n| SGP/26-27/104 | 7 Sep 2026 | ₹2,95,000.00 | ₹13,212.98 | ₹3,08,212.98 |\n| SGP/26-27/105 | 22 Aug 2026 | ₹94,400.00 | ₹4,940.44 | ₹99,340.44 |\n| **Total** | | **₹6,52,400.00** | **₹32,196.70** | **₹6,84,596.70** |\n\nAs a Micro enterprise (Udyam UDYAM-MH-26-0048213), payments to us fall under the 45-day limit in Section 15 of the MSMED Act, 2006. Under Section 37(2)(g) of the Income-tax Act, 2025 (Section 43B(h) for earlier years), your expense deduction for these invoices waits until actual payment, and the interest under Section 16 is not deductible under Section 23 of the MSMED Act. Your tax auditor will also report this interest.\n\nWe value our relationship and request settlement by 25 Dec 2026.\n\nEvidence preparation and reconciliation tool. Review with your CA or advocate before sending or filing. Not legal advice."
       },
       {
         "tier": 2,
         "title": "Demand notice under Sections 15 and 16, MSMED Act",
-        "to": "Accounts Head, Vardhan Auto Systems Pvt Ltd, Chakan, Pune",
+        "to": "Accounts Head, Vardhan Auto Systems Pvt Ltd, Chakan, Pune, Maharashtra",
         "subject": "Demand for ₹6,84,596.70 including Section 16 interest",
         "bodyMarkdown": "Dear Sir,\n\nThe following amounts are overdue beyond the period allowed by Section 15 of the MSMED Act, 2006. Interest under Section 16 is compounded with monthly rests at three times the RBI Bank Rate (currently 18.75% p.a.).\n\n| Invoice | Due date | Outstanding | Interest to 10 Dec 2026 | Total |\n|---|---|---|---|---|\n| SGP/26-27/102 | 11 Aug 2026 | ₹86,000.00 | ₹4,946.93 | ₹90,946.93 |\n| SGP/26-27/103 | 24 Aug 2026 | ₹1,77,000.00 | ₹9,096.35 | ₹1,86,096.35 |\n| SGP/26-27/104 | 7 Sep 2026 | ₹2,95,000.00 | ₹13,212.98 | ₹3,08,212.98 |\n| SGP/26-27/105 | 22 Aug 2026 | ₹94,400.00 | ₹4,940.44 | ₹99,340.44 |\n| **Total** | | **₹6,52,400.00** | **₹32,196.70** | **₹6,84,596.70** |\n\nPlease pay within 15 days of this notice. Interest continues to accrue daily. Failing payment, we will refer the matter to the Micro and Small Enterprises Facilitation Council through the MSME ODR portal under Section 18.\n\nEvidence preparation and reconciliation tool. Review with your CA or advocate before sending or filing. Not legal advice."
       },
@@ -1746,106 +1763,106 @@
       {
         "docId": "doc-01",
         "filename": "01_Udyam_Certificate.pdf",
-        "sha256": "0880dc5d9b8ade61667b38622017e362a8a344f229c4331f6ffb6ff4b15540d0",
-        "bytes": 184220,
+        "sha256": "cae9ea9da600cd0994882d3f95c22b4eb5bf53274f3552a46f27880dfbbde9f9",
+        "bytes": 3598,
         "howToExport": "Keep the original file or signed paper copy; scan at 300 dpi."
       },
       {
         "docId": "doc-02",
         "filename": "02_PO_VAS-PO-2026-0412.pdf",
-        "sha256": "c9792ae1f842dfbbc23dda209fa5dc16553ee22f3b089fb32795590f06bede95",
-        "bytes": 96410,
+        "sha256": "40bf8d8a5df6408dddc4ed57d57c8bc6976f254f1fa1b8e295096cf90d3d43fd",
+        "bytes": 4679,
         "howToExport": "Keep the original file or signed paper copy; scan at 300 dpi."
       },
       {
         "docId": "doc-03",
         "filename": "03_PO-B_WhatsApp_Order.png",
-        "sha256": "5600085706ccd77553c741687f2310a56c21fc5f538f909d2f97106d4d44dfa2",
-        "bytes": 212870,
+        "sha256": "acf1cbebebfbb4cba58e40b0c63ae860510bd8ad52f87f48dce128c8bcc53e1e",
+        "bytes": 28277,
         "howToExport": "Export the original chat as text; a screenshot alone is secondary evidence."
       },
       {
         "docId": "doc-04",
         "filename": "04_INV_SGP-26-27-101.pdf",
-        "sha256": "8f2e2efe589934085bfc958c82c8182b8451df020c1d973ae4c303edc9f788fd",
-        "bytes": 71300,
+        "sha256": "ddbe471a544d4546aba1193ab06278a21c97f9532d076cc45214ce2e29d60bf1",
+        "bytes": 4948,
         "howToExport": "Keep the original file or signed paper copy; scan at 300 dpi."
       },
       {
         "docId": "doc-05",
         "filename": "05_INV_SGP-26-27-102.pdf",
-        "sha256": "1afd470f97c8fc24e02c42d2c0202c0d90c7c0c3470f9a86e218fe80ca5fe4b1",
-        "bytes": 71840,
+        "sha256": "337c844859bde16c146db28063417e1bb0175cf6089e45b9a3595be0903dda9d",
+        "bytes": 4955,
         "howToExport": "Keep the original file or signed paper copy; scan at 300 dpi."
       },
       {
         "docId": "doc-06",
         "filename": "06_INV_SGP-26-27-103.pdf",
-        "sha256": "d6a3bedb7f978e0e5e1959a3332eabe3a875bb24cf65ee33e9adf444ca706358",
-        "bytes": 72115,
+        "sha256": "ea33021a92d35427fc3dc765866bbfc213184e0301580fcbb57363c7fdf11015",
+        "bytes": 4962,
         "howToExport": "Keep the original file or signed paper copy; scan at 300 dpi."
       },
       {
         "docId": "doc-07",
         "filename": "07_INV_SGP-26-27-104.pdf",
-        "sha256": "425edef8a9c8d2fca5fac5e39adb752a2a0cc2ac5e4ba518417dd08ab2432c31",
-        "bytes": 71960,
+        "sha256": "bade2d8a92604e1c026a0f6748a497fe3a39dbaae9d382325ea7e7c0cec88b1b",
+        "bytes": 4960,
         "howToExport": "Keep the original file or signed paper copy; scan at 300 dpi."
       },
       {
         "docId": "doc-08",
         "filename": "08_INV_SGP-26-27-105.pdf",
-        "sha256": "832415b327e85783de46456236b429b666a4c40249758748b2465c55b8cf6946",
-        "bytes": 70480,
+        "sha256": "e6b5ea3cfdac94e65247958a45b49633dd6769e0dd322b84b4ccdb8dd4e6cef6",
+        "bytes": 4957,
         "howToExport": "Keep the original file or signed paper copy; scan at 300 dpi."
       },
       {
         "docId": "doc-09",
         "filename": "09_LR_for_INV-101.pdf",
-        "sha256": "dcb141523f4662077cdfb464dc924a7b9b8d2630ec0b54affc4098d79f467e0f",
-        "bytes": 58210,
+        "sha256": "812ebcc920d9f9f40b4d5b53b7d1ce6c738086d20413f6c99ddb38ff23202e3b",
+        "bytes": 3114,
         "howToExport": "Keep the original file or signed paper copy; scan at 300 dpi."
       },
       {
         "docId": "doc-10",
         "filename": "10_LR_for_INV-102_scan.jpg",
-        "sha256": "062efb973fad8154d3a8d8a495d0c641e70581ec55a9f4b660881564adbaa65f",
-        "bytes": 1204660,
+        "sha256": "cb6acbab381c1ebac9a57c33a845389d48e714332f5510e92767eef0ff927adc",
+        "bytes": 90773,
         "howToExport": "Keep the original file or signed paper copy; scan at 300 dpi."
       },
       {
         "docId": "doc-11",
         "filename": "11_DC_for_INV-104.pdf",
-        "sha256": "8781c2da74f2be2192d4e38127a2bac189b5c6c3fcf78aa7c5d00cd2592b7e28",
-        "bytes": 61030,
+        "sha256": "8138b21bde2a5c98073c22bbe94d72dc7f1648d4481412e51ca804834d1f9a6a",
+        "bytes": 2849,
         "howToExport": "Keep the original file or signed paper copy; scan at 300 dpi."
       },
       {
         "docId": "doc-12",
         "filename": "12_Bank_Statement_01Jun-10Dec-2026.csv",
-        "sha256": "d770b09f05b9097ae97c1610eccb6227d437ab860852b000651c2f2818f9fd47",
-        "bytes": 6912,
+        "sha256": "8f44d1a8d964bf6b6ae65917e606c3dd291706190c9f36ecc9c9d53c4db038e0",
+        "bytes": 869,
         "howToExport": "Download from net banking as CSV or PDF; keep the bank's email if it was sent to you."
       },
       {
         "docId": "doc-13",
         "filename": "13_Email_Stores_Receipt_INV-105.eml",
-        "sha256": "0c74500bdfb3555da5ca5b26df8de170d07cb91aec177aa3ae39125ea6626405",
-        "bytes": 4380,
+        "sha256": "8a1ae425ac7f8abe2c0f37b2bd0e65e5f32743a016608070b99665884ec53f33",
+        "bytes": 426,
         "howToExport": "Open the email, Download message (.eml) with full headers."
       },
       {
         "docId": "doc-14",
         "filename": "14_Email_Reminder_Thread.eml",
-        "sha256": "121b938e7cb5cd877e3a77ca1f4b39fdc4448fb878b26829f1e09bf4387a11db",
-        "bytes": 9744,
+        "sha256": "54cbb2ebd38d431122730b3a58c5bee7bf3622e0378d0331f8b4fd6954dde754",
+        "bytes": 748,
         "howToExport": "Open the email, Download message (.eml) with full headers."
       },
       {
         "docId": "doc-15",
         "filename": "15_WhatsApp_Chat_Vardhan_Purchase.txt",
-        "sha256": "b10f33bd5bfc5a3996036b7d5dc961461d5dc7b58237c969e03746ab83d9a659",
-        "bytes": 3205,
+        "sha256": "88abfcfdaf839476d7f4c88ead231315b4bc91150131c2eb5c49c0d05c23c414",
+        "bytes": 3102,
         "howToExport": "WhatsApp > chat > More > Export chat > Without media. Keep the phone; do not delete the chat."
       }
     ],
