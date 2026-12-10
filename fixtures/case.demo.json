@@ -193,6 +193,7 @@
         "gstin": "27AAFFS4821M1ZQ"
       },
       "fields": {
+        "enterpriseName": "Shree Ganesh Precision Works",
         "classification": "Micro",
         "majorActivity": "Manufacturing",
         "nic2": "25",
@@ -218,6 +219,8 @@
         "gstin": "27AAACV7710R1Z5"
       },
       "fields": {
+        "buyerName": "Vardhan Auto Systems Pvt Ltd",
+        "buyerAddress": "Chakan, Pune, Maharashtra",
         "paymentTermDays": "60",
         "nature": "job work, customer-supplied castings"
       },
@@ -241,8 +244,10 @@
         "gstin": null
       },
       "fields": {
-        "nature": "job work, customer-supplied castings",
-        "rate": "160"
+        "itemCode": "BRK-22",
+        "qty": "500",
+        "rate": "160",
+        "nature": "job work, customer-supplied castings"
       },
       "source": {
         "docId": "doc-03",
@@ -267,7 +272,10 @@
         "taxableValue": "100000.00",
         "gst": "18000.00",
         "sac": "9988",
-        "pan4th": "F"
+        "itemCode": "MH-7",
+        "qty": "800",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
       },
       "source": {
         "docId": "doc-04",
@@ -292,7 +300,10 @@
         "taxableValue": "200000.00",
         "gst": "36000.00",
         "sac": "9988",
-        "pan4th": "F"
+        "itemCode": "FL-40",
+        "qty": "1600",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
       },
       "source": {
         "docId": "doc-05",
@@ -317,7 +328,10 @@
         "taxableValue": "150000.00",
         "gst": "27000.00",
         "sac": "9988",
-        "pan4th": "F"
+        "itemCode": "FL-40",
+        "qty": "1200",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
       },
       "source": {
         "docId": "doc-06",
@@ -342,7 +356,10 @@
         "taxableValue": "250000.00",
         "gst": "45000.00",
         "sac": "9988",
-        "pan4th": "F"
+        "itemCode": "MH-7",
+        "qty": "2000",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
       },
       "source": {
         "docId": "doc-07",
@@ -367,7 +384,11 @@
         "taxableValue": "80000.00",
         "gst": "14400.00",
         "sac": "9988",
-        "pan4th": "F"
+        "itemCode": "BRK-22",
+        "qty": "500",
+        "rate": "160",
+        "supplierGstin": "27AAFFS4821M1ZQ",
+        "orderDate": "2026-08-01"
       },
       "source": {
         "docId": "doc-08",
@@ -388,9 +409,7 @@
         "udyamNo": null,
         "gstin": null
       },
-      "fields": {
-        "proof": "lorry receipt"
-      },
+      "fields": {},
       "source": {
         "docId": "doc-09",
         "page": 1,
@@ -410,9 +429,7 @@
         "udyamNo": null,
         "gstin": null
       },
-      "fields": {
-        "proof": "lorry receipt (scan)"
-      },
+      "fields": {},
       "source": {
         "docId": "doc-10",
         "page": 1,
@@ -433,7 +450,8 @@
         "gstin": null
       },
       "fields": {
-        "proof": "WhatsApp message"
+        "itemCode": "FL-40",
+        "qty": "1200"
       },
       "source": {
         "docId": "doc-15",
@@ -454,9 +472,7 @@
         "udyamNo": null,
         "gstin": null
       },
-      "fields": {
-        "proof": "signed delivery challan"
-      },
+      "fields": {},
       "source": {
         "docId": "doc-11",
         "page": 1,
@@ -477,7 +493,8 @@
         "gstin": null
       },
       "fields": {
-        "proof": "buyer stores email"
+        "itemCode": "BRK-22",
+        "qty": "500"
       },
       "source": {
         "docId": "doc-13",
@@ -489,50 +506,6 @@
     },
     {
       "id": "ev-14",
-      "kind": "payment_received",
-      "date": "2026-07-20",
-      "amount": "116000.00",
-      "refs": {
-        "poNo": null,
-        "invoiceNo": "SGP/26-27/101",
-        "udyamNo": null,
-        "gstin": null
-      },
-      "fields": {
-        "narration": "NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101"
-      },
-      "source": {
-        "docId": "doc-12",
-        "page": null,
-        "line": 6,
-        "excerpt": "2026-07-20,NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101,,116000.00",
-        "verified": true
-      }
-    },
-    {
-      "id": "ev-15",
-      "kind": "payment_received",
-      "date": "2026-08-10",
-      "amount": "150000.00",
-      "refs": {
-        "poNo": null,
-        "invoiceNo": "SGP/26-27/102",
-        "udyamNo": null,
-        "gstin": null
-      },
-      "fields": {
-        "narration": "RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102"
-      },
-      "source": {
-        "docId": "doc-12",
-        "page": null,
-        "line": 9,
-        "excerpt": "2026-08-10,RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102,,150000.00",
-        "verified": true
-      }
-    },
-    {
-      "id": "ev-16",
       "kind": "reminder_sent",
       "date": "2026-09-02",
       "amount": null,
@@ -554,7 +527,7 @@
       }
     },
     {
-      "id": "ev-17",
+      "id": "ev-15",
       "kind": "reminder_sent",
       "date": "2026-09-12",
       "amount": null,
@@ -576,7 +549,7 @@
       }
     },
     {
-      "id": "ev-18",
+      "id": "ev-16",
       "kind": "reminder_sent",
       "date": "2026-09-15",
       "amount": null,
@@ -599,7 +572,7 @@
       }
     },
     {
-      "id": "ev-19",
+      "id": "ev-17",
       "kind": "acknowledgement_of_debt",
       "date": "2026-09-18",
       "amount": null,
@@ -617,6 +590,50 @@
         "page": null,
         "line": 44,
         "excerpt": "18/09/26, 6:41 pm - Rakesh Sharma (Vardhan): Haan ji, next week release kar denge. Thoda fund issue hai abhi",
+        "verified": true
+      }
+    },
+    {
+      "id": "pay-doc-12-L6",
+      "kind": "payment_received",
+      "date": "2026-07-20",
+      "amount": "116000.00",
+      "refs": {
+        "poNo": null,
+        "invoiceNo": "SGP/26-27/101",
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "narration": "NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101"
+      },
+      "source": {
+        "docId": "doc-12",
+        "page": null,
+        "line": 6,
+        "excerpt": "2026-07-20,NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101,,116000.00,329930.00",
+        "verified": true
+      }
+    },
+    {
+      "id": "pay-doc-12-L8",
+      "kind": "payment_received",
+      "date": "2026-08-10",
+      "amount": "150000.00",
+      "refs": {
+        "poNo": null,
+        "invoiceNo": "SGP/26-27/102",
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "narration": "RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102"
+      },
+      "source": {
+        "docId": "doc-12",
+        "page": null,
+        "line": 8,
+        "excerpt": "2026-08-10,RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102,,150000.00,383930.00",
         "verified": true
       }
     }
@@ -642,7 +659,7 @@
       "id": "elig-activity",
       "label": "Manufacturer or service provider, not a trader",
       "result": "pass",
-      "detail": "Major activity Manufacturing, NIC 25920 (machining on a fee or contract basis).",
+      "detail": "Major activity Manufacturing, NIC 25920.",
       "citation": "Udyam notification: traders registered only for priority-sector lending",
       "sources": [
         {
@@ -718,7 +735,7 @@
       "dueDate": "2026-07-27",
       "payments": [
         {
-          "eventId": "ev-14",
+          "eventId": "pay-doc-12-L6",
           "date": "2026-07-20",
           "credited": "116000.00",
           "verdict": "net_of_tds",
@@ -806,7 +823,7 @@
               "docId": "doc-12",
               "page": null,
               "line": 6,
-              "excerpt": "2026-07-20,NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101,,116000.00",
+              "excerpt": "2026-07-20,NEFT CR VARDHAN AUTO SYSTEMS SGP/26-27/101,,116000.00,329930.00",
               "verified": true
             }
           ]
@@ -862,7 +879,7 @@
       "dueDate": "2026-08-11",
       "payments": [
         {
-          "eventId": "ev-15",
+          "eventId": "pay-doc-12-L8",
           "date": "2026-08-10",
           "credited": "150000.00",
           "verdict": "partial",
@@ -1005,15 +1022,15 @@
             {
               "docId": "doc-12",
               "page": null,
-              "line": 9,
-              "excerpt": "2026-08-10,RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102,,150000.00",
+              "line": 8,
+              "excerpt": "2026-08-10,RTGS CR VARDHAN AUTO SYSTEMS PART PMT INV 102,,150000.00,383930.00",
               "verified": true
             },
             {
               "docId": "doc-12",
               "page": null,
-              "line": 58,
-              "excerpt": "2026-12-10,Closing balance",
+              "line": 17,
+              "excerpt": "2026-12-10,Closing balance,,,77910.00",
               "verified": true
             }
           ]
@@ -1199,13 +1216,13 @@
           "step": "payment",
           "status": "proven",
           "date": null,
-          "label": "Unpaid. Bank statement covers 1 Jun to 10 Dec 2026 with no credit for this invoice",
+          "label": "Unpaid. Bank statement covers 1 Jun 2026 to 10 Dec 2026 with no credit for this invoice",
           "sources": [
             {
               "docId": "doc-12",
               "page": null,
-              "line": 58,
-              "excerpt": "2026-12-10,Closing balance",
+              "line": 17,
+              "excerpt": "2026-12-10,Closing balance,,,77910.00",
               "verified": true
             }
           ]
@@ -1391,13 +1408,13 @@
           "step": "payment",
           "status": "proven",
           "date": null,
-          "label": "Unpaid. Bank statement covers 1 Jun to 10 Dec 2026 with no credit for this invoice",
+          "label": "Unpaid. Bank statement covers 1 Jun 2026 to 10 Dec 2026 with no credit for this invoice",
           "sources": [
             {
               "docId": "doc-12",
               "page": null,
-              "line": 58,
-              "excerpt": "2026-12-10,Closing balance",
+              "line": 17,
+              "excerpt": "2026-12-10,Closing balance,,,77910.00",
               "verified": true
             }
           ]
@@ -1583,13 +1600,13 @@
           "step": "payment",
           "status": "proven",
           "date": null,
-          "label": "Unpaid. Bank statement covers 1 Jun to 10 Dec 2026 with no credit for this invoice",
+          "label": "Unpaid. Bank statement covers 1 Jun 2026 to 10 Dec 2026 with no credit for this invoice",
           "sources": [
             {
               "docId": "doc-12",
               "page": null,
-              "line": 58,
-              "excerpt": "2026-12-10,Closing balance",
+              "line": 17,
+              "excerpt": "2026-12-10,Closing balance,,,77910.00",
               "verified": true
             }
           ]
@@ -1661,14 +1678,14 @@
       {
         "tier": 1,
         "title": "Reconciliation and tax-impact note",
-        "to": "Accounts Head, Vardhan Auto Systems Pvt Ltd, Chakan, Pune",
+        "to": "Accounts Head, Vardhan Auto Systems Pvt Ltd, Chakan, Pune, Maharashtra",
         "subject": "Statement of account and MSME payment position as on 10 Dec 2026",
         "bodyMarkdown": "Dear Sir,\n\nPlease find our statement of account. Invoice SGP/26-27/101 is settled (received ₹1,16,000.00 after 2% TDS of ₹2,000.00; we will confirm the credit in Form 26AS).\n\n| Invoice | Due date | Outstanding | Interest to 10 Dec 2026 | Total |\n|---|---|---|---|---|\n| SGP/26-27/102 | 11 Aug 2026 | ₹86,000.00 | ₹4,946.93 | ₹90,946.93 |\n| SGP/26-27/103 | 24 Aug 2026 | ₹1,77,000.00 | ₹9,096.35 | ₹1,86,096.35 |\n| SGP/26-27/104 | 7 Sep 2026 | ₹2,95,000.00 | ₹13,212.98 | ₹3,08,212.98 |\n| SGP/26-27/105 | 22 Aug 2026 | ₹94,400.00 | ₹4,940.44 | ₹99,340.44 |\n| **Total** | | **₹6,52,400.00** | **₹32,196.70** | **₹6,84,596.70** |\n\nAs a Micro enterprise (Udyam UDYAM-MH-26-0048213), payments to us fall under the 45-day limit in Section 15 of the MSMED Act, 2006. Under Section 37(2)(g) of the Income-tax Act, 2025 (Section 43B(h) for earlier years), your expense deduction for these invoices waits until actual payment, and the interest under Section 16 is not deductible under Section 23 of the MSMED Act. Your tax auditor will also report this interest.\n\nWe value our relationship and request settlement by 25 Dec 2026.\n\nEvidence preparation and reconciliation tool. Review with your CA or advocate before sending or filing. Not legal advice."
       },
       {
         "tier": 2,
         "title": "Demand notice under Sections 15 and 16, MSMED Act",
-        "to": "Accounts Head, Vardhan Auto Systems Pvt Ltd, Chakan, Pune",
+        "to": "Accounts Head, Vardhan Auto Systems Pvt Ltd, Chakan, Pune, Maharashtra",
         "subject": "Demand for ₹6,84,596.70 including Section 16 interest",
         "bodyMarkdown": "Dear Sir,\n\nThe following amounts are overdue beyond the period allowed by Section 15 of the MSMED Act, 2006. Interest under Section 16 is compounded with monthly rests at three times the RBI Bank Rate (currently 18.75% p.a.).\n\n| Invoice | Due date | Outstanding | Interest to 10 Dec 2026 | Total |\n|---|---|---|---|---|\n| SGP/26-27/102 | 11 Aug 2026 | ₹86,000.00 | ₹4,946.93 | ₹90,946.93 |\n| SGP/26-27/103 | 24 Aug 2026 | ₹1,77,000.00 | ₹9,096.35 | ₹1,86,096.35 |\n| SGP/26-27/104 | 7 Sep 2026 | ₹2,95,000.00 | ₹13,212.98 | ₹3,08,212.98 |\n| SGP/26-27/105 | 22 Aug 2026 | ₹94,400.00 | ₹4,940.44 | ₹99,340.44 |\n| **Total** | | **₹6,52,400.00** | **₹32,196.70** | **₹6,84,596.70** |\n\nPlease pay within 15 days of this notice. Interest continues to accrue daily. Failing payment, we will refer the matter to the Micro and Small Enterprises Facilitation Council through the MSME ODR portal under Section 18.\n\nEvidence preparation and reconciliation tool. Review with your CA or advocate before sending or filing. Not legal advice."
       },

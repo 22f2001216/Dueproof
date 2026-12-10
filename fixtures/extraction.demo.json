@@ -1,0 +1,585 @@
+{
+  "asOf": "2026-12-10",
+  "synthetic": true,
+  "documents": [
+    {
+      "id": "doc-01",
+      "filename": "01_Udyam_Certificate.pdf",
+      "mime": "application/pdf",
+      "bytes": 184220,
+      "sha256": "0880dc5d9b8ade61667b38622017e362a8a344f229c4331f6ffb6ff4b15540d0",
+      "docType": "udyam",
+      "group": "udyam",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-02",
+      "filename": "02_PO_VAS-PO-2026-0412.pdf",
+      "mime": "application/pdf",
+      "bytes": 96410,
+      "sha256": "c9792ae1f842dfbbc23dda209fa5dc16553ee22f3b089fb32795590f06bede95",
+      "docType": "purchase_order",
+      "group": "orders",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-03",
+      "filename": "03_PO-B_WhatsApp_Order.png",
+      "mime": "image/png",
+      "bytes": 212870,
+      "sha256": "5600085706ccd77553c741687f2310a56c21fc5f538f909d2f97106d4d44dfa2",
+      "docType": "whatsapp_order",
+      "group": "orders",
+      "textLayer": false,
+      "status": "needs_review"
+    },
+    {
+      "id": "doc-04",
+      "filename": "04_INV_SGP-26-27-101.pdf",
+      "mime": "application/pdf",
+      "bytes": 71300,
+      "sha256": "8f2e2efe589934085bfc958c82c8182b8451df020c1d973ae4c303edc9f788fd",
+      "docType": "tax_invoice",
+      "group": "invoices",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-05",
+      "filename": "05_INV_SGP-26-27-102.pdf",
+      "mime": "application/pdf",
+      "bytes": 71840,
+      "sha256": "1afd470f97c8fc24e02c42d2c0202c0d90c7c0c3470f9a86e218fe80ca5fe4b1",
+      "docType": "tax_invoice",
+      "group": "invoices",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-06",
+      "filename": "06_INV_SGP-26-27-103.pdf",
+      "mime": "application/pdf",
+      "bytes": 72115,
+      "sha256": "d6a3bedb7f978e0e5e1959a3332eabe3a875bb24cf65ee33e9adf444ca706358",
+      "docType": "tax_invoice",
+      "group": "invoices",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-07",
+      "filename": "07_INV_SGP-26-27-104.pdf",
+      "mime": "application/pdf",
+      "bytes": 71960,
+      "sha256": "425edef8a9c8d2fca5fac5e39adb752a2a0cc2ac5e4ba518417dd08ab2432c31",
+      "docType": "tax_invoice",
+      "group": "invoices",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-08",
+      "filename": "08_INV_SGP-26-27-105.pdf",
+      "mime": "application/pdf",
+      "bytes": 70480,
+      "sha256": "832415b327e85783de46456236b429b666a4c40249758748b2465c55b8cf6946",
+      "docType": "tax_invoice",
+      "group": "invoices",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-09",
+      "filename": "09_LR_for_INV-101.pdf",
+      "mime": "application/pdf",
+      "bytes": 58210,
+      "sha256": "dcb141523f4662077cdfb464dc924a7b9b8d2630ec0b54affc4098d79f467e0f",
+      "docType": "lorry_receipt",
+      "group": "delivery",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-10",
+      "filename": "10_LR_for_INV-102_scan.jpg",
+      "mime": "image/jpeg",
+      "bytes": 1204660,
+      "sha256": "062efb973fad8154d3a8d8a495d0c641e70581ec55a9f4b660881564adbaa65f",
+      "docType": "lorry_receipt",
+      "group": "delivery",
+      "textLayer": false,
+      "status": "needs_review"
+    },
+    {
+      "id": "doc-11",
+      "filename": "11_DC_for_INV-104.pdf",
+      "mime": "application/pdf",
+      "bytes": 61030,
+      "sha256": "8781c2da74f2be2192d4e38127a2bac189b5c6c3fcf78aa7c5d00cd2592b7e28",
+      "docType": "delivery_challan",
+      "group": "delivery",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-12",
+      "filename": "12_Bank_Statement_01Jun-10Dec-2026.csv",
+      "mime": "text/csv",
+      "bytes": 6912,
+      "sha256": "d770b09f05b9097ae97c1610eccb6227d437ab860852b000651c2f2818f9fd47",
+      "docType": "bank_statement",
+      "group": "bank",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-13",
+      "filename": "13_Email_Stores_Receipt_INV-105.eml",
+      "mime": "message/rfc822",
+      "bytes": 4380,
+      "sha256": "0c74500bdfb3555da5ca5b26df8de170d07cb91aec177aa3ae39125ea6626405",
+      "docType": "email",
+      "group": "comms",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-14",
+      "filename": "14_Email_Reminder_Thread.eml",
+      "mime": "message/rfc822",
+      "bytes": 9744,
+      "sha256": "121b938e7cb5cd877e3a77ca1f4b39fdc4448fb878b26829f1e09bf4387a11db",
+      "docType": "email",
+      "group": "comms",
+      "textLayer": true,
+      "status": "parsed"
+    },
+    {
+      "id": "doc-15",
+      "filename": "15_WhatsApp_Chat_Vardhan_Purchase.txt",
+      "mime": "text/plain",
+      "bytes": 3205,
+      "sha256": "b10f33bd5bfc5a3996036b7d5dc961461d5dc7b58237c969e03746ab83d9a659",
+      "docType": "whatsapp_chat",
+      "group": "comms",
+      "textLayer": true,
+      "status": "parsed"
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-01",
+      "kind": "udyam_registration",
+      "date": "2024-03-12",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": null,
+        "udyamNo": "UDYAM-MH-26-0048213",
+        "gstin": "27AAFFS4821M1ZQ"
+      },
+      "fields": {
+        "enterpriseName": "Shree Ganesh Precision Works",
+        "classification": "Micro",
+        "majorActivity": "Manufacturing",
+        "nic2": "25",
+        "nic5": "25920"
+      },
+      "source": {
+        "docId": "doc-01",
+        "page": 1,
+        "line": null,
+        "excerpt": "Date of Udyam Registration : 12/03/2024",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-02",
+      "kind": "order_placed",
+      "date": "2026-06-02",
+      "amount": null,
+      "refs": {
+        "poNo": "VAS/PO/2026/0412",
+        "invoiceNo": null,
+        "udyamNo": null,
+        "gstin": "27AAACV7710R1Z5"
+      },
+      "fields": {
+        "buyerName": "Vardhan Auto Systems Pvt Ltd",
+        "buyerAddress": "Chakan, Pune, Maharashtra",
+        "paymentTermDays": "60",
+        "nature": "job work, customer-supplied castings"
+      },
+      "source": {
+        "docId": "doc-02",
+        "page": 1,
+        "line": null,
+        "excerpt": "Payment terms: 60 days from date of delivery.",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-03",
+      "kind": "order_placed",
+      "date": "2026-08-01",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": null,
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "itemCode": "BRK-22",
+        "qty": "500",
+        "rate": "160",
+        "nature": "job work, customer-supplied castings"
+      },
+      "source": {
+        "docId": "doc-03",
+        "page": null,
+        "line": null,
+        "excerpt": "Ganesh ji, BRK-22 ke 500 castings bhej rahe hain, machining karke urgent wapas bhejo. Rate wahi 160 + GST",
+        "verified": false
+      }
+    },
+    {
+      "id": "ev-04",
+      "kind": "invoice_issued",
+      "date": "2026-06-10",
+      "amount": "118000.00",
+      "refs": {
+        "poNo": "VAS/PO/2026/0412",
+        "invoiceNo": "SGP/26-27/101",
+        "udyamNo": null,
+        "gstin": "27AAACV7710R1Z5"
+      },
+      "fields": {
+        "taxableValue": "100000.00",
+        "gst": "18000.00",
+        "sac": "9988",
+        "itemCode": "MH-7",
+        "qty": "800",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
+      },
+      "source": {
+        "docId": "doc-04",
+        "page": 1,
+        "line": null,
+        "excerpt": "Total Invoice Value  1,18,000.00",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-05",
+      "kind": "invoice_issued",
+      "date": "2026-06-25",
+      "amount": "236000.00",
+      "refs": {
+        "poNo": "VAS/PO/2026/0412",
+        "invoiceNo": "SGP/26-27/102",
+        "udyamNo": null,
+        "gstin": "27AAACV7710R1Z5"
+      },
+      "fields": {
+        "taxableValue": "200000.00",
+        "gst": "36000.00",
+        "sac": "9988",
+        "itemCode": "FL-40",
+        "qty": "1600",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
+      },
+      "source": {
+        "docId": "doc-05",
+        "page": 1,
+        "line": null,
+        "excerpt": "Total Invoice Value  2,36,000.00",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-06",
+      "kind": "invoice_issued",
+      "date": "2026-07-08",
+      "amount": "177000.00",
+      "refs": {
+        "poNo": "VAS/PO/2026/0412",
+        "invoiceNo": "SGP/26-27/103",
+        "udyamNo": null,
+        "gstin": "27AAACV7710R1Z5"
+      },
+      "fields": {
+        "taxableValue": "150000.00",
+        "gst": "27000.00",
+        "sac": "9988",
+        "itemCode": "FL-40",
+        "qty": "1200",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
+      },
+      "source": {
+        "docId": "doc-06",
+        "page": 1,
+        "line": null,
+        "excerpt": "Total Invoice Value  1,77,000.00",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-07",
+      "kind": "invoice_issued",
+      "date": "2026-07-22",
+      "amount": "295000.00",
+      "refs": {
+        "poNo": "VAS/PO/2026/0412",
+        "invoiceNo": "SGP/26-27/104",
+        "udyamNo": null,
+        "gstin": "27AAACV7710R1Z5"
+      },
+      "fields": {
+        "taxableValue": "250000.00",
+        "gst": "45000.00",
+        "sac": "9988",
+        "itemCode": "MH-7",
+        "qty": "2000",
+        "rate": "125",
+        "supplierGstin": "27AAFFS4821M1ZQ"
+      },
+      "source": {
+        "docId": "doc-07",
+        "page": 1,
+        "line": null,
+        "excerpt": "Total Invoice Value  2,95,000.00",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-08",
+      "kind": "invoice_issued",
+      "date": "2026-08-05",
+      "amount": "94400.00",
+      "refs": {
+        "poNo": null,
+        "invoiceNo": "SGP/26-27/105",
+        "udyamNo": null,
+        "gstin": "27AAACV7710R1Z5"
+      },
+      "fields": {
+        "taxableValue": "80000.00",
+        "gst": "14400.00",
+        "sac": "9988",
+        "itemCode": "BRK-22",
+        "qty": "500",
+        "rate": "160",
+        "supplierGstin": "27AAFFS4821M1ZQ",
+        "orderDate": "2026-08-01"
+      },
+      "source": {
+        "docId": "doc-08",
+        "page": 1,
+        "line": null,
+        "excerpt": "Total Invoice Value  94,400.00",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-09",
+      "kind": "goods_delivered",
+      "date": "2026-06-12",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": "SGP/26-27/101",
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {},
+      "source": {
+        "docId": "doc-09",
+        "page": 1,
+        "line": null,
+        "excerpt": "Delivered on 12/06/2026, received in good condition",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-10",
+      "kind": "goods_delivered",
+      "date": "2026-06-27",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": "SGP/26-27/102",
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {},
+      "source": {
+        "docId": "doc-10",
+        "page": 1,
+        "line": null,
+        "excerpt": "Delivered 27/06/2026  RECEIVED",
+        "verified": false
+      }
+    },
+    {
+      "id": "ev-11",
+      "kind": "goods_delivered",
+      "date": "2026-07-10",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": null,
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "itemCode": "FL-40",
+        "qty": "1200"
+      },
+      "source": {
+        "docId": "doc-15",
+        "page": null,
+        "line": 14,
+        "excerpt": "10/07/26, 4:12 pm - Rakesh Sharma (Vardhan): Maal mil gaya, 1200 pcs FL-40 receive ho gaye. Thanks",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-12",
+      "kind": "goods_delivered",
+      "date": "2026-07-24",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": "SGP/26-27/104",
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {},
+      "source": {
+        "docId": "doc-11",
+        "page": 1,
+        "line": null,
+        "excerpt": "Received the above goods on 24/07/2026",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-13",
+      "kind": "goods_delivered",
+      "date": "2026-08-07",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": "SGP/26-27/105",
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "itemCode": "BRK-22",
+        "qty": "500"
+      },
+      "source": {
+        "docId": "doc-13",
+        "page": null,
+        "line": 9,
+        "excerpt": "Received 500 pcs BRK-22 against invoice SGP/26-27/105 in good condition.",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-14",
+      "kind": "reminder_sent",
+      "date": "2026-09-02",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": null,
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "channel": "WhatsApp"
+      },
+      "source": {
+        "docId": "doc-15",
+        "page": null,
+        "line": 31,
+        "excerpt": "02/09/26, 11:05 am - Ganesh Patil: Sir 102 ka balance aur 103, 104 pending hai, please check",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-15",
+      "kind": "reminder_sent",
+      "date": "2026-09-12",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": null,
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "channel": "email"
+      },
+      "source": {
+        "docId": "doc-14",
+        "page": null,
+        "line": 12,
+        "excerpt": "Kindly release the payment against SGP/26-27/102 (balance), 103, 104 and 105 at the earliest.",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-16",
+      "kind": "reminder_sent",
+      "date": "2026-09-15",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": null,
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "channel": "email",
+        "from": "buyer accounts"
+      },
+      "source": {
+        "docId": "doc-14",
+        "page": null,
+        "line": 31,
+        "excerpt": "Noted, will check with accounts and revert.",
+        "verified": true
+      }
+    },
+    {
+      "id": "ev-17",
+      "kind": "acknowledgement_of_debt",
+      "date": "2026-09-18",
+      "amount": null,
+      "refs": {
+        "poNo": null,
+        "invoiceNo": null,
+        "udyamNo": null,
+        "gstin": null
+      },
+      "fields": {
+        "strength": "possible"
+      },
+      "source": {
+        "docId": "doc-15",
+        "page": null,
+        "line": 44,
+        "excerpt": "18/09/26, 6:41 pm - Rakesh Sharma (Vardhan): Haan ji, next week release kar denge. Thoda fund issue hai abhi",
+        "verified": true
+      }
+    }
+  ]
+}
