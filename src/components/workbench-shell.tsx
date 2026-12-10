@@ -38,6 +38,7 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
     setProcessingFiles,
     activeTab,
     setActiveTab,
+    drawerTarget,
     resetCase,
   } = useCase();
 
@@ -47,6 +48,12 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
   const [uploadedFiles, setUploadedFiles] = React.useState<File[]>([]);
   const [toastMessage, setToastMessage] = React.useState<string | null>(null);
   const abortRef = React.useRef<AbortController | null>(null);
+
+  React.useEffect(() => {
+    if (drawerTarget && !caseResult && !isProcessing) {
+      setCaseResult(demoCase);
+    }
+  }, [drawerTarget, caseResult, isProcessing, demoCase, setCaseResult]);
 
   React.useEffect(() => {
     return () => {
@@ -179,6 +186,8 @@ function WorkbenchInner({ demoCase, demoLines }: WorkbenchInnerProps) {
 
       {!caseResult && !isProcessing ? (
         <EmptyState
+          demoDocs={demoCase.documents}
+          demoRecoverable={demoCase.totals.recoverable}
           onLoadDemo={handleLoadDemo}
           onUploadFiles={handleUploadFiles}
           uploadNotice={uploadNotice}
