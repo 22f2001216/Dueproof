@@ -70,7 +70,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
       case "file": return s.blockers.length
         ? <>Fix proof first for <span className="font-data">{s.blockers.join(", ")}</span>.</>
         : "Attach the letters, the evidence manifest and the original files.";
-      case "taxYearEnd": return `Still unpaid after this, ${short} pays about ${formatINR(fullTax.extraTax)} more tax for ${taxYear}.`;
+      case "taxYearEnd": return <>Still unpaid after this, {short} pays about <Traceable inline target={{ kind: "plan-tax", payDate: days[Math.min(cliff, span)].day }} className="font-data">{formatINR(fullTax.extraTax)}</Traceable> more tax for {taxYear}.</>;
       case "councilDecision": return "The council must decide within 90 days of the reference (MSMED Act s.18(5)).";
     }
   };
@@ -88,7 +88,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
             <Traceable target={{ kind: "plan-claim", payDate: now.day }} aria-label={`How ${formatINR(now.claim.recoverable)} is worked out`} className="block font-data text-[32px] leading-10 font-semibold text-[var(--ink)]">{formatINR(now.claim.recoverable)}</Traceable>
             <p className="text-[14px] leading-5 text-[var(--ink-muted)]">
               {now.claim.extraInterest === "0.00" ? "Principal plus Section 16 interest to today." : <>
-                <span className="font-data text-[var(--overdue)]">+{formatINR(now.claim.extraInterest)}</span> more interest than today.</>}
+                <Traceable inline target={{ kind: "plan-claim", payDate: now.day }} className="font-data text-[var(--overdue)]">+{formatINR(now.claim.extraInterest)}</Traceable> more interest than today.</>}
             </p>
           </div>
           <div>
@@ -98,7 +98,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
               {formatINR(now.tax.extraTax)}
             </Traceable>
             <p className="text-[14px] leading-5 text-[var(--ink-muted)]">
-              {afterCliff ? `Its deduction of ${formatINR(now.tax.deferredDeduction)} moves to a later year.` : `Nothing, if paid by ${formatDate(yearEnd)}.`}
+              {afterCliff ? <>Its deduction of <Traceable inline target={{ kind: "plan-tax", payDate: now.day }} className="font-data">{formatINR(now.tax.deferredDeduction)}</Traceable> moves to a later year.</> : `Nothing, if paid by ${formatDate(yearEnd)}.`}
             </p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export function RecoveryPlan({ onOpenLetters, onOpenGraph }: { onOpenLetters: ()
             {([
               ["Section 16 interest", now.claim.interest, "plan-claim", now.day, `Compounds monthly at ${c.totals.currentAnnualRate}% a year, three times the RBI Bank Rate.`],
               ["Never tax-deductible", now.tax.nonDeductibleInterest, "plan-claim", now.day, "MSMED Act s.23: the buyer cannot deduct this interest in any year."],
-              [`Extra tax for ${taxYear}`, fullTax.extraTax, "plan-tax", days[Math.min(cliff, span)].day, `If unpaid on ${formatDate(yearEnd)}: s.37(2)(g) Income-tax Act 2025 (s.43B(h) before) defers ${formatINR(fullTax.deferredDeduction)} of expenses, taxable value only.`],
+              [`Extra tax for ${taxYear}`, fullTax.extraTax, "plan-tax", days[Math.min(cliff, span)].day, `If unpaid on ${formatDate(yearEnd)}: s.37(2)(g) Income-tax Act 2025 (s.43B(h) before) defers the deduction for unpaid invoices, taxable value only.`],
             ] as const).map(([label, value, kind, payDate, note]) => (
               <div key={label} className="py-3 grid grid-cols-[1fr_auto] gap-x-4">
                 <dt className="text-[14px] leading-5 font-medium text-[var(--ink)]">{label}</dt>

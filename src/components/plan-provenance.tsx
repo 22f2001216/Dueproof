@@ -31,6 +31,12 @@ export function PlanProvenance({ target, caseResult: c }: { target: PlanTarget; 
             Interest compounds monthly from the day after each due date at three times the RBI Bank Rate; after today it assumes the rate stays at{" "}
             <span className="font-data">{c.totals.currentAnnualRate}%</span> a year. Disputed invoices are left out.
           </p>
+          {p.extraInterest !== "0.00" && (
+            <p className="text-[13px] text-[var(--ink-muted)] mt-2">
+              Interest to today is <span className="font-data text-[var(--ink)]">{formatINR(c.totals.interest)}</span>, so waiting until{" "}
+              {formatDate(target.payDate)} adds <span className="font-data text-[var(--overdue)]">{formatINR(p.extraInterest)}</span>.
+            </p>
+          )}
         </div>
         <table className="w-full rounded-[var(--radius-m)] border border-[var(--hairline)]">
           <thead className="bg-[var(--canvas)]"><tr>
